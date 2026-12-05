@@ -23,6 +23,8 @@ export function attackCounts(species, combat) {
     status:stage?.status ?? 'pending' };
 }
 
+export const isAutomaticEffect = effect => ['verified','source'].includes(effect.status);
+
 export function evaluateRules(team, effects, settings, species) {
   const counts = new Map();
   for (const mon of team) counts.set(mon.speciesId,(counts.get(mon.speciesId) ?? 0)+1);
@@ -30,7 +32,7 @@ export function evaluateRules(team, effects, settings, species) {
     const missing = Object.entries(effect.required)
       .filter(([id,count]) => (counts.get(id) ?? 0) < count)
       .map(([id,count]) => `${species.get(id)?.name ?? id} ${counts.get(id) ?? 0}/${count}`);
-    const enabled = effect.status === 'verified' || (settings.ruleOverrides[effect.id]
+    const enabled = isAutomaticEffect(effect) || (settings.ruleOverrides[effect.id]
       ?? (settings.allPending || effect.defaultEnabled));
     return {...effect,enabled,missing,active:enabled && !missing.length};
   });

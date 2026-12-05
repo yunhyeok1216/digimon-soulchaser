@@ -103,7 +103,7 @@ test('종류가 같아도 개체는 구분하고 중복 개체를 제외한다',
   const [a,b]=state.decks.a;
   assert.notEqual(a,b);
   assert.deepEqual(normalizeSlots([a,a,b]),[a,null,b,null,null]);
-  state.settings.ruleOverrides.r199=true;
+  state.settings.ruleOverrides.r199=false;
   const calculated=result(state);
   assert.equal(calculated.rows.length,4);
   assert.ok(calculated.active.some(effect=>effect.id==='r199'));
@@ -145,9 +145,8 @@ test('정수 공격 횟수, 팔라딘 2타, 특수공격 대체 및 보류',()=>
   assert.equal(base.normalHits,68);
   close(base.hitFactor,1.1);
   const state=team([paladin.name]);
-  for (const effect of data.effects) state.settings.ruleOverrides[effect.id]=false;
-  close(result(state).total,34*110);
-  const database=structuredClone(data);
+  const database=structuredClone({...data,effects:[]});
+  close(result(state,scenarios[0],database).total,34*110);
   const stage=database.combat.stages[paladin.stage];
   Object.assign(stage,{specialCount:3,specialCoefficient:2,specialMode:'unknown'});
   assert.equal(result(state,scenarios[0],database).rows[0].counts.special,0);

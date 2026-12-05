@@ -1,5 +1,5 @@
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
-import {calculate,compare,scenarios,simulate} from './engine.js';
+import {calculate,compare,isAutomaticEffect,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
@@ -82,6 +82,7 @@ function deck() {
   const inventory=sortedInventory();
   const selected=state.decks.presets.find(p=>p.id===presetSelection);
   return section(el('h2',{},selected?`현재 덱 · ${selected.name}`:'현재 덱'),
+    el('small',{},'슬롯 변경 즉시 배치효과가 반영됩니다. 덱 저장은 이름을 붙여 다시 불러올 때 사용합니다.'),
     el('ol',{className:'slots'},slots.map((id,index)=>el('li',{},el('span',{className:'slot-number'},index+1),
       select([['','비어 있음'],...inventory.filter(mon=>mon.id===id || !slots.includes(mon.id))
         .map(mon=>[mon.id,`${labelOf(mon)} · 공격 ${n(mon.atk)}`])],id??'',value=>apply(draft=>{
@@ -125,6 +126,9 @@ function raid() {
             '예를 들어 +100은 발동한 세트효과가 정해진 대상에게 더해 주는 피해 100입니다. 가산 모드는 일반 공격당 한 번 더하는 계산 가정입니다.'))),
       state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
       deck(),
+      section(el('h2',{},'현재 편성에서 발동한 배치효과'),
+        full.active.length ? el('ul',{},full.active.map(effect=>el('li',{},effect.name)))
+          : el('p',{},'발동 조건을 충족한 배치효과가 없습니다.')),
       section(el('h2',{},'120초 덱 공격 지표'),
         el('div',{className:'result-grid'},all.map(({mode,result},i)=>el('article',{className:'metric'},
           el('h3',{},i===0?'디지몬·장비 보유효과 적용':'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(result.total))))),
@@ -259,12 +263,12 @@ function effectsPage() {
       el('p',{},`대상 · ${effect.targets===null?'파티 전체':effect.targets.map(id=>speciesNames.get(id)).join(', ')}`),
       el('small',{},`${statuses[effect.status]} · ${effect.source}${effect.issue?' · '+effect.issue:''}`),
       effect.active?null:el('p',{},`미발동 · ${[!effect.enabled?'개인 설정에서 제외':null,...effect.missing].filter(Boolean).join(' · ')}`),
-      effect.status==='verified'?null:check('이 효과 계산에 포함',effect.enabled,enabled=>{
+      isAutomaticEffect(effect)?null:check('이 효과 계산에 포함',effect.enabled,enabled=>{
         apply(d=>{d.settings.ruleOverrides[effect.id]=enabled;},false);update();
       }))));
   }
   update();
-  return [hero('세트효과','덱 편성에 따라 판정합니다. 조건과 대상, 검증 상태를 확인하세요.'),
+  return [hero('세트효과','현재 슬롯을 바꾸면 공용 배치효과가 즉시 발동하거나 해제됩니다.'),
     el('div',{className:'stack'},section(el('div',{className:'fields'},
       field('효과 검색',el('input',{type:'search',value:ruleQuery,oninput:event=>{ruleQuery=event.target.value;update();}})),
       field('표시',select([['all','전체 보기'],['active','발동만 보기']],ruleFilter,value=>{ruleFilter=value;update();}))),
