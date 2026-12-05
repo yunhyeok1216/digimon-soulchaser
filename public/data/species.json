@@ -3775,13 +3775,13 @@
     "id": "d269",
     "name": "에이션트볼케몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "바이러스",
     "stage": "궁극체",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.2",
     "status": "pending",
     "source": "사용자 요청"
   },
@@ -3789,13 +3789,13 @@
     "id": "d270",
     "name": "쿼츠몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "프리",
     "stage": "초궁극체",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.2",
     "status": "pending",
     "source": "사용자 요청"
   },
@@ -3803,13 +3803,13 @@
     "id": "d271",
     "name": "코테몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "데이터",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.2",
     "status": "pending",
     "source": "사용자 요청"
   },
@@ -3859,13 +3859,13 @@
     "id": "d275",
     "name": "무사몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "바이러스",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.2",
     "status": "pending",
     "source": "사용자 요청"
   },
@@ -3873,13 +3873,13 @@
     "id": "d276",
     "name": "아수라몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "백신",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.2",
     "status": "pending",
     "source": "사용자 요청"
   },
@@ -3889,14 +3889,30 @@
     "aliases": [
       "황금무사면"
     ],
-    "attribute": null,
+    "attribute": "바이러스",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.2",
     "status": "pending",
     "source": "사용자 요청"
+  },
+  {
+    "id": "d278",
+    "name": "아폴로몬:다크니스 모드",
+    "aliases": [
+      "아폴로몬:다크니스모드"
+    ],
+    "attribute": "바이러스",
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.2",
+    "status": "pending",
+    "source": "사용자 요청. 성장단계 확인 대기"
   }
 ]

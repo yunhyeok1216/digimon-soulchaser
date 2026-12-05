@@ -66,6 +66,18 @@ for name, stage in [('에이션트볼케몬','궁극체'), ('쿼츠몬','초궁�
                     ('무사몬',None), ('아수라몬',None), ('황금무사몬',None)]:
     if name not in species:
         add(name, stage=stage)
+provided_attributes = {
+    '에이션트볼케몬':'바이러스', '쿼츠몬':'프리', '아폴로몬:다크니스 모드':'바이러스',
+    '플래티나워매몬':'바이러스', '황금무사몬':'바이러스', '코테몬':'데이터', '무사몬':'바이러스', '아수라몬':'백신',
+}
+user_patch = '2026.12.06.2'
+dark_apollo = '아폴로몬:다크니스 모드'
+if dark_apollo not in species:
+    add(dark_apollo, source='사용자 요청. 성장단계 확인 대기')
+species[dark_apollo]['aliases'].append('아폴로몬:다크니스모드')
+for name, attribute in provided_attributes.items():
+    if species[name]['attribute'] != attribute:
+        species[name].update(attribute=attribute, patch=user_patch)
 for wrong, correct in fixes.items():
     for name, record in species.items():
         if correct in name:
@@ -128,7 +140,10 @@ for name in [*reincarnated,'황금무사몬']:
 effect('코테몬 계열 데미지 5% 증가',dict.fromkeys(reincarnated,1),'percent',5,family)
 effect('코테몬 3마리 배치 시 추가 데미지 15',{'코테몬':3},'flat',15,['코테몬','코테몬(전회)'])
 
-combat = dict(version=version, duration=120, criticalBase=130, delay=1, stages={
+effect(f'{dark_apollo} 배치 시 데미지 15% 증가',{dark_apollo:1},'percent',15)
+effects[-1]['patch'] = user_patch
+
+combat = dict(version=user_patch, duration=120, criticalBase=130, delay=1, stages={
     stage: dict(gauge=gauge, maxActions=int(120//(100/gauge+1)), specialCount=0,
                 specialCoefficient=None,specialMode='unknown',status='estimated')
     for stage,gauge in [('초궁극체',40),('궁극체',30),('완전체',25),('성숙기',40),('성장기',40),('아머체',40)]

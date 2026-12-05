@@ -3538,5 +3538,21 @@
     "source": "사용자 추가 규칙",
     "issue": null,
     "defaultEnabled": true
+  },
+  {
+    "id": "r208",
+    "name": "아폴로몬:다크니스 모드 배치 시 데미지 15% 증가",
+    "required": {
+      "d278": 1
+    },
+    "kind": "percent",
+    "value": 15,
+    "targets": null,
+    "stacking": "settings",
+    "status": "verified",
+    "patch": "2026.12.06.2",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
   }
 ]

@@ -8,6 +8,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css',
   '.png':'image/png','.webmanifest':'application/manifest+json'};
 const initial=await readFile('dist/data/combat.json','utf8');
+const speciesCount=JSON.parse(await readFile('dist/data/species.json','utf8')).length;
 const worker=await readFile('dist/sw.js','utf8');
 let updated=false;
 const server=createServer(async (req,res)=>{
@@ -19,7 +20,7 @@ const server=createServer(async (req,res)=>{
   try {
     assert.ok(file.startsWith(root+'/'));
     let bytes=await readFile(file);
-    if (updated && local==='data/combat.json') bytes=initial.replace('"version": "2026.12.06.1"','"version": "test-update"');
+    if (updated && local==='data/combat.json') bytes=JSON.stringify({...JSON.parse(initial),version:'test-update'});
     if (updated && local==='sw.js') bytes=worker.replace(/const cacheName = prefix \+ '([^']+)'/,"const cacheName = prefix + '$1-update'");
     res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream','Cache-Control':'no-store'});
     res.end(bytes);
@@ -104,12 +105,12 @@ try {
   assert.equal(cacheNames.filter(key=>key.startsWith('soulchaser-raid-')).length,1);
   await page.goto(origin+'/tools/admin.html');
   await page.getByRole('button',{name:'전체 데이터 검사'}).click();
-  await page.getByText(/검사 완료 · 디지몬 277종/).waitFor();
+  await page.getByText(new RegExp(`검사 완료 · 디지몬 ${speciesCount}종`)).waitFor();
   await page.getByLabel('이름',{exact:true}).fill('테스트 디지몬');
   await page.getByRole('button',{name:'검증 및 반영'}).click();
   await page.getByText(/편집 내용을 반영/).waitFor();
   await page.getByRole('button',{name:'전체 데이터 검사'}).click();
-  await page.getByText(/검사 완료 · 디지몬 278종/).waitFor();
+  await page.getByText(new RegExp(`검사 완료 · 디지몬 ${speciesCount+1}종`)).waitFor();
   await page.setViewportSize({width:1440,height:900});
   await page.goto(origin+'/raid/');
   await page.getByRole('heading',{name:'레이드 덱 계산기'}).waitFor();

@@ -25,10 +25,20 @@ const memory=()=>{
 
 test('참조 무결성과 초기 데이터 수량',()=>{
   validateData(data);
-  assert.equal(data.species.length,277);
-  assert.equal(data.effects.length,207);
+  assert.equal(data.species.length,278);
+  assert.equal(data.effects.length,208);
   assert.equal(data.effects.filter(r=>r.required[species('플래티나워매몬').id]&&r.value===10).length,1);
   assert.throws(()=>validateData({...data,effects:[{...rule('r046'),required:{bad:1}}]}),/참조/);
+});
+
+test('추가 디지몬의 속성과 다크니스 모드의 별도 배치 효과',()=>{
+  const attributes = {'에이션트볼케몬':'바이러스','쿼츠몬':'프리','아폴로몬:다크니스 모드':'바이러스',
+    '플래티나워매몬':'바이러스','황금무사몬':'바이러스','코테몬':'데이터','무사몬':'바이러스','아수라몬':'백신'};
+  for (const [name,attribute] of Object.entries(attributes)) assert.equal(species(name).attribute,attribute);
+  const state=team(['아폴로몬:다크니스 모드','아구몬']);
+  assert.equal(result(state).rows[1].set,1.15);
+  assert.equal(result(state).total,null);
+  assert.ok(!result(team(['아폴로몬','아구몬'])).active.some(effect=>effect.id==='r208'));
 });
 
 test('네 보유효과 조건이 각각 독립적이며 다른 배율을 보존한다',()=>{
