@@ -1,5 +1,5 @@
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
-import {calculate,compare,isAutomaticEffect,scenarios,simulate} from './engine.js';
+import {calculate,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
@@ -8,7 +8,9 @@ const notice=document.querySelector('#notice');
 let data,state,timer;
 let presetSelection='';
 let backupCandidate;
-let ruleQuery='', ruleFilter='all';
+let ruleQuery='';
+let activeEffectsOpen=false;
+const openSavedEffects=new Set();
 let inventoryQuery='';
 const comparisonModes=[scenarios[0],scenarios[3]];
 
@@ -51,14 +53,33 @@ function saveDeck() {
   }
 }
 
+function appliedEffects(effects,open,onToggle) {
+  return el('details',{open},
+    el('summary',{onclick:event=>{
+      event.preventDefault();
+      const details=event.currentTarget.parentElement;
+      details.open=!details.open;
+      onToggle(details.open);
+    }},`적용된 배치효과 ${effects.length}개`),
+    effects.length ? el('ul',{},effects.slice().sort(byName).map(effect=>el('li',{},effect.name)))
+      : el('p',{},'발동 조건을 충족한 배치효과가 없습니다.'));
+}
+
 function deckLibrary() {
   const records=new Map(state.inventory.map(mon=>[mon.id,mon]));
   const presets=state.decks.presets.slice().sort(byName);
+  const species=new Map(data.species.map(item=>[item.id,item]));
+  const effects=[...data.effects,...state.settings.legacyEffects];
   return [hero('덱 보관함',`저장한 덱 ${presets.length}개`),el('div',{className:'stack'},
     section(row(button('현재 덱 새로 저장',saveDeck,{className:'primary'}),el('a',{href:'#raid',className:'chip'},'현재 덱 편성'))),
     ...presets.map(preset=>section(
       el('div',{className:'row between'},el('h2',{},preset.name),preset.id===presetSelection?el('span',{className:'chip'},'작업 중'):null),
       el('p',{},preset.slots.filter(Boolean).map(id=>labelOf(records.get(id))).join(' · ')||'빈 덱'),
+      appliedEffects(evaluateRules(resolveTeam(preset.slots,state.inventory),effects,state.settings,species)
+        .filter(effect=>effect.active),openSavedEffects.has(preset.id),open=>{
+          if(open) openSavedEffects.add(preset.id);
+          else openSavedEffects.delete(preset.id);
+        }),
       row(button('불러오기',()=>{
         if(apply(d=>{d.decks.a=[...preset.slots];},false)){presetSelection=preset.id;location.hash='raid';}
       }),button('이름 변경',()=>{
@@ -77,7 +98,7 @@ function deckLibrary() {
       })))),presets.length?null:section(el('p',{},'저장한 덱이 없습니다.')))];
 }
 
-function deck() {
+function deck(effects) {
   const slots=state.decks.a;
   const inventory=sortedInventory();
   const selected=state.decks.presets.find(p=>p.id===presetSelection);
@@ -89,6 +110,7 @@ function deck() {
         draft.decks.a[index]=value||null;
         draft.decks.a=normalizeSlots(draft.decks.a);
       }),{'aria-label':`덱 슬롯 ${index+1}`})))),
+    appliedEffects(effects,activeEffectsOpen,open=>{activeEffectsOpen=open;}),
     row(button('현재 덱 새로 저장',saveDeck,{className:'primary'}),
       selected?button('저장한 덱 업데이트',()=>{
         if(confirm(`“${selected.name}”을 현재 편성으로 저장할까요?`))
@@ -125,10 +147,7 @@ function raid() {
             select([['add','합산 · +10%와 +15% → +25%'],['multiply','곱셈 · +10%와 +15% → +26.5%']],state.settings.stacking,value=>settings('stacking',value)),
             '같은 디지몬에게 동시에 적용된 배치효과의 데미지 증가율끼리 계산합니다. 보유효과 배율과 숫자로 더하는 배치효과는 이 설정의 계산 대상에서 제외됩니다.'))),
       state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
-      deck(),
-      section(el('h2',{},'현재 편성에서 발동한 배치효과'),
-        full.active.length ? el('ul',{},full.active.map(effect=>el('li',{},effect.name)))
-          : el('p',{},'발동 조건을 충족한 배치효과가 없습니다.')),
+      deck(full.active),
       section(el('h2',{},'120초 덱 공격 지표'),
         el('div',{className:'result-grid'},all.map(({mode,result},i)=>el('article',{className:'metric'},
           el('h3',{},i===0?'디지몬·장비 보유효과 적용':'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(result.total))))),
@@ -252,27 +271,23 @@ function account() {
 function effectsPage() {
   const list=el('div',{className:'panel'});
   const speciesNames=new Map(data.species.map(item=>[item.id,item.name]));
+  const effects=data.effects.slice().sort(byName);
   function update() {
-    const all=calculate(data,state,state.decks.a,comparisonModes[0]).effects;
-    const found=all.filter(e=>(ruleFilter!=='active'||e.active) && searchMatch(ruleQuery,
-      [e.name,...Object.keys(e.required).map(id=>speciesNames.get(id)),...(e.targets??[]).map(id=>speciesNames.get(id))])).sort(byName);
-    list.replaceChildren(el('p',{},`표시 ${found.length}개 · 발동 ${all.filter(e=>e.active).length}개`),...found.map(effect=>
-      el('article',{className:'rule'},el('div',{className:'row between'},el('h3',{},effect.name),
-        el('span',{className:`chip${effect.active?' active':''}`},effect.active?'발동':statuses[effect.status])),
-      el('p',{},`조건 · ${Object.entries(effect.required).map(([id,count])=>`${speciesNames.get(id)} ×${count}`).join(', ')}`),
-      el('p',{},`대상 · ${effect.targets===null?'파티 전체':effect.targets.map(id=>speciesNames.get(id)).join(', ')}`),
-      el('small',{},`${statuses[effect.status]} · ${effect.source}${effect.issue?' · '+effect.issue:''}`),
-      effect.active?null:el('p',{},`미발동 · ${[!effect.enabled?'개인 설정에서 제외':null,...effect.missing].filter(Boolean).join(' · ')}`),
-      isAutomaticEffect(effect)?null:check('이 효과 계산에 포함',effect.enabled,enabled=>{
-        apply(d=>{d.settings.ruleOverrides[effect.id]=enabled;},false);update();
-      }))));
+    const found=effects.filter(effect=>searchMatch(ruleQuery,
+      [effect.name,...Object.keys(effect.required).map(id=>speciesNames.get(id)),
+        ...(effect.targets??[]).map(id=>speciesNames.get(id))]));
+    list.replaceChildren(...(found.length ? found.map(effect=>
+      el('article',{className:'rule'},el('h3',{},effect.name),
+        el('p',{},`조건 · ${Object.entries(effect.required).map(([id,count])=>`${speciesNames.get(id)} ×${count}`).join(', ')}`),
+        el('p',{},`대상 · ${effect.targets===null?'파티 전체':effect.targets.map(id=>speciesNames.get(id)).join(', ')}`)))
+      : [el('p',{},'검색 결과가 없습니다.')]));
   }
   update();
-  return [hero('세트효과','현재 슬롯을 바꾸면 공용 배치효과가 즉시 발동하거나 해제됩니다.'),
-    el('div',{className:'stack'},section(el('div',{className:'fields'},
-      field('효과 검색',el('input',{type:'search',value:ruleQuery,oninput:event=>{ruleQuery=event.target.value;update();}})),
-      field('표시',select([['all','전체 보기'],['active','발동만 보기']],ruleFilter,value=>{ruleFilter=value;update();}))),
-      check('보류된 개인 효과도 포함',state.settings.allPending,value=>{settings('allPending',value,false);update();})),list)];
+  return [el('header',{className:'hero'},el('h1',{},'배치효과')),el('div',{className:'stack'},
+    section(field('효과 검색',el('input',{type:'search',value:ruleQuery,oninput:event=>{
+      ruleQuery=event.target.value;
+      update();
+    }}))),list)];
 }
 
 function growth() {
@@ -342,7 +357,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.1 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.2 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

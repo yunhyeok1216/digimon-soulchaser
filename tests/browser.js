@@ -42,10 +42,10 @@ try {
   await page.getByRole('heading',{name:'레이드 덱 계산기'}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.getByRole('link',{name:'보관함 열기 ↗',exact:true}).click();
-  for (const [alias,atk] of [['첫 개체','100'],['둘째 개체','250']]) {
+  for (const [species,alias,atk] of [['아구몬','첫 개체','100'],['쿼츠몬','둘째 개체','250']]) {
     await page.getByRole('button',{name:'디지몬 등록'}).click();
     const dialog=page.getByRole('dialog');
-    await dialog.getByLabel('종류').fill('아구몬');
+    await dialog.getByLabel('종류').fill(species);
     await dialog.getByLabel('개체 별칭').fill(alias);
     await dialog.getByLabel('공격력',{exact:true}).fill(atk);
     await dialog.getByRole('button',{name:'저장',exact:true}).click();
@@ -58,7 +58,7 @@ try {
   await page.getByRole('link',{name:'레이드 계산',exact:true}).click();
   const slot=page.getByLabel('덱 슬롯 1',{exact:true});
   await slot.waitFor();
-  const values=await slot.locator('option').evaluateAll(items=>items.slice(1).map(item=>item.value));
+  const values=await slot.locator('option').evaluateAll(items=>['첫 개체','둘째 개체'].map(alias=>items.find(item=>item.textContent.includes(alias)).value));
   assert.equal(values.length,2);
   await slot.selectOption(values[0]);
   assert.equal(await page.getByLabel('덱 슬롯 2',{exact:true}).locator('option').count(),2);
@@ -74,11 +74,16 @@ try {
   assert.ok(new Set(attacks).size===2);
   page.once('dialog',dialog=>dialog.accept('첫 번째 레이드'));
   await page.getByRole('button',{name:'현재 덱 새로 저장'}).click();
+  await page.getByText('적용된 배치효과 0개',{exact:true}).click();
   await slot.selectOption(values[1]);
+  await page.getByText('쿼츠몬 배치 시 데미지 15% 증가',{exact:true}).waitFor();
   page.once('dialog',dialog=>dialog.accept('두 번째 레이드'));
   await page.getByRole('button',{name:'현재 덱 새로 저장'}).click();
   await page.getByRole('link',{name:'덱 보관함 열기'}).click();
   await page.getByRole('heading',{name:'두 번째 레이드',exact:true}).waitFor();
+  const secondDeck=page.locator('section').filter({has:page.getByRole('heading',{name:'두 번째 레이드',exact:true})});
+  await secondDeck.locator('summary').click();
+  await secondDeck.getByText('쿼츠몬 배치 시 데미지 15% 증가',{exact:true}).waitFor();
   const firstDeck=page.locator('section').filter({has:page.getByRole('heading',{name:'첫 번째 레이드',exact:true})});
   await firstDeck.getByRole('button',{name:'불러오기'}).click();
   await page.waitForFunction(id=>document.querySelector('[aria-label="덱 슬롯 1"]')?.value===id,values[0]);
@@ -87,7 +92,9 @@ try {
   await page.getByRole('heading',{name:'레이드 덱 계산기'}).waitFor();
   assert.equal(await page.locator('.result-grid').innerText(),numbers);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.getByRole('link',{name:'세트효과',exact:true}).click();
+  await page.getByRole('link',{name:'배치효과',exact:true}).click();
+  await page.getByRole('heading',{name:'배치효과',exact:true}).waitFor();
+  assert.equal(await page.locator('#view input[type=checkbox], #view select').count(),0);
   await page.getByRole('searchbox',{name:'효과 검색'}).fill('가오몬 계열');
   await page.getByText('조건 · 가오몬(전회) ×1, 가오가몬(전회) ×1, 마하가오가몬(전회) ×1').waitFor();
   await page.getByRole('link',{name:'저장 · 백업',exact:true}).click();
