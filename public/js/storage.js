@@ -16,6 +16,16 @@ export const defaults = () => ({
     allPending:false,ruleOverrides:{},legacyEffects:[]},
 });
 
+export function preservePreviousDeck(state) {
+  const {b,presets}=state.decks;
+  if (!b.some(Boolean)) return state;
+  if (!presets.some(preset=>preset.slots.every((id,index)=>id===b[index]))) {
+    presets.push({id:uid(),name:'이전 덱 B',slots:[...b]});
+  }
+  state.decks.b=empty();
+  return state;
+}
+
 export function normalizeSlots(slots) {
   const seen = new Set();
   return Array.from({length:5},(_,i)=>{

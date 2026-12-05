@@ -33,6 +33,7 @@ def clean(value):
     return value
 
 source_correction_patch = '2026.12.06.3'
+database_version = '2026.12.06.4'
 species = {}
 for line in lines[start+1:end]:
     match = re.fullmatch(r'\d\) (\S+)종', line)
@@ -52,6 +53,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
+database_version = '2026.12.06.4'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -99,7 +101,7 @@ for raw in seed['rules']:
     required = [clean(name) for name in raw['required']]
     targets = []
     issue = None
-    status = 'pending'
+    status = 'source'
     if raw['id'] == 130:
         required = [*required[:-1], '래피드몬(전회)', '메탈시드라몬']
         label = label.replace('래피드몬(전회) 메탈시드라몬','래피드몬(전회), 메탈시드라몬')
@@ -133,7 +135,7 @@ for raw in seed['rules']:
         required={species[name]['id']: count for name,count in needs.items()},
         targets=[species[name]['id'] for name in targets] if targets else None,
         kind=raw['kind'], value=raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
-        status=status, patch=correction_patch if raw['id'] in (27,130) else version, issue=issue, defaultEnabled=raw['enabled'] and raw['id']!=130,
+        status=status, patch=correction_patch if raw['id'] in (27,130) else version, issue=issue, defaultEnabled=True,
         source='사용자 정정 / HWPX' if status=='verified' else 'HWPX / v0.5'))
 
 def effect(name, required, kind, value, targets=None):
@@ -154,7 +156,7 @@ effect('코테몬 3마리 배치 시 추가 데미지 15',{'코테몬':3},'flat'
 effect(f'{dark_apollo} 배치 시 데미지 15% 증가',{dark_apollo:1},'percent',15)
 effects[-1]['patch'] = user_patch
 
-combat = dict(version=correction_patch, duration=120, criticalBase=130, delay=1, stages={
+combat = dict(version=database_version, duration=120, criticalBase=130, delay=1, stages={
     stage: dict(gauge=gauge, maxActions=int(120//(100/gauge+1)), specialCount=0,
                 specialCoefficient=None,specialMode='unknown',status='estimated')
     for stage,gauge in [('초궁극체',40),('궁극체',30),('완전체',25),('성숙기',40),('성장기',40),('아머체',40)]

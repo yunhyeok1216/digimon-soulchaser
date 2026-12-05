@@ -1,16 +1,16 @@
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
 import {calculate,compare,scenarios,simulate} from './engine.js';
-import {backup,importBackup,loadState,newMon,normalizeSlots,persist,restore,uid,validateState} from './storage.js';
+import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
 const view=document.querySelector('#view');
 const notice=document.querySelector('#notice');
 let data,state,timer;
-let presetSelection={a:'',b:''};
+let presetSelection='';
 let backupCandidate;
-let ruleQuery='', ruleFilter='all', ruleDeck='a';
+let ruleQuery='', ruleFilter='all';
 let inventoryQuery='';
-const deckNames={a:'덱 A',b:'덱 B'};
+const comparisonModes=[scenarios[0],scenarios[3]];
 
 function announce(message) {
   notice.textContent=message;
@@ -40,53 +40,64 @@ const nameOf=mon=>meta(mon)?.name??mon.legacyName??mon.speciesId;
 const labelOf=mon=>mon.alias ? `${nameOf(mon)} · ${mon.alias}` : nameOf(mon);
 const sortedInventory=()=>state.inventory.slice().sort((a,b)=>labelOf(a).localeCompare(labelOf(b),'ko'));
 const searchMatch=(query,terms)=>terms.some(term=>term?.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
-const currentScenario=()=>scenarios.find(mode=>mode.owned===state.settings.owned && mode.equipment===state.settings.equipment);
-
-function presetTools(key) {
-  const chosen=select([['','저장된 프리셋'],...state.decks.presets.slice().sort(byName).map(p=>[p.id,p.name])],
-    presetSelection[key],value=>{presetSelection[key]=value;render();},{'aria-label':`${deckNames[key]} 프리셋`});
-  const selected=state.decks.presets.find(p=>p.id===presetSelection[key]);
-  return [
-    el('div',{className:'deckbar'},chosen,
-      button('불러오기',()=>apply(d=>{d.decks[key]=[...selected.slots];}),{disabled:!selected}),
-      button('삭제',()=>{
-        if (confirm(`“${selected.name}” 프리셋을 삭제할까요?`)) {
-          apply(d=>{d.decks.presets=d.decks.presets.filter(p=>p.id!==selected.id);},false);
-          presetSelection[key]='';
-          render();
-        }
-      },{disabled:!selected})),
-    row(button('새 프리셋 저장',()=>{
-      const name=prompt('프리셋 이름')?.trim();
-      if (!name) return;
-      const id=uid();
-      if (apply(d=>{d.decks.presets.push({id,name,slots:[...d.decks[key]]});},false)) {
-        presetSelection[key]=id;
-        render();
-      }
-    }),selected ? button('선택 프리셋 덮어쓰기',()=>{
-      if (confirm(`“${selected.name}” 프리셋을 현재 편성으로 저장할까요?`)) {
-        apply(d=>{d.decks.presets.find(p=>p.id===selected.id).slots=[...d.decks[key]];});
-      }
-    }):null)
-  ];
+function saveDeck() {
+  const name=prompt('저장할 덱 이름')?.trim();
+  if (!name) return;
+  const id=uid();
+  if (apply(d=>{d.decks.presets.push({id,name,slots:[...d.decks.a]});},false)) {
+    presetSelection=id;
+    render();
+    announce('덱 보관함에 저장했습니다.');
+  }
 }
 
-function deck(key) {
-  const slots=state.decks[key];
+function deckLibrary() {
+  const records=new Map(state.inventory.map(mon=>[mon.id,mon]));
+  const presets=state.decks.presets.slice().sort(byName);
+  return [hero('덱 보관함',`저장한 덱 ${presets.length}개`),el('div',{className:'stack'},
+    section(row(button('현재 덱 새로 저장',saveDeck,{className:'primary'}),el('a',{href:'#raid',className:'chip'},'현재 덱 편성'))),
+    ...presets.map(preset=>section(
+      el('div',{className:'row between'},el('h2',{},preset.name),preset.id===presetSelection?el('span',{className:'chip'},'작업 중'):null),
+      el('p',{},preset.slots.filter(Boolean).map(id=>labelOf(records.get(id))).join(' · ')||'빈 덱'),
+      row(button('불러오기',()=>{
+        if(apply(d=>{d.decks.a=[...preset.slots];},false)){presetSelection=preset.id;location.hash='raid';}
+      }),button('이름 변경',()=>{
+        const name=prompt('덱 이름',preset.name)?.trim();
+        if(name) apply(d=>{d.decks.presets.find(p=>p.id===preset.id).name=name;});
+      }),button('현재 편성으로 덮어쓰기',()=>{
+        if(confirm(`“${preset.name}”을 현재 편성으로 저장할까요?`)){
+          presetSelection=preset.id;
+          apply(d=>{d.decks.presets.find(p=>p.id===preset.id).slots=[...d.decks.a];});
+        }
+      }),button('삭제',()=>{
+        if(confirm(`“${preset.name}”을 덱 보관함에서 삭제할까요?`)){
+          if(presetSelection===preset.id)presetSelection='';
+          apply(d=>{d.decks.presets=d.decks.presets.filter(p=>p.id!==preset.id);});
+        }
+      })))),presets.length?null:section(el('p',{},'저장한 덱이 없습니다.')))];
+}
+
+function deck() {
+  const slots=state.decks.a;
   const inventory=sortedInventory();
-  return section(el('h2',{},deckNames[key]),
+  const selected=state.decks.presets.find(p=>p.id===presetSelection);
+  return section(el('h2',{},selected?`현재 덱 · ${selected.name}`:'현재 덱'),
     el('ol',{className:'slots'},slots.map((id,index)=>el('li',{},el('span',{className:'slot-number'},index+1),
       select([['','비어 있음'],...inventory.filter(mon=>mon.id===id || !slots.includes(mon.id))
         .map(mon=>[mon.id,`${labelOf(mon)} · 공격 ${n(mon.atk)}`])],id??'',value=>apply(draft=>{
-        draft.decks[key][index]=value||null;
-        draft.decks[key]=normalizeSlots(draft.decks[key]);
-      }),{'aria-label':`${deckNames[key]} 슬롯 ${index+1}`})))),presetTools(key));
+        draft.decks.a[index]=value||null;
+        draft.decks.a=normalizeSlots(draft.decks.a);
+      }),{'aria-label':`덱 슬롯 ${index+1}`})))),
+    row(button('현재 덱 새로 저장',saveDeck,{className:'primary'}),
+      selected?button('저장한 덱 업데이트',()=>{
+        if(confirm(`“${selected.name}”을 현재 편성으로 저장할까요?`))
+          apply(d=>{d.decks.presets.find(p=>p.id===selected.id).slots=[...d.decks.a];});
+      }):null, el('a',{href:'#decks',className:'chip'},'덱 보관함 열기')));
 }
 
-function breakdown(result,key,mode) {
+function breakdown(result,mode) {
   const f=value=>`×${n(value)}`;
-  return el('details',{open:mode===currentScenario()},el('summary',{},`${deckNames[key]} · ${mode.name}`),
+  return el('details',{},el('summary',{},mode.name),
     result.rows.length ? el('div',{className:'scroll',tabIndex:0,'aria-label':'공격 지표 표'},el('table',{},
       el('thead',{},el('tr',{},['디지몬','예상 공격력','120초 공격 지표','덱 기여도'].map(label=>el('th',{scope:'col'},label)))),
       el('tbody',{},result.rows.map(r=>el('tr',{},el('td',{},labelOf(r.mon),
@@ -101,55 +112,35 @@ function breakdown(result,key,mode) {
 }
 
 function raid() {
-  const all=scenarios.map(s=>{
-    const a=calculate(data,state,state.decks.a,s);
-    const b=calculate(data,state,state.decks.b,s);
-    return {s,a,b,delta:compare(a,b)};
-  });
-  const toggle=(label,key)=>check(label,state.settings[key],value=>{
-    apply(draft=>{draft.settings[key]=value;},false);
-    const results=view.querySelector('#results');
-    results.replaceChildren(...raidResults(all));
-  });
-  const output=el('div',{id:'results',className:'stack'},raidResults(all));
-  return [hero('레이드 덱 계산기','5인 덱을 편성하고 보유효과 조건별 120초 공격 지표를 비교하세요.'),
+  const all=comparisonModes.map(mode=>({mode,result:calculate(data,state,state.decks.a,mode)}));
+  const [full,excluded]=all.map(item=>item.result);
+  const delta=compare(full,excluded);
+  return [hero('레이드 덱 계산기','같은 5인 덱에서 디지몬·장비 보유효과를 둘 다 뺐을 때의 변화를 비교하세요.'),
     el('div',{className:'stack'},
-      section(el('div',{className:'row between'},el('h2',{},'콘텐츠 설정'),el('a',{href:'#account',className:'chip'},'보유효과 빠른 수정 ↗')),
-        row(toggle('디지몬 보유효과 적용','owned'),toggle('장비 보유효과 적용','equipment')),
+      section(el('div',{className:'row between'},el('h2',{},'계산 설정'),el('a',{href:'#account',className:'chip'},'보유효과 수정')),
         el('div',{className:'fields'},
           field('레이드 보스 속성',select([['','중립 · 100%'],...attributes.map(key=>[key,key])],state.settings.boss,value=>settings('boss',value))),
           field('세트 퍼센트 중첩',select([['add','합연산 가정'],['multiply','곱연산 가정']],state.settings.stacking,value=>settings('stacking',value))),
-          field('고정 추가 피해',select([['separate','별도 표시'],['perAttack','일반 공격당 1회 가산 가정']],state.settings.flatMode,value=>settings('flatMode',value))))),
-      state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('p',{},'게임에 표시된 공격력과 속성 강화값을 보관함에 입력하면 덱에서 선택할 수 있습니다.'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
-      el('div',{className:'grid'},deck('a'),deck('b')),output)];
+          field('고정 추가 피해',select([['separate','별도 표시'],['perAttack','일반 공격당 1회 가산 가정']],state.settings.flatMode,value=>settings('flatMode',value)),
+            '예를 들어 +100은 발동한 세트효과가 정해진 대상에게 더해 주는 피해 100입니다. 가산 모드는 일반 공격당 한 번 더하는 계산 가정입니다.'))),
+      state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
+      deck(),
+      section(el('h2',{},'120초 덱 공격 지표'),
+        el('div',{className:'result-grid'},all.map(({mode,result},i)=>el('article',{className:'metric'},
+          el('h3',{},i===0?'디지몬·장비 보유효과 적용':'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(result.total))))),
+        el('p',{},'제외 시 변화량 '+n(delta.difference)+' · '+(delta.relative===null?'변화율 —':n(delta.relative)+'%')),
+        el('small',{},'공격 횟수는 추정치입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
+      section(el('h2',{},'디지몬별 예상 공격력'),attackMatrix(all),all.map(({mode,result})=>breakdown(result,mode))))];
 }
 
-function attackMatrix(all,key) {
-  const rows=all[0][key].rows;
+function attackMatrix(all) {
+  const rows=all[0].result.rows;
   if (!rows.length) return null;
-  return el('div',{className:'stack'},el('h3',{},deckNames[key]),
-    el('div',{className:'scroll',tabIndex:0,'aria-label':`${deckNames[key]} 조건별 예상 공격력`},
-      el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},'디지몬'),
-        all.map(({s})=>el('th',{scope:'col'},s.name)))),
-      el('tbody',{},rows.map((record,index)=>el('tr',{},el('th',{scope:'row'},labelOf(record.mon)),
-        all.map(item=>el('td',{},n(item[key].rows[index].attack)))))))));
-}
-
-function raidResults(all) {
-  const selected=all.find(item=>item.s===currentScenario());
-  const effects=(label,items)=>el('div',{},el('h3',{},label),
-    items.length?el('ul',{},items.map(item=>el('li',{},item.name))):el('small',{},'없음'));
-  return [
-    section(el('h2',{},'120초 덱 공격 지표'),
-      el('div',{className:'result-grid'},all.map(({s,a,b,delta})=>el('article',{className:`metric${s===selected.s?' selected':''}`},
-        el('h3',{},s.name),el('strong',{},`A  ${n(a.total)}`),el('strong',{},`B  ${n(b.total)}`),
-        el('small',{},`B − A  ${n(delta.difference)} · ${delta.relative===null?'증가율 —':n(delta.relative)+'%'}`)))),
-      el('small',{},'공격 횟수는 추정치입니다. 방어력·방어관통과 미확정 특수공격은 지표에서 제외됩니다. 성장단계 미확인 개체는 단발 지표를 표시하며 해당 덱의 합계와 증감률은 보류합니다.')),
-    section(el('h2',{},'디지몬별 예상 공격력'),attackMatrix(all,'a'),attackMatrix(all,'b'),all.map(({s,a,b})=>el('div',{className:'stack'},breakdown(a,'a',s),breakdown(b,'b',s)))),
-    section(el('h2',{},'덱 B의 세트효과 변화'),
-      el('div',{className:'grid'},effects('새로 발동',selected.delta.gained),effects('사라짐',selected.delta.lost)),
-      el('a',{href:'#effects',className:'chip'},'전체 세트효과 확인 ↗'))
-  ];
+  return el('div',{className:'scroll',tabIndex:0,'aria-label':'조건별 예상 공격력'},
+    el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},'디지몬'),
+      all.map(({mode})=>el('th',{scope:'col'},mode.name)))),
+    el('tbody',{},rows.map((record,index)=>el('tr',{},el('th',{scope:'row'},labelOf(record.mon)),
+      all.map(item=>el('td',{},n(item.result.rows[index].attack))))))));
 }
 
 function editor(existing) {
@@ -175,7 +166,11 @@ function editor(existing) {
       critDmg:Number(criticalDamage.value),legacyCritical:criticalDamage.value===''?mon.legacyCritical:null,
       attributes:Object.fromEntries(attributes.filter(key=>attrInputs[key].value!=='').map(key=>[key,Number(attrInputs[key].value)])),
       passiveDamage:Number(passive.value),passiveChance:Number(chance.value)};
-    if (apply(d=>{d.inventory=existing?d.inventory.map(r=>r.id===existing.id?value:r):[...d.inventory,value];})) dialog.close();
+    if (apply(d=>{d.inventory=existing?d.inventory.map(r=>r.id===existing.id?value:r):[...d.inventory,value];},false)) {
+      if (!existing) inventoryQuery='';
+      dialog.close();
+      render();
+    }
   }},
   el('h2',{},existing?'디지몬 수정':'디지몬 등록'),
   el('p',{},'게임 화면에 표시된 수치를 입력하세요. 괄호 안의 공격력·확률은 표시값에 포함되어 있습니다.'),
@@ -219,7 +214,7 @@ function box() {
     }) : [el('p',{},state.inventory.length?'검색 결과가 없습니다.':'등록된 디지몬이 없습니다.')]));
   }
   update();
-  return [hero('내 디지몬 보관함','같은 종류도 육성 상태별로 등록할 수 있습니다. 능력치 수정은 편성과 프리셋에 바로 반영됩니다.'),
+  return [hero('내 디지몬 보관함',`등록한 디지몬 ${state.inventory.length}개 · 검색어를 지우면 모든 개체를 볼 수 있습니다.`),
     el('div',{className:'stack'},section(field('보관함 검색',el('input',{type:'search',value:inventoryQuery,oninput:event=>{
       inventoryQuery=event.target.value;update();
     }})),row(button('디지몬 등록',()=>editor(),{className:'primary'}))),list)];
@@ -254,7 +249,7 @@ function effectsPage() {
   const list=el('div',{className:'panel'});
   const speciesNames=new Map(data.species.map(item=>[item.id,item.name]));
   function update() {
-    const all=calculate(data,state,state.decks[ruleDeck],currentScenario()).effects;
+    const all=calculate(data,state,state.decks.a,comparisonModes[0]).effects;
     const found=all.filter(e=>(ruleFilter!=='active'||e.active) && searchMatch(ruleQuery,
       [e.name,...Object.keys(e.required).map(id=>speciesNames.get(id)),...(e.targets??[]).map(id=>speciesNames.get(id))])).sort(byName);
     list.replaceChildren(el('p',{},`표시 ${found.length}개 · 발동 ${all.filter(e=>e.active).length}개`),...found.map(effect=>
@@ -272,9 +267,8 @@ function effectsPage() {
   return [hero('세트효과','덱 편성에 따라 판정합니다. 조건과 대상, 검증 상태를 확인하세요.'),
     el('div',{className:'stack'},section(el('div',{className:'fields'},
       field('효과 검색',el('input',{type:'search',value:ruleQuery,oninput:event=>{ruleQuery=event.target.value;update();}})),
-      field('편성 기준',select([['a','덱 A'],['b','덱 B']],ruleDeck,value=>{ruleDeck=value;update();})),
       field('표시',select([['all','전체 보기'],['active','발동만 보기']],ruleFilter,value=>{ruleFilter=value;update();}))),
-      check('검증 대기 중인 효과도 포함',state.settings.allPending,value=>{settings('allPending',value,false);update();})),list)];
+      check('보류된 개인 효과도 포함',state.settings.allPending,value=>{settings('allPending',value,false);update();})),list)];
 }
 
 function growth() {
@@ -305,7 +299,7 @@ function backups() {
       const file=event.target.files[0];
       if (!file) return;
       const json=JSON.parse(await file.text());
-      backupCandidate={state:importBackup(json,data),version:json.version};
+      backupCandidate={state:preservePreviousDeck(importBackup(json,data)),version:json.version};
       render();
     } catch(error) {announce(`백업 검증 실패 · ${error.message}`);render();}
   }});
@@ -321,14 +315,14 @@ function backups() {
               download('digimon-raid-before-restore.json',backup(state));
               restore(backupCandidate.state);
               state=backupCandidate.state;backupCandidate=undefined;
-              presetSelection={a:'',b:''};render();announce('복원했습니다.');
+              presetSelection='';render();announce('복원했습니다.');
             } catch(error) {announce(error.message);}
           },{className:'primary'}),button('취소',()=>{backupCandidate=undefined;render();}))):null),
       state.settings.legacyArchive?section(el('h2',{},'이전 저장 데이터'),row(button('v0.5 원본 내보내기',()=>
         download('digimon-raid-v05-original.json',{version:1,state:state.settings.legacyArchive})))):null)];
 }
 
-const pages={raid,box,account,effects:effectsPage,growth,backup:backups};
+const pages={raid,decks:deckLibrary,box,account,effects:effectsPage,growth,backup:backups};
 function render() {
   const key=location.hash.slice(1);
   const page=Object.hasOwn(pages,key)?key:'raid';
@@ -342,11 +336,12 @@ function render() {
 
 try {
   data=await loadData();
-  state=loadState(data);
+  state=preservePreviousDeck(loadState(data));
+  persist(state,localStorage,['decks']);
   document.querySelector('#version').textContent=`앱 1.0.0 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
-    try {state=loadState(data);render();} catch(error) {announce(error.message);}
+    try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
   });
   render();
 } catch(error) {

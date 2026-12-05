@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {validateData} from '../public/js/data.js';
 import {attackCounts,calculate,compare,scenarios,simulate} from '../public/js/engine.js';
-import {backup,defaults,importBackup,loadState,newMon,normalizeSlots,persist,restore} from '../public/js/storage.js';
+import {backup,defaults,importBackup,loadState,newMon,normalizeSlots,preservePreviousDeck,persist,restore} from '../public/js/storage.js';
 
 const data=Object.fromEntries(['species','effects','combat'].map(key=>[
   key,JSON.parse(readFileSync(new URL(`../public/data/${key}.json`,import.meta.url)))
@@ -74,6 +74,19 @@ test('네 보유효과 조건이 각각 독립적이며 다른 배율을 보존�
   assert.deepEqual(state,original);
 });
 
+test('원본 효과를 기본 적용하고 기존 덱 B를 덱 보관함으로 옮긴다',()=>{
+  assert.ok(data.effects.every(effect=>effect.status!=='pending' && effect.defaultEnabled));
+  const state=team(['아구몬','가지몬']);
+  state.decks.b=normalizeSlots([state.inventory[1].id]);
+  const oldA=[...state.decks.a], oldB=[...state.decks.b];
+  preservePreviousDeck(state);
+  preservePreviousDeck(state);
+  assert.deepEqual(state.decks.a,oldA);
+  assert.equal(state.decks.presets.length,1);
+  assert.deepEqual(state.decks.presets[0].slots,oldB);
+  assert.ok(state.decks.b.every(id=>id===null));
+});
+
 test('크리티컬 실측 비율, 기대값, 속성 강화 및 패시브',()=>{
   const state=team(['아구몬'],{atk:545839,crit:100,critDmg:46});
   close(result(state).rows[0].attack,960676,1.0);
@@ -95,11 +108,11 @@ test('종류가 같아도 개체는 구분하고 중복 개체를 제외한다',
   assert.equal(calculated.rows.length,4);
   assert.ok(calculated.active.some(effect=>effect.id==='r199'));
   for (const row of calculated.rows) {
-    assert.equal(row.flat,15);
+    assert.equal(row.flat,115);
     assert.equal(row.attack,100);
   }
   state.settings.flatMode='perAttack';
-  assert.equal(result(state).rows[0].attack,115);
+  assert.equal(result(state).rows[0].attack,215);
   state.decks.a=[a,a,b,null,null];
   assert.ok(!result(state).active.some(effect=>effect.id==='r199'));
 });
