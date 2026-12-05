@@ -64,15 +64,25 @@ function attackTimes(counts, duration) {
   return Array.from({length:actions},(_,i)=>duration*(i+1)/actions);
 }
 
-function partyPassiveMultiplier(times, sources) {
-  if (!times.length || !sources.length) return 1;
-  return sum(times.map(time=>product(sources.map(({mon,times:triggers})=>{
-    const seconds=mon.passiveSeconds ?? 30;
-    // Simultaneous attacks use the buffs active before that instant.
-    const attempts=triggers.filter(trigger=>trigger<time && time-trigger<seconds).length;
-    const active=1-(1-fraction(mon.passiveChance))**attempts;
-    return multiplier(active*mon.passiveDamage);
-  }))))/times.length;
+function passiveMultipliers(mon, times, sources) {
+  const isStart=mon.passiveTrigger!=='afterAttack';
+  const start=isStart ? multiplier(fraction(mon.passiveChance)*mon.passiveDamage) : 1;
+  if (!times.length) return {passive:mon.passiveSeconds===undefined?start:1,partyPassive:1};
+  let combined=0;
+  let partyTotal=0;
+  for (const time of times) {
+    const party=product(sources.map(({mon:source,times:triggers})=>{
+      const seconds=source.passiveSeconds??30;
+      // Simultaneous attacks use the buffs active before that instant.
+      const attempts=triggers.filter(trigger=>trigger<time && time-trigger<seconds).length;
+      const active=1-(1-fraction(source.passiveChance))**attempts;
+      return multiplier(active*source.passiveDamage);
+    }));
+    const startsActive=mon.passiveSeconds===undefined || time<mon.passiveSeconds;
+    combined+=party*(startsActive?start:1);
+    partyTotal+=party;
+  }
+  return {passive:combined/times.length,partyPassive:partyTotal/times.length};
 }
 
 export function calculate(data, state, slots, scenario) {
@@ -98,9 +108,7 @@ export function calculate(data, state, slots, scenario) {
     const set = setMultiplier(applicable.filter(effect=>effect.kind==='percent'),state.settings.stacking);
     const flat = sum(applicable.filter(effect=>effect.kind==='flat').map(effect=>effect.value));
     const attribute = (mon.attributes[state.settings.boss] ?? 100)/100;
-    const startPassive = mon.passiveTrigger==='afterAttack' ? 1 : multiplier(fraction(mon.passiveChance)*mon.passiveDamage);
-    const partyPassive = partyPassiveMultiplier(times,sources);
-    const passive = startPassive*partyPassive;
+    const {passive,partyPassive}=passiveMultipliers(mon,times,sources);
     const critical = mon.legacyCritical === null
       ? 1+fraction(mon.crit)*(data.combat.criticalBase/100+mon.critDmg/100-1) : 1;
     const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);

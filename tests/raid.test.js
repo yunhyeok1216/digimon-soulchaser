@@ -108,7 +108,11 @@ test('공격 직후 파티 패시브는 후속 공격에만 확률과 지속 시
   assert.deepEqual(result(state,scenarios[0],database).rows.map(row=>row.partyPassive),[1,1]);
   state.inventory[0].passiveTrigger='start';
   const initial=result(state,scenarios[0],database);
-  close(initial.rows[0].passive,1.042);
+  close(initial.rows[0].passive,1);
+  state.inventory[0].passiveSeconds=30;
+  close(result(state,scenarios[0],database).rows[0].passive,1+.042/5);
+  delete state.inventory[0].passiveSeconds;
+  close(result(state,scenarios[0],database).rows[0].passive,1.042);
   close(initial.rows[1].passive,1);
   assert.deepEqual(importBackup(backup(state),data).inventory,state.inventory);
 });

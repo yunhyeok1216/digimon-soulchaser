@@ -170,17 +170,9 @@ function editor(existing) {
   const critical=number(mon.crit,{max:100,required:true});
   const criticalDamage=number(mon.legacyCritical===null?mon.critDmg:null,{required:mon.legacyCritical===null});
   const passive=number(mon.passiveDamage),chance=number(mon.passiveChance,{max:100});
-  const duration=number(mon.passiveSeconds??30,{min:0.1,max:120,required:true});
-  const durationField=field('파티 효과 지속 시간 (초)',duration,
-    '예: 60% 확률로 30초 동안 7% 증가라면 발동 확률 60, 지속 시간 30, 데미지 증가 7을 입력하세요.');
-  let attackTriggered=mon.passiveTrigger==='afterAttack';
-  const specialPassive=check('공격 턴 직후 발동 · 파티 전원',attackTriggered,value=>{
-    attackTriggered=value;
-    durationField.hidden=!value;
-    duration.disabled=!value;
-  });
-  durationField.hidden=!attackTriggered;
-  duration.disabled=!attackTriggered;
+  const duration=number(mon.passiveSeconds??30,{min:0.1,max:data.combat.duration,required:true});
+  const trigger=select([['start','전투 시작 시'],['afterAttack','공격 턴 직후 · 파티 전원']],
+    mon.passiveTrigger??'start',()=>{});
   const attrInputs=Object.fromEntries(attributes.map(attr=>[attr,number(mon.attributes[attr],{placeholder:'100'})]));
   const dialog=el('dialog',{className:'panel'});
   const form=el('form',{className:'stack',onsubmit:event=>{
@@ -192,8 +184,8 @@ function editor(existing) {
       atk:Number(attack.value),crit:Number(critical.value),
       critDmg:Number(criticalDamage.value),legacyCritical:criticalDamage.value===''?mon.legacyCritical:null,
       attributes:Object.fromEntries(attributes.filter(key=>attrInputs[key].value!=='').map(key=>[key,Number(attrInputs[key].value)])),
-      passiveDamage:Number(passive.value),passiveChance:Number(chance.value),passiveTrigger:attackTriggered?'afterAttack':'start',
-      ...(attackTriggered?{passiveSeconds:Number(duration.value)}:{})};
+      passiveDamage:Number(passive.value),passiveChance:Number(chance.value),
+      passiveTrigger:trigger.value,passiveSeconds:Number(duration.value)};
     if (apply(d=>{d.inventory=existing?d.inventory.map(r=>r.id===existing.id?value:r):[...d.inventory,value];},false)) {
       if (!existing) inventoryQuery='';
       dialog.close();
@@ -207,7 +199,7 @@ function editor(existing) {
       `기본 ${data.combat.criticalBase}%에 더하는 증가율입니다.${mon.legacyCritical===null?'':` 이전 값 ${mon.legacyCritical}%의 의미를 확인한 뒤 입력하세요.`}`),
     attributes.map(attr=>field(`${attr} 속성 강화 (%)`,attrInputs[attr])),
     field('패시브 데미지 증가 (%)',passive),field('패시브 발동 확률 (%)',chance),
-    specialPassive,durationField),
+    field('패시브 발동 조건',trigger),field('패시브 지속 시간 (초)',duration)),
   row(el('button',{type:'submit',className:'primary'},'저장'),button('닫기',()=>dialog.close())));
   if (existing && !meta(mon)) speciesInput.required=false;
   dialog.append(form);
@@ -363,7 +355,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.6 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.7 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

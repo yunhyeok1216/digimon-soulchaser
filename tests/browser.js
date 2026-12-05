@@ -48,13 +48,15 @@ try {
     await dialog.getByLabel('종류').fill(species);
     await dialog.getByLabel('개체 별칭').fill(alias);
     await dialog.getByLabel('공격력',{exact:true}).fill(atk);
-    await dialog.getByLabel('파티 효과 지속 시간 (초)').waitFor({state:'hidden'});
+    const trigger=dialog.getByLabel('패시브 발동 조건');
+    const duration=dialog.getByLabel('패시브 지속 시간 (초)');
+    assert.equal(await trigger.inputValue(),'start');
+    assert.equal(await duration.inputValue(),'30');
     if(species==='쿼츠몬'){
-      await dialog.getByRole('checkbox',{name:'공격 턴 직후 발동 · 파티 전원'}).check();
-      await dialog.getByLabel('파티 효과 지속 시간 (초)').waitFor();
+      await trigger.selectOption('afterAttack');
+      await duration.fill('45');
       await dialog.getByLabel('패시브 데미지 증가 (%)').fill('7');
       await dialog.getByLabel('패시브 발동 확률 (%)').fill('60');
-      assert.equal(await dialog.getByLabel('파티 효과 지속 시간 (초)').inputValue(),'30');
     }
     await dialog.getByRole('button',{name:'저장',exact:true}).click();
     await dialog.waitFor({state:'hidden'});
