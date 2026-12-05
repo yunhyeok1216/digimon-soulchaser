@@ -2776,14 +2776,16 @@
   {
     "id": "d198",
     "name": "츄몬(전회)",
-    "aliases": [],
+    "aliases": [
+      "휴몬(전회)"
+    ],
     "attribute": "바이러스",
     "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.3",
     "status": "source",
     "source": "HWPX / v0.5"
   },
@@ -3663,113 +3665,85 @@
     "id": "d261",
     "name": "가지몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "바이러스",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.3",
     "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
   },
   {
     "id": "d262",
     "name": "가지몬(전회)",
     "aliases": [],
-    "attribute": null,
+    "attribute": "바이러스",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.3",
     "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
   },
   {
     "id": "d263",
     "name": "머슈몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "바이러스",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.3",
     "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
   },
   {
     "id": "d264",
     "name": "머슈몬(전회)",
     "aliases": [],
-    "attribute": null,
+    "attribute": "바이러스",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.3",
     "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
   },
   {
     "id": "d265",
     "name": "호크몬",
     "aliases": [],
-    "attribute": null,
+    "attribute": "프리",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.3",
     "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
   },
   {
     "id": "d266",
     "name": "호크몬(전회)",
     "aliases": [],
-    "attribute": null,
+    "attribute": "프리",
     "stage": null,
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
+    "patch": "2026.12.06.3",
     "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
-  },
-  {
-    "id": "d267",
-    "name": "스타몬(전회)",
-    "aliases": [],
-    "attribute": null,
-    "stage": null,
-    "hits": [
-      1
-    ],
-    "special": null,
-    "patch": "2026.12.06.1",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
-  },
-  {
-    "id": "d268",
-    "name": "휴몬(전회)",
-    "aliases": [],
-    "attribute": null,
-    "stage": null,
-    "hits": [
-      1
-    ],
-    "special": null,
-    "patch": "2026.12.06.1",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
   },
   {
     "id": "d269",

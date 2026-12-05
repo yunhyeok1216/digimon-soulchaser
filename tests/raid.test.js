@@ -25,8 +25,8 @@ const memory=()=>{
 
 test('참조 무결성과 초기 데이터 수량',()=>{
   validateData(data);
-  assert.equal(data.species.length,278);
-  assert.equal(data.effects.length,208);
+  assert.equal(data.species.length,276);
+  assert.equal(data.effects.length,207);
   assert.equal(data.effects.filter(r=>r.required[species('플래티나워매몬').id]&&r.value===10).length,1);
   assert.throws(()=>validateData({...data,effects:[{...rule('r046'),required:{bad:1}}]}),/참조/);
 });
@@ -39,6 +39,26 @@ test('추가 디지몬의 속성과 다크니스 모드의 별도 배치 효과'
   assert.equal(result(state).rows[1].set,1.15);
   assert.equal(result(state).total,null);
   assert.ok(!result(team(['아폴로몬','아구몬'])).active.some(effect=>effect.id==='r208'));
+});
+
+test('가지몬 계열 속성, 츄몬 효과 정정, 래피드몬과 메탈시드라몬의 별도 조건',()=>{
+  for (const [name,attribute] of Object.entries({'가지몬':'바이러스','머슈몬':'바이러스','호크몬':'프리'})) {
+    for (const form of [name,name+'(전회)']) assert.equal(species(form).attribute,attribute);
+  }
+  assert.equal(species('스타몬(전회)'),undefined);
+  assert.equal(rule('r026'),undefined);
+  assert.deepEqual(rule('r027').required,{[species('츄몬(전회)').id]:1});
+  assert.ok(result(team(['츄몬(전회)'])).active.some(effect=>effect.id==='r027'));
+  assert.equal(rule('r130').required[species('래피드몬(전회)').id],1);
+  assert.equal(rule('r130').required[species('메탈시드라몬').id],1);
+  const state=team(['츄몬(전회)','아구몬']);
+  state.inventory[0].speciesId='d268';
+  state.inventory[1].speciesId='d267';
+  const saved=importBackup(backup(state),data);
+  assert.equal(saved.inventory[0].speciesId,species('츄몬(전회)').id);
+  assert.equal(saved.inventory[1].legacyName,'스타몬(전회)');
+  assert.equal(saved.inventory[1].speciesId,null);
+  assert.deepEqual(saved.decks,state.decks);
 });
 
 test('네 보유효과 조건이 각각 독립적이며 다른 배율을 보존한다',()=>{

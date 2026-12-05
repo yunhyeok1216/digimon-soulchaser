@@ -123,9 +123,40 @@ export function migrateLegacy(old, data) {
   return validateState(state,data);
 }
 
+function resolveCorrectedSpecies(state, data) {
+  if (!data.species.some(row=>row.id==='d198' && row.aliases.includes('휴몬(전회)'))) return state;
+  for (const mon of state?.inventory ?? []) {
+    if (mon?.speciesId==='d268') mon.speciesId='d198';
+    if (mon?.speciesId==='d267') {
+      mon.speciesId=null;
+      mon.legacyName='스타몬(전회)';
+    }
+  }
+  const settings=state?.settings;
+  if (Array.isArray(settings?.legacyEffects)) {
+    const retired=[];
+    settings.legacyEffects=settings.legacyEffects.filter(effect=>{
+      if (Object.hasOwn(effect.required??{},'d267') || effect.targets?.includes('d267')) {
+        retired.push(effect);
+        return false;
+      }
+      if (Object.hasOwn(effect.required??{},'d268')) {
+        effect.required.d198=(effect.required.d198??0)+effect.required.d268;
+        delete effect.required.d268;
+      }
+      if (effect.targets?.includes('d268')) {
+        effect.targets=[...new Set(effect.targets.map(id=>id==='d268'?'d198':id))];
+      }
+      return true;
+    });
+    if (retired.length) settings.retiredSpeciesEffects=[...(settings.retiredSpeciesEffects??[]),...retired];
+  }
+  return state;
+}
+
 export function importBackup(json,data) {
   assert(object(json) && (json.version===1 || json.version===2),'지원하지 않는 백업 버전입니다.');
-  return json.version===1 ? migrateLegacy(json.state,data) : validateState(json.state,data);
+  return json.version===1 ? migrateLegacy(json.state,data) : validateState(resolveCorrectedSpecies(structuredClone(json.state),data),data);
 }
 
 export function backup(state) {
@@ -153,7 +184,7 @@ export function loadState(data, storage=localStorage) {
       return restored;
     }
   }
-  return validateState(state,data);
+  return validateState(resolveCorrectedSpecies(state,data),data);
 }
 
 export function persist(state, storage=localStorage, keys=parts) {

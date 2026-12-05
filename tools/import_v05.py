@@ -25,14 +25,15 @@ fixes = {
     '황제드라몬:드래곤모드': '황제드라몬: 드래곤 모드',
     '엑스브이몬몬(전회)': '엑스브이몬(전회)', '오파니몬 폴다운모드': '오파니몬:폴다운모드',
     '기루다몬': '가루다몬', '성숙시': '성숙기', '레이머 레벨': '테이머 레벨',
-    '황금무사면': '황금무사몬'
+    '황금무사면': '황금무사몬', '휴몬(전회)': '츄몬(전회)'
 }
 def clean(value):
     for wrong, correct in fixes.items():
         value = value.replace(wrong, correct)
     return value
 
-source_species = {}
+source_correction_patch = '2026.12.06.3'
+species = {}
 for line in lines[start+1:end]:
     match = re.fullmatch(r'\d\) (\S+)종', line)
     if match:
@@ -50,17 +51,24 @@ print('Species discrepancies:', [(row, source_species.get(clean(row['name']))) f
 print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) for row in seed['digimon']}))
 
 version = '2026.12.06.1'
+correction_patch = '2026.12.06.3'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
-    record = dict(id=f'd{len(species)+1:03}', name=name, aliases=[], attribute=attribute,
+    number = len(species) + 1
+    if number >= 267:
+        number += 2  # Retired IDs d267 and d268 remain reserved.
+    record = dict(id=f'd{number:03}', name=name, aliases=[], attribute=attribute,
                   stage=stage, hits=[1, .1] if name=='황제드라몬:팔라딘모드' else [1],
                   special=None, patch=version, status=status, source=source)
     species[name] = record
 
 for entry in seed['digimon']:
     add(clean(entry['name']), entry['attribute'], entry['stage'], 'source', 'HWPX / v0.5')
-for name in ['가지몬','가지몬(전회)','머슈몬','머슈몬(전회)','호크몬','호크몬(전회)','스타몬(전회)','휴몬(전회)']:
-    add(name, source='HWPX 세트효과 목록. 속성·성장단계 확인 대기')
+for name, attribute in [('가지몬','바이러스'),('머슈몬','바이러스'),('호크몬','프리')]:
+    for form in (name, f'{name}(전회)'):
+        add(form, attribute, source='HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기')
+        species[form]['patch'] = correction_patch
+species['츄몬(전회)']['patch'] = correction_patch
 for name, stage in [('에이션트볼케몬','궁극체'), ('쿼츠몬','초궁극체'), ('코테몬',None),
                     ('코테몬(전회)',None), ('무사몬(전회)',None), ('아수라몬(전회)',None),
                     ('무사몬',None), ('아수라몬',None), ('황금무사몬',None)]:
@@ -85,6 +93,8 @@ for wrong, correct in fixes.items():
 
 effects = []
 for raw in seed['rules']:
+    if raw['id'] == 26:
+        continue  # Retired r026.
     label = clean(raw['label']).split('  (이하', 1)[0]
     required = [clean(name) for name in raw['required']]
     targets = []
@@ -92,7 +102,8 @@ for raw in seed['rules']:
     status = 'pending'
     if raw['id'] == 130:
         required = [*required[:-1], '래피드몬(전회)', '메탈시드라몬']
-        issue = '원문 구분자 누락. 두 종류로 해석했으며 발동 조건 확인 대기'
+        label = label.replace('래피드몬(전회) 메탈시드라몬','래피드몬(전회), 메탈시드라몬')
+        issue = '래피드몬(전회)과 메탈시드라몬을 각각 1마리로 참조하는 조건 확인. 적용 대상 범위 확인 대기'
         targets = required
     elif '계열(' in label:
         family = label.split('계열(', 1)[1].split(')', 1)[0].split('(')[0]
@@ -107,9 +118,9 @@ for raw in seed['rules']:
         targets = [required[0], f'{required[0]}(전회)']
     if raw['id'] == 149:
         label = label.replace('아구몬 계열', '파피몬 계열')
-    if raw['id'] in (46, 117):
+    if raw['id'] in (27, 46, 117):
         status = 'verified'
-    if raw['target'] == 'party' and raw['kind'] == 'percent' and '파티' not in label:
+    if issue is None and raw['target'] == 'party' and raw['kind'] == 'percent' and '파티' not in label:
         issue = '원문 공통 주석에 따라 파티 데미지로 해석'
     missing = [name for name in required+targets if name not in species]
     assert not missing, (raw, missing)
@@ -122,11 +133,11 @@ for raw in seed['rules']:
         required={species[name]['id']: count for name,count in needs.items()},
         targets=[species[name]['id'] for name in targets] if targets else None,
         kind=raw['kind'], value=raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
-        status=status, patch=version, issue=issue, defaultEnabled=raw['enabled'] and raw['id']!=130,
+        status=status, patch=correction_patch if raw['id'] in (27,130) else version, issue=issue, defaultEnabled=raw['enabled'] and raw['id']!=130,
         source='사용자 정정 / HWPX' if status=='verified' else 'HWPX / v0.5'))
 
 def effect(name, required, kind, value, targets=None):
-    effects.append(dict(id=f'r{len(effects)+1:03}',name=name,
+    effects.append(dict(id=f'r{len(effects)+2:03}',name=name,
         required={species[key]['id']:value for key,value in required.items()},
         kind=kind,value=value,targets=[species[key]['id'] for key in targets] if targets else None,
         stacking='settings' if kind=='percent' else 'add',status='verified',patch=version,
@@ -143,7 +154,7 @@ effect('코테몬 3마리 배치 시 추가 데미지 15',{'코테몬':3},'flat'
 effect(f'{dark_apollo} 배치 시 데미지 15% 증가',{dark_apollo:1},'percent',15)
 effects[-1]['patch'] = user_patch
 
-combat = dict(version=user_patch, duration=120, criticalBase=130, delay=1, stages={
+combat = dict(version=correction_patch, duration=120, criticalBase=130, delay=1, stages={
     stage: dict(gauge=gauge, maxActions=int(120//(100/gauge+1)), specialCount=0,
                 specialCoefficient=None,specialMode='unknown',status='estimated')
     for stage,gauge in [('초궁극체',40),('궁극체',30),('완전체',25),('성숙기',40),('성장기',40),('아머체',40)]

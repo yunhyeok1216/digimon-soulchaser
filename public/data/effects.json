@@ -1075,7 +1075,7 @@
   },
   {
     "id": "r130",
-    "name": "메탈그레이몬(전회), 메탈가루몬, 메가로그라우몬(전회), 래피드몬(전회) 메탈시드라몬 10%",
+    "name": "메탈그레이몬(전회), 메탈가루몬, 메가로그라우몬(전회), 래피드몬(전회), 메탈시드라몬 10%",
     "required": {
       "d085": 1,
       "d083": 1,
@@ -1094,8 +1094,8 @@
     "value": 10.0,
     "stacking": "settings",
     "status": "pending",
-    "patch": "2026.12.06.1",
-    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "patch": "2026.12.06.3",
+    "issue": "래피드몬(전회)과 메탈시드라몬을 각각 1마리로 참조하는 조건 확인. 적용 대상 범위 확인 대기",
     "defaultEnabled": false,
     "source": "HWPX / v0.5"
   },
@@ -1811,22 +1811,6 @@
     "patch": "2026.12.06.1",
     "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
     "defaultEnabled": true,
-    "source": "HWPX / v0.5"
-  },
-  {
-    "id": "r026",
-    "name": "스타몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
-    "required": {
-      "d267": 1
-    },
-    "targets": null,
-    "kind": "flat",
-    "value": 100,
-    "stacking": "add",
-    "status": "pending",
-    "patch": "2026.12.06.1",
-    "issue": null,
-    "defaultEnabled": false,
     "source": "HWPX / v0.5"
   },
   {
@@ -3387,19 +3371,19 @@
   },
   {
     "id": "r027",
-    "name": "휴몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "name": "츄몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
     "required": {
-      "d268": 1
+      "d198": 1
     },
     "targets": null,
     "kind": "flat",
     "value": 100,
     "stacking": "add",
-    "status": "pending",
-    "patch": "2026.12.06.1",
+    "status": "verified",
+    "patch": "2026.12.06.3",
     "issue": null,
     "defaultEnabled": false,
-    "source": "HWPX / v0.5"
+    "source": "사용자 정정 / HWPX"
   },
   {
     "id": "r200",
