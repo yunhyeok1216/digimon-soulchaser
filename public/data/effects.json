@@ -2065,20 +2065,23 @@
   },
   {
     "id": "r100",
-    "name": "알파몬, 알파몬:왕룡검 10%",
+    "name": "알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가",
     "required": {
       "d155": 1,
       "d156": 1
     },
-    "targets": null,
+    "targets": [
+      "d155",
+      "d156"
+    ],
     "kind": "percent",
-    "value": 10.0,
+    "value": 15,
     "stacking": "settings",
-    "status": "source",
-    "patch": "2026.12.06.1",
-    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "status": "verified",
+    "patch": "2026.12.06.6",
+    "issue": null,
     "defaultEnabled": true,
-    "source": "HWPX / v0.5"
+    "source": "사용자 정정 / HWPX"
   },
   {
     "id": "r084",

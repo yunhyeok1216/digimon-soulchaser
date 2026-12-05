@@ -32,9 +32,7 @@ def clean(value):
         value = value.replace(wrong, correct)
     return value
 
-source_correction_patch = '2026.12.06.3'
-database_version = '2026.12.06.5'
-species = {}
+source_species = {}
 for line in lines[start+1:end]:
     match = re.fullmatch(r'\d\) (\S+)종', line)
     if match:
@@ -53,7 +51,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.06.5'
+database_version = '2026.12.06.6'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -128,14 +126,19 @@ for raw in seed['rules']:
     assert not missing, (raw, missing)
     if raw['id'] == 117:
         label = '플래티나워매몬 배치 시 데미지 10% 증가'
+    if raw['id'] == 100:
+        label = '알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가'
+        targets = required
+        status = 'verified'
+        issue = None
     needs = Counter(required)
     if len(required)==1:
         needs[required[0]] = raw['copies']
     effects.append(dict(id=f'r{raw["id"]:03}', name=label,
         required={species[name]['id']: count for name,count in needs.items()},
         targets=[species[name]['id'] for name in targets] if targets else None,
-        kind=raw['kind'], value=raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
-        status=status, patch=correction_patch if raw['id'] in (27,130) else version, issue=issue, defaultEnabled=True,
+        kind=raw['kind'], value=15 if raw['id']==100 else raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
+        status=status, patch={27:correction_patch,130:correction_patch,100:database_version}.get(raw['id'],version), issue=issue, defaultEnabled=True,
         source='사용자 정정 / HWPX' if status=='verified' else 'HWPX / v0.5'))
 
 def effect(name, required, kind, value, targets=None):

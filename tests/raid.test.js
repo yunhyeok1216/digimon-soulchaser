@@ -1,3 +1,4 @@
+import {n} from '../public/js/dom.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -59,6 +60,60 @@ test('가지몬 계열 속성, 츄몬 효과 정정, 래피드몬과 메탈시�
   assert.equal(saved.inventory[1].legacyName,'스타몬(전회)');
   assert.equal(saved.inventory[1].speciesId,null);
   assert.deepEqual(saved.decks,state.decks);
+});
+
+test('등록된 배치효과 207개는 조건을 채운 편성에서 모두 발동한다',()=>{
+  const names=new Map(data.species.map(record=>[record.id,record.name]));
+  for (const effect of data.effects) {
+    const required=Object.entries(effect.required).flatMap(([id,count])=>Array(count).fill(names.get(id)));
+    const state=team(required);
+    const isolated={...data,effects:[effect]};
+    state.settings.ruleOverrides[effect.id]=false;
+    const full=result(state,scenarios[0],isolated);
+    assert.ok(full.active.some(row=>row.id===effect.id),effect.name);
+    for (const row of full.rows) {
+      const applies=effect.targets===null || effect.targets.includes(row.mon.speciesId);
+      assert.equal(row.set,applies && effect.kind==='percent'?1+effect.value/100:1,effect.name);
+      assert.equal(row.flat,applies && effect.kind==='flat'?effect.value:0,effect.name);
+    }
+    state.decks.a[required.length-1]=null;
+    assert.equal(result(state,scenarios[0],isolated).active.length,0,effect.name);
+  }
+});
+
+test('알파몬 조합 효과 15%는 두 알파몬에게 적용된다',()=>{
+  const state=team(['알파몬','알파몬:왕룡검','아구몬']);
+  const pair=rule('r100');
+  assert.equal(pair.value,15);
+  const isolated={...data,effects:[pair]};
+  const active=result(state,scenarios[0],isolated);
+  assert.equal(active.active[0].id,'r100');
+  assert.deepEqual(active.rows.map(row=>row.set),[1.15,1.15,1]);
+  state.decks.a[1]=null;
+  assert.ok(!result(state).active.some(effect=>effect.id==='r100'));
+});
+
+test('공격 직후 파티 패시브는 후속 공격에만 확률과 지속 시간을 적용한다',()=>{
+  const state=team(['아구몬','파피몬']);
+  Object.assign(state.inventory[0],{passiveTrigger:'afterAttack',passiveChance:60,passiveDamage:7,passiveSeconds:30});
+  const database=structuredClone({...data,effects:[]});
+  database.combat.stages.성장기.maxActions=5;
+  const full=result(state,scenarios[0],database);
+  for (const row of full.rows) {
+    close(row.partyPassive,1+.6*.07*4/5);
+    close(row.index,500*(1+.6*.07*4/5));
+  }
+  state.inventory[0].passiveSeconds=20;
+  assert.deepEqual(result(state,scenarios[0],database).rows.map(row=>row.partyPassive),[1,1]);
+  state.inventory[0].passiveTrigger='start';
+  const initial=result(state,scenarios[0],database);
+  close(initial.rows[0].passive,1.042);
+  close(initial.rows[1].passive,1);
+  assert.deepEqual(importBackup(backup(state),data).inventory,state.inventory);
+});
+
+test('큰 지표는 쉼표를 사용한 전체 숫자로 표시한다',()=>{
+  assert.equal(n(4.50676e16),'45,067,600,000,000,000');
 });
 
 test('네 보유효과 조건이 각각 독립적이며 다른 배율을 보존한다',()=>{

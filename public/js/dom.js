@@ -11,9 +11,10 @@ export function el(tag, props={}, ...children) {
   return node;
 }
 export const fmt = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:3});
+const smallNumber = new Intl.NumberFormat('ko-KR',{maximumSignificantDigits:6});
 export function n(value) {
   if (!Number.isFinite(value)) return '—';
-  return Math.abs(value)>=1e15 || (value!==0 && Math.abs(value)<.001) ? value.toExponential(5) : fmt.format(value);
+  return value!==0 && Math.abs(value)<.001 ? smallNumber.format(value) : fmt.format(value);
 }
 export const button = (label,click,props={}) => el('button',{type:'button',onclick:click,...props},label);
 export const section = (...content) => el('section',{className:'panel stack'},content);

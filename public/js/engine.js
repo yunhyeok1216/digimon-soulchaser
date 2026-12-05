@@ -59,6 +59,22 @@ function checked(number) {
   return number;
 }
 
+function attackTimes(counts, duration) {
+  const actions = counts.normal+counts.special;
+  return Array.from({length:actions},(_,i)=>duration*(i+1)/actions);
+}
+
+function partyPassiveMultiplier(times, sources) {
+  if (!times.length || !sources.length) return 1;
+  return sum(times.map(time=>product(sources.map(({mon,times:triggers})=>{
+    const seconds=mon.passiveSeconds ?? 30;
+    // Simultaneous attacks use the buffs active before that instant.
+    const attempts=triggers.filter(trigger=>trigger<time && time-trigger<seconds).length;
+    const active=1-(1-fraction(mon.passiveChance))**attempts;
+    return multiplier(active*mon.passiveDamage);
+  }))))/times.length;
+}
+
 export function calculate(data, state, slots, scenario) {
   const species = new Map(data.species.map(row=>[row.id,row]));
   const team = resolveTeam(slots,state.inventory);
@@ -70,21 +86,28 @@ export function calculate(data, state, slots, scenario) {
   const encyclopedia = multiplier(account.encyclopedia);
   const accountFactor = encyclopedia*(account.titleOn ? account.titleMultiplier : 1)
     *(account.costumeOn ? 1.02 : 1)*(account.tamerOn ? account.tamerMultiplier : 1);
-  const rows = team.map(mon => {
+  const attacks = team.map(mon=>{
+    const counts=attackCounts(species.get(mon.speciesId),data.combat);
+    return {mon,counts,times:attackTimes(counts,data.combat.duration)};
+  });
+  const sources=attacks.filter(({mon,times})=>mon.passiveTrigger==='afterAttack'
+    && mon.passiveChance && mon.passiveDamage && times.length);
+  const rows = attacks.map(({mon,counts,times}) => {
     const meta = species.get(mon.speciesId);
     const applicable = active.filter(effect=>effect.targets===null || effect.targets.includes(mon.speciesId));
     const set = setMultiplier(applicable.filter(effect=>effect.kind==='percent'),state.settings.stacking);
     const flat = sum(applicable.filter(effect=>effect.kind==='flat').map(effect=>effect.value));
     const attribute = (mon.attributes[state.settings.boss] ?? 100)/100;
-    const passive = 1+fraction(mon.passiveChance)*mon.passiveDamage/100;
+    const startPassive = mon.passiveTrigger==='afterAttack' ? 1 : multiplier(fraction(mon.passiveChance)*mon.passiveDamage);
+    const partyPassive = partyPassiveMultiplier(times,sources);
+    const passive = startPassive*partyPassive;
     const critical = mon.legacyCritical === null
       ? 1+fraction(mon.crit)*(data.combat.criticalBase/100+mon.critDmg/100-1) : 1;
-    const counts = attackCounts(meta,data.combat);
     const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);
     const attack = checked(single*counts.hitFactor+flat);
     const index = counts.stageKnown ? checked(attack*counts.normal+single*counts.special*(counts.coefficient ?? 0)) : null;
     return {mon,name:meta?.name ?? mon.legacyName,owned,equipment,encyclopedia,accountFactor,
-      attribute,set,flat,passive,critical,counts,single,attack,index};
+      attribute,set,flat,passive,partyPassive,critical,counts,single,attack,index};
   });
   const total = rows.some(row=>row.index===null) ? null : checked(sum(rows.map(row=>row.index)));
   return {rows,effects,active,total};

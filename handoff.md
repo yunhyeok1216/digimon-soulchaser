@@ -17,6 +17,8 @@ HTML 안의 JSON과 첨부 seed가 일치합니다. HWPX의 디지몬 본문을 
 python3 tools/import_v05.py 기존.html seed.json 기획.hwpx --out /tmp/raid-data
 ```
 
+- 알파몬과 알파몬:왕룡검 동시 배치 효과는 두 개체에게 각각 15%를 적용합니다. 각 개체의 기존 단독 배치 규칙도 유효합니다.
+
 ## 계산 가정
 
 | 항목 | 현재 동작 및 확인 사항 |

@@ -6,7 +6,7 @@ const empty = () => Array(5).fill(null);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 export const uid = () => crypto.randomUUID();
 export const newMon = speciesId => ({id:uid(),speciesId,alias:'',atk:0,crit:0,critDmg:0,
-  attributes:{},passiveDamage:0,passiveChance:0,legacyName:null,legacyCritical:null});
+  attributes:{},passiveTrigger:'start',passiveDamage:0,passiveChance:0,legacyName:null,legacyCritical:null});
 export const defaults = () => ({
   inventory:[],
   account:{encyclopedia:0,owned:0,equipment:0,titleOn:false,titleMultiplier:1,
@@ -48,6 +48,8 @@ export function validateState(state, data) {
       && typeof mon.alias === 'string' && (mon.legacyName===null || typeof mon.legacyName==='string')
       && (mon.legacyCritical===null || numeric(mon.legacyCritical))
       && ['atk','crit','critDmg','passiveDamage','passiveChance'].every(key=>numeric(mon[key]))
+      && (mon.passiveTrigger===undefined || ['start','afterAttack'].includes(mon.passiveTrigger))
+      && (mon.passiveSeconds===undefined || (numeric(mon.passiveSeconds) && mon.passiveSeconds>0 && mon.passiveSeconds<=120))
       && mon.crit<=100 && mon.passiveChance<=100 && object(mon.attributes)
       && Object.entries(mon.attributes).every(([key,n])=>attributes.includes(key) && numeric(n)), '개체 능력치 또는 ID 오류');
     ids.add(mon.id);

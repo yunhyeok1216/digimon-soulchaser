@@ -126,7 +126,7 @@ function breakdown(result,mode) {
       el('tbody',{},result.rows.map(r=>el('tr',{},el('td',{},labelOf(r.mon),
         el('small',{},`입력 ${n(r.mon.atk)} · 도감 ${f(r.encyclopedia)} · 계정 공통 ${f(r.accountFactor)}`),
         el('small',{},`디지몬 보유 ${f(r.owned)} · 장비 보유 ${f(r.equipment)} · 속성 ${f(r.attribute)}`),
-        el('small',{},`세트 ${f(r.set)} · 패시브 ${f(r.passive)} · 크리티컬 ${f(r.critical)}`),
+        el('small',{},`세트 ${f(r.set)} · 패시브 ${f(r.passive)} · 공격 후 파티 패시브 ${f(r.partyPassive)} · 크리티컬 ${f(r.critical)}`),
         el('small',{},`일반 ${r.counts.normal}회 · 일반 타격 ${r.counts.normalHits}회 (${r.counts.hitWeights.map(v=>n(v*100)+'%').join(' + ')}) · 특수 ${r.counts.special}회${r.counts.coefficient===null?'':` (${f(r.counts.coefficient)})`}`),
         el('small',{},`${r.counts.stageKnown?statuses[r.counts.status]:'성장단계 확인 대기'}${r.mon.legacyCritical===null?'':' · 이전 크리티컬 수치 확인 대기'}`)),
         el('td',{},n(r.attack)),el('td',{},r.counts.stageKnown?n(r.index):'—'),
@@ -177,6 +177,12 @@ function editor(existing) {
   const critical=number(mon.crit,{max:100,required:true});
   const criticalDamage=number(mon.legacyCritical===null?mon.critDmg:null,{required:mon.legacyCritical===null});
   const passive=number(mon.passiveDamage),chance=number(mon.passiveChance,{max:100});
+  const duration=number(mon.passiveSeconds??30,{min:0.1,max:120,required:true});
+  const durationField=field('파티 효과 지속 시간 (초)',duration);
+  const trigger=select([['start','전투 시작 시 · 자신'],['afterAttack','공격 직후 · 파티 전체']],
+    mon.passiveTrigger??'start',value=>{durationField.hidden=value!=='afterAttack';duration.disabled=durationField.hidden;});
+  durationField.hidden=trigger.value!=='afterAttack';
+  duration.disabled=durationField.hidden;
   const attrInputs=Object.fromEntries(attributes.map(attr=>[attr,number(mon.attributes[attr],{placeholder:'100'})]));
   const dialog=el('dialog',{className:'panel'});
   const form=el('form',{className:'stack',onsubmit:event=>{
@@ -188,7 +194,8 @@ function editor(existing) {
       atk:Number(attack.value),crit:Number(critical.value),
       critDmg:Number(criticalDamage.value),legacyCritical:criticalDamage.value===''?mon.legacyCritical:null,
       attributes:Object.fromEntries(attributes.filter(key=>attrInputs[key].value!=='').map(key=>[key,Number(attrInputs[key].value)])),
-      passiveDamage:Number(passive.value),passiveChance:Number(chance.value)};
+      passiveDamage:Number(passive.value),passiveChance:Number(chance.value),passiveTrigger:trigger.value,
+      ...(trigger.value==='afterAttack'?{passiveSeconds:Number(duration.value)}:{})};
     if (apply(d=>{d.inventory=existing?d.inventory.map(r=>r.id===existing.id?value:r):[...d.inventory,value];},false)) {
       if (!existing) inventoryQuery='';
       dialog.close();
@@ -201,7 +208,8 @@ function editor(existing) {
     field('크리티컬 확률 (%)',critical),field('크리티컬 데미지 증가 (%)',criticalDamage,
       `기본 ${data.combat.criticalBase}%에 더하는 증가율입니다.${mon.legacyCritical===null?'':` 이전 값 ${mon.legacyCritical}%의 의미를 확인한 뒤 입력하세요.`}`),
     attributes.map(attr=>field(`${attr} 속성 강화 (%)`,attrInputs[attr])),
-    field('패시브 데미지 증가 (%)',passive),field('패시브 발동 확률 (%)',chance)),
+    field('패시브 유형',trigger,'공격 직후 유형은 공격마다 발동 확률을 적용합니다. 재발동 시 지속 시간이 갱신된다고 가정합니다.'),
+    field('패시브 데미지 증가 (%)',passive),field('패시브 발동 확률 (%)',chance),durationField),
   row(el('button',{type:'submit',className:'primary'},'저장'),button('닫기',()=>dialog.close())));
   if (existing && !meta(mon)) speciesInput.required=false;
   dialog.append(form);
@@ -357,7 +365,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.2 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.3 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

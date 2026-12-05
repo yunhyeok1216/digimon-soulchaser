@@ -48,11 +48,17 @@ try {
     await dialog.getByLabel('종류').fill(species);
     await dialog.getByLabel('개체 별칭').fill(alias);
     await dialog.getByLabel('공격력',{exact:true}).fill(atk);
+    if(species==='쿼츠몬'){
+      await dialog.getByLabel('패시브 유형').selectOption('afterAttack');
+      await dialog.getByLabel('패시브 데미지 증가 (%)').fill('7');
+      await dialog.getByLabel('패시브 발동 확률 (%)').fill('60');
+      assert.equal(await dialog.getByLabel('파티 효과 지속 시간 (초)').inputValue(),'30');
+    }
     await dialog.getByRole('button',{name:'저장',exact:true}).click();
     await dialog.waitFor({state:'hidden'});
   }
   await page.getByRole('link',{name:'계정 설정',exact:true}).click();
-  await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('2000000');
+  await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('200000000000000');
   await page.getByLabel('장비 보유 데미지 증가 (%)').fill('200');
   await page.getByRole('button',{name:'계정 설정 저장'}).click();
   await page.getByRole('link',{name:'레이드 계산',exact:true}).click();
@@ -72,6 +78,8 @@ try {
   const attacks=await attackCells.allTextContents();
   assert.equal(attacks.length,2);
   assert.ok(new Set(attacks).size===2);
+  const totals=await page.locator('.result-grid strong').allTextContents();
+  assert.match(totals[0],/^\d{1,3}(,\d{3}){5,}(\.\d+)?$/);
   page.once('dialog',dialog=>dialog.accept('첫 번째 레이드'));
   await page.getByRole('button',{name:'현재 덱 새로 저장'}).click();
   await page.getByText('적용된 배치효과 0개',{exact:true}).click();
@@ -135,6 +143,22 @@ try {
   await page.goto(origin+'/raid/');
   await page.getByRole('heading',{name:'레이드 덱 계산기'}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.getByRole('link',{name:'보관함',exact:true}).click();
+  for (const name of ['알파몬','알파몬:왕룡검']) {
+    await page.getByRole('button',{name:'디지몬 등록'}).click();
+    const dialog=page.getByRole('dialog');
+    await dialog.getByLabel('종류').fill(name);
+    await dialog.getByRole('button',{name:'저장',exact:true}).click();
+    await dialog.waitFor({state:'hidden'});
+  }
+  await page.getByRole('link',{name:'레이드 계산',exact:true}).click();
+  await page.getByLabel('덱 슬롯 1',{exact:true}).selectOption({label:'알파몬 · 공격 0'});
+  await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption({label:'알파몬:왕룡검 · 공격 0'});
+  const applied=page.locator('details').filter({hasText:'적용된 배치효과'});
+  if (await applied.getAttribute('open')===null) await applied.locator('summary').click();
+  await applied.getByText('알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가',{exact:true}).waitFor();
+  await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption('');
+  await applied.getByText('알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가',{exact:true}).waitFor({state:'detached'});
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');
 } finally {
