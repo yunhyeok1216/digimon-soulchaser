@@ -84,6 +84,8 @@ try {
   assert.equal(await attackTable.locator('tbody tr').count(),1);
   const totals=await page.locator('.result-grid strong').allTextContents();
   assert.equal(totals.length,2);
+  assert.equal(await page.locator('.result-grid .result-range').count(),2);
+  assert.match(await attackTable.locator('.result-range').first().innerText(),/^최소 .* ~ 최대 /);
   assert.equal(totals[1],'3,400');
   assert.match(totals[0],/^\d{1,3}(,\d{3}){5,}(\.\d+)?$/);
   page.once('dialog',dialog=>dialog.accept('첫 번째 레이드'));
@@ -170,7 +172,7 @@ try {
   assert.equal(await attackTable.getByText(alphaEffect,{exact:true}).count(),0);
   for (const name of ['알파몬','알파몬:왕룡검']) {
     const row=attackTable.getByRole('row').filter({has:page.getByRole('rowheader',{name,exact:true})});
-    assert.equal(await row.locator('td').first().innerText(),'870,000,000,000,435');
+    assert.equal(await row.locator('td .expected-value').first().innerText(),'870,000,000,000,435');
   }
   await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption('');
   await alphaEntry.waitFor({state:'detached'});

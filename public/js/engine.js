@@ -64,9 +64,9 @@ function attackTimes(counts, duration) {
   return Array.from({length:actions},(_,i)=>duration*(i+1)/actions);
 }
 
-function passiveMultipliers(mon, times, sources) {
+function passiveMultipliers(mon, times, sources, probability) {
   const isStart=mon.passiveTrigger!=='afterAttack';
-  const start=isStart ? multiplier(fraction(mon.passiveChance)*mon.passiveDamage) : 1;
+  const start=isStart ? multiplier(probability(mon.passiveChance)*mon.passiveDamage) : 1;
   if (!times.length) return {passive:mon.passiveSeconds===undefined?start:1,partyPassive:1};
   let combined=0;
   let partyTotal=0;
@@ -75,7 +75,7 @@ function passiveMultipliers(mon, times, sources) {
       const seconds=source.passiveSeconds??30;
       // Simultaneous attacks use the buffs active before that instant.
       const attempts=triggers.filter(trigger=>trigger<time && time-trigger<seconds).length;
-      const active=1-(1-fraction(source.passiveChance))**attempts;
+      const active=1-(1-probability(source.passiveChance))**attempts;
       return multiplier(active*source.passiveDamage);
     }));
     const startsActive=mon.passiveSeconds===undefined || time<mon.passiveSeconds;
@@ -85,7 +85,7 @@ function passiveMultipliers(mon, times, sources) {
   return {passive:combined/times.length,partyPassive:partyTotal/times.length};
 }
 
-export function calculate(data, state, slots, scenario) {
+export function calculate(data, state, slots, scenario, probability=fraction) {
   const species = new Map(data.species.map(row=>[row.id,row]));
   const team = resolveTeam(slots,state.inventory);
   const effects = evaluateRules(team,[...data.effects,...state.settings.legacyEffects],state.settings,species);
@@ -108,9 +108,9 @@ export function calculate(data, state, slots, scenario) {
     const set = setMultiplier(applicable.filter(effect=>effect.kind==='percent'),state.settings.stacking);
     const flat = sum(applicable.filter(effect=>effect.kind==='flat').map(effect=>effect.value));
     const attribute = (mon.attributes[state.settings.boss] ?? 100)/100;
-    const {passive,partyPassive}=passiveMultipliers(mon,times,sources);
+    const {passive,partyPassive}=passiveMultipliers(mon,times,sources,probability);
     const critical = mon.legacyCritical === null
-      ? 1+fraction(mon.crit)*(data.combat.criticalBase/100+mon.critDmg/100-1) : 1;
+      ? 1+probability(mon.crit)*(data.combat.criticalBase/100+mon.critDmg/100-1) : 1;
     const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);
     const attack = checked(single*counts.hitFactor+flat);
     const index = counts.stageKnown ? checked(attack*counts.normal+single*counts.special*(counts.coefficient ?? 0)) : null;
@@ -119,6 +119,14 @@ export function calculate(data, state, slots, scenario) {
   });
   const total = rows.some(row=>row.index===null) ? null : checked(sum(rows.map(row=>row.index)));
   return {rows,effects,active,total};
+}
+
+export function calculateRange(data,state,slots,scenario) {
+  return {
+    expected:calculate(data,state,slots,scenario),
+    minimum:calculate(data,state,slots,scenario,percent=>Number(fraction(percent)===1)),
+    maximum:calculate(data,state,slots,scenario,percent=>Number(fraction(percent)>0)),
+  };
 }
 
 export function compare(a,b) {

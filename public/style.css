@@ -82,3 +82,5 @@ code {color:#b1f4df; overflow-wrap:anywhere}
 .effect-list {margin:8px 0; padding-inline-start:1.2em; overflow-wrap:anywhere}
 .effect-list li + li {margin-top:8px}
 .effect-list small {display:block; color:#aebcd0}
+
+.result-range {display:block; margin-top:4px; color:#aebcd0; overflow-wrap:anywhere}

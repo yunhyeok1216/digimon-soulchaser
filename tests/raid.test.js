@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {validateData} from '../public/js/data.js';
-import {attackCounts,calculate,compare,scenarios,simulate} from '../public/js/engine.js';
+import {attackCounts,calculate,calculateRange,compare,scenarios,simulate} from '../public/js/engine.js';
 import {backup,defaults,importBackup,loadState,newMon,normalizeSlots,preservePreviousDeck,persist,restore} from '../public/js/storage.js';
 
 const data=Object.fromEntries(['species','effects','combat'].map(key=>[
@@ -115,6 +115,23 @@ test('공격 직후 파티 패시브는 후속 공격에만 확률과 지속 시
   close(result(state,scenarios[0],database).rows[0].passive,1.042);
   close(initial.rows[1].passive,1);
   assert.deepEqual(importBackup(backup(state),data).inventory,state.inventory);
+});
+
+test('최소와 최대는 가능한 크리티컬과 지속 패시브 발동만 반영한다',()=>{
+  const state=team(['아구몬'],{crit:50,passiveChance:50,passiveDamage:20,passiveSeconds:30});
+  const database=structuredClone({...data,effects:[]});
+  database.combat.stages.성장기.maxActions=5;
+  const range=()=>calculateRange(database,state,state.decks.a,scenarios[0]);
+  let values=range();
+  close(values.minimum.total,500);
+  close(values.maximum.total,676);
+  close(values.expected.total,586.5);
+  Object.assign(state.inventory[0],{crit:100,passiveChance:0});
+  values=range();
+  for (const result of Object.values(values)) close(result.total,650);
+  Object.assign(state.inventory[0],{crit:0,passiveChance:100,passiveTrigger:'afterAttack'});
+  values=range();
+  for (const result of Object.values(values)) close(result.total,580);
 });
 
 test('큰 지표는 쉼표를 사용한 전체 숫자로 표시한다',()=>{

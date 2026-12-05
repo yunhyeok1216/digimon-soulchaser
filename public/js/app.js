@@ -1,5 +1,5 @@
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
-import {calculate,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
+import {calculateRange,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
@@ -125,20 +125,26 @@ function fullEffects(result) {
     })) : el('p',{},'발동한 배치효과가 없습니다.'));
 }
 
-function attackTable(result) {
+function rangeLine(minimum,maximum) {
+  return minimum===null || maximum===null ? null
+    : el('small',{className:'result-range'},`최소 ${n(minimum)} ~ 최대 ${n(maximum)}`);
+}
+
+function attackTable({expected:result,minimum,maximum}) {
   if (!result.rows.length) return el('p',{},'보관함에 등록한 디지몬을 이 덱에 편성하세요.');
   return el('div',{className:'scroll',tabIndex:0,'aria-label':'공격 지표 표'},el('table',{},
-    el('thead',{},el('tr',{},['디지몬','예상 공격력','120초 공격 지표','덱 기여도']
+    el('thead',{},el('tr',{},['디지몬','공격력 기대값','120초 공격 지표 기대값','덱 기여도']
       .map(label=>el('th',{scope:'col'},label)))),
-    el('tbody',{},result.rows.map(r=>el('tr',{},el('th',{scope:'row'},labelOf(r.mon)),
-      el('td',{},n(r.attack)),el('td',{},n(r.index)),
+    el('tbody',{},result.rows.map((r,i)=>el('tr',{},el('th',{scope:'row'},labelOf(r.mon)),
+      el('td',{},el('span',{className:'expected-value'},n(r.attack)),rangeLine(minimum.rows[i].attack,maximum.rows[i].attack)),
+      el('td',{},el('span',{className:'expected-value'},n(r.index)),rangeLine(minimum.rows[i].index,maximum.rows[i].index)),
       el('td',{},result.total?`${n(r.index/result.total*100)}%`:'—'))))));
 }
 
 function raid() {
-  const result=calculate(data,state,state.decks.a,scenarios[0]);
-  const excluded=calculate(data,state,state.decks.a,scenarios[3]);
-  const delta=compare(result,excluded);
+  const result=calculateRange(data,state,state.decks.a,scenarios[0]);
+  const excluded=calculateRange(data,state,state.decks.a,scenarios[3]);
+  const delta=compare(result.expected,excluded.expected);
   return [hero('레이드 덱 계산기','현재 편성의 예상 공격력과 배치효과를 확인하세요.'),
     el('div',{className:'stack'},
       section(el('div',{className:'row between'},el('h2',{},'계산 설정'),el('a',{href:'#account',className:'chip'},'보유효과 수정')),
@@ -151,11 +157,11 @@ function raid() {
       deck(),
       section(el('h2',{},'120초 덱 공격 지표'),
         el('div',{className:'result-grid'},
-          el('article',{className:'metric'},el('h3',{},'전체 효과 적용'),el('strong',{},n(result.total))),
-          el('article',{className:'metric'},el('h3',{},'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(excluded.total)))),
-        delta.difference===null?null:el('p',{},`제외 시 변화량 ${n(delta.difference)}${delta.relative===null?'':` (${n(delta.relative)}%)`}`),
-        el('small',{},'공격 횟수는 추정치입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
-      section(fullEffects(result)),
+          el('article',{className:'metric'},el('h3',{},'전체 효과 적용'),el('strong',{},n(result.expected.total)),rangeLine(result.minimum.total,result.maximum.total)),
+          el('article',{className:'metric'},el('h3',{},'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(excluded.expected.total)),rangeLine(excluded.minimum.total,excluded.maximum.total))),
+        delta.difference===null?null:el('p',{},`제외 시 기대값 변화량 ${n(delta.difference)}${delta.relative===null?'':` (${n(delta.relative)}%)`}`),
+        el('small',{},'굵은 숫자는 기대값입니다. 최소~최대는 추정 공격 횟수를 고정하고 크리티컬과 패시브의 발동 결과가 달라질 때의 범위입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
+      section(fullEffects(result.expected)),
       section(el('h2',{},'디지몬별 예상 공격력'),attackTable(result)))];
 }
 
@@ -355,7 +361,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.7 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.8 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
