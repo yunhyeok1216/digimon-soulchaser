@@ -57,12 +57,15 @@ try {
   await page.getByRole('button',{name:'계정 설정 저장'}).click();
   await page.getByRole('link',{name:'레이드 계산',exact:true}).click();
   const slot=page.getByLabel('덱 A 슬롯 1',{exact:true});
+  await slot.waitFor();
   const values=await slot.locator('option').evaluateAll(items=>items.slice(1).map(item=>item.value));
   assert.equal(values.length,2);
   await slot.selectOption(values[0]);
   assert.equal(await page.getByLabel('덱 A 슬롯 2',{exact:true}).locator('option').count(),2);
   await page.getByLabel('덱 B 슬롯 1',{exact:true}).selectOption(values[1]);
-  const attack=await page.getByLabel('덱 A 조건별 예상 공격력').locator('tbody td').allTextContents();
+  const attackCells=page.getByLabel('덱 A 조건별 예상 공격력').locator('tbody td');
+  await attackCells.first().waitFor();
+  const attack=await attackCells.allTextContents();
   assert.equal(attack.length,4);
   assert.ok(new Set(attack).size===4);
   await page.getByLabel('디지몬 보유효과 적용').uncheck();
