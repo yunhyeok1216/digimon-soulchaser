@@ -79,4 +79,6 @@ code {color:#b1f4df; overflow-wrap:anywhere}
   .result-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
-.row-effects {margin:5px 0; padding-inline-start:1.2em; color:#b2eae5; font-size:.9em; overflow-wrap:anywhere}
+.effect-list {margin:8px 0; padding-inline-start:1.2em; overflow-wrap:anywhere}
+.effect-list li + li {margin-top:8px}
+.effect-list small {display:block; color:#aebcd0}

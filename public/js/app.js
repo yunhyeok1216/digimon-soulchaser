@@ -1,5 +1,5 @@
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
-import {calculate,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
+import {calculate,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
@@ -115,26 +115,30 @@ function deck() {
       }):null, el('a',{href:'#decks',className:'chip'},'덱 보관함 열기')));
 }
 
-function breakdown(result) {
-  const f=value=>`×${n(value)}`;
+function fullEffects(result) {
   return el('details',{open:true},el('summary',{},'전체 효과 적용'),
-    result.rows.length ? el('div',{className:'scroll',tabIndex:0,'aria-label':'공격 지표 표'},el('table',{},
-      el('thead',{},el('tr',{},['디지몬','예상 공격력','120초 공격 지표','덱 기여도'].map(label=>el('th',{scope:'col'},label)))),
-      el('tbody',{},result.rows.map(r=>el('tr',{},el('th',{scope:'row'},labelOf(r.mon),
-        el('small',{},`입력 ${n(r.mon.atk)} · 도감 ${f(r.encyclopedia)} · 계정 공통 ${f(r.accountFactor)}`),
-        el('small',{},`디지몬 보유 ${f(r.owned)} · 장비 보유 ${f(r.equipment)} · 속성 ${f(r.attribute)}`),
-        el('small',{},`세트 ${f(r.set)} · 패시브 ${f(r.passive)} · 공격 후 파티 패시브 ${f(r.partyPassive)} · 크리티컬 ${f(r.critical)}`),
-        r.appliedEffects.length ? el('ul',{className:'row-effects'},r.appliedEffects.slice().sort(byName).map(effect=>
-          el('li',{},`+${n(effect.value)}${effect.kind==='percent'?'%':''} · ${effect.name}`))) : null,
-        el('small',{},`일반 ${r.counts.normal}회 · 일반 타격 ${r.counts.normalHits}회 (${r.counts.hitWeights.map(v=>n(v*100)+'%').join(' + ')}) · 특수 ${r.counts.special}회${r.counts.coefficient===null?'':` (${f(r.counts.coefficient)})`}`),
-        el('small',{},`${r.counts.stageKnown?statuses[r.counts.status]:'성장단계 확인 대기'}${r.mon.legacyCritical===null?'':' · 이전 크리티컬 수치 확인 대기'}`)),
-        el('td',{},n(r.attack)),el('td',{},r.counts.stageKnown?n(r.index):'—'),
-        el('td',{},result.total?`${n(r.index/result.total*100)}%`:'—'))))
-    )) : el('p',{},'보관함에 등록한 디지몬을 이 덱에 편성하세요.'));
+    result.active.length ? el('ul',{className:'effect-list'},result.active.slice().sort(byName).map(effect=>{
+      const recipients=result.rows.filter(row=>row.appliedEffects.includes(effect));
+      const scope=effect.targets===null ? '파티 전체' : recipients.map(row=>labelOf(row.mon)).join(', ');
+      return el('li',{},el('span',{},effect.name),
+        el('small',{},`적용 대상 · ${scope || '현재 편성에 적용 대상 없음'}`));
+    })) : el('p',{},'발동한 배치효과가 없습니다.'));
+}
+
+function attackTable(result) {
+  if (!result.rows.length) return el('p',{},'보관함에 등록한 디지몬을 이 덱에 편성하세요.');
+  return el('div',{className:'scroll',tabIndex:0,'aria-label':'공격 지표 표'},el('table',{},
+    el('thead',{},el('tr',{},['디지몬','예상 공격력','120초 공격 지표','덱 기여도']
+      .map(label=>el('th',{scope:'col'},label)))),
+    el('tbody',{},result.rows.map(r=>el('tr',{},el('th',{scope:'row'},labelOf(r.mon)),
+      el('td',{},n(r.attack)),el('td',{},n(r.index)),
+      el('td',{},result.total?`${n(r.index/result.total*100)}%`:'—'))))));
 }
 
 function raid() {
   const result=calculate(data,state,state.decks.a,scenarios[0]);
+  const excluded=calculate(data,state,state.decks.a,scenarios[3]);
+  const delta=compare(result,excluded);
   return [hero('레이드 덱 계산기','현재 편성의 예상 공격력과 배치효과를 확인하세요.'),
     el('div',{className:'stack'},
       section(el('div',{className:'row between'},el('h2',{},'계산 설정'),el('a',{href:'#account',className:'chip'},'보유효과 수정')),
@@ -146,9 +150,13 @@ function raid() {
       state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
       deck(),
       section(el('h2',{},'120초 덱 공격 지표'),
-        el('div',{className:'result-grid'},el('article',{className:'metric'},el('strong',{},n(result.total)))),
+        el('div',{className:'result-grid'},
+          el('article',{className:'metric'},el('h3',{},'전체 효과 적용'),el('strong',{},n(result.total))),
+          el('article',{className:'metric'},el('h3',{},'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(excluded.total)))),
+        delta.difference===null?null:el('p',{},`제외 시 변화량 ${n(delta.difference)}${delta.relative===null?'':` (${n(delta.relative)}%)`}`),
         el('small',{},'공격 횟수는 추정치입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
-      section(el('h2',{},'디지몬별 예상 공격력'),breakdown(result)))];
+      section(fullEffects(result)),
+      section(el('h2',{},'디지몬별 예상 공격력'),attackTable(result)))];
 }
 
 function editor(existing) {
@@ -355,7 +363,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.5 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.6 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
