@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="디지몬 소울체이서4 레이드 덱을 편성하고 120초 공격 지표를 비교하세요.">
+  <title>레이드 덱 계산기 | 디지몬 소울체이서4</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="frame head">
+    <a class="brand" href="#raid"><img src="./icon-192.png" alt="" width="36" height="36"><span>디지몬 소울체이서4</span></a>
+    <button id="install" hidden>앱 설치</button>
+  </div></header>
+  <div class="frame layout">
+    <nav aria-label="메뉴" id="nav">
+      <a href="#raid"><span aria-hidden="true">▦</span> 레이드 계산</a>
+      <a href="#box"><span aria-hidden="true">▣</span> 보관함</a>
+      <a href="#account"><span aria-hidden="true">⊙</span> 계정 설정</a>
+      <a href="#effects"><span aria-hidden="true">◇</span> 세트효과</a>
+      <a href="#growth"><span aria-hidden="true">↗</span> 성장 시뮬레이터</a>
+      <a href="#backup"><span aria-hidden="true">⇩</span> 저장 · 백업</a>
+    </nav>
+    <main id="view"><p role="status">디지몬 데이터를 불러오는 중…</p></main>
+  </div>
+  <footer class="frame footer"><span>디지몬 소울체이서4 레이드 계산기</span><span id="version"></span></footer>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>

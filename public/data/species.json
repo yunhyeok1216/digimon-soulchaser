@@ -1,0 +1,3902 @@
+[
+  {
+    "id": "d001",
+    "name": "가루다몬",
+    "aliases": [
+      "기루다몬"
+    ],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d002",
+    "name": "가루다몬(전회)",
+    "aliases": [
+      "기루다몬(전회)"
+    ],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d003",
+    "name": "가루몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d004",
+    "name": "가루몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d005",
+    "name": "가르고몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d006",
+    "name": "가르고몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d007",
+    "name": "가오가몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d008",
+    "name": "가오가몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d009",
+    "name": "가오몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d010",
+    "name": "가오몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d011",
+    "name": "가이오몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d012",
+    "name": "가트몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d013",
+    "name": "가트몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d014",
+    "name": "갓드라몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d015",
+    "name": "고그마몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d016",
+    "name": "고그마몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d017",
+    "name": "구미호몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d018",
+    "name": "구미호몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d019",
+    "name": "그라우몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d020",
+    "name": "그라우몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d021",
+    "name": "그랜쿠가몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d022",
+    "name": "그레이몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d023",
+    "name": "그레이몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d024",
+    "name": "길몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d025",
+    "name": "길몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d026",
+    "name": "네오묘티스몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d027",
+    "name": "네오묘티스몬:다크네스 모드1",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d028",
+    "name": "니드몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d029",
+    "name": "니드몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d030",
+    "name": "다크네스바그라몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d031",
+    "name": "다크드라몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d032",
+    "name": "데블몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d033",
+    "name": "데블몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d034",
+    "name": "도르빅크몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d035",
+    "name": "도사몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d036",
+    "name": "도사몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d037",
+    "name": "두프트몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d038",
+    "name": "듀나스몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d039",
+    "name": "듀크몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d040",
+    "name": "듀크몬:크림슨모드",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d041",
+    "name": "디아블로몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d042",
+    "name": "라라몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d043",
+    "name": "라라몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d044",
+    "name": "라일라몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d045",
+    "name": "라일라몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d046",
+    "name": "라플레시몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d047",
+    "name": "래피드몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d048",
+    "name": "래피드몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d049",
+    "name": "레나몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d050",
+    "name": "레나몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d051",
+    "name": "레베몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d052",
+    "name": "레베몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d053",
+    "name": "레오몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d054",
+    "name": "레오몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d055",
+    "name": "레이브몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d056",
+    "name": "레이브몬:버스트모드",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d057",
+    "name": "로드나이트몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d058",
+    "name": "로제몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d059",
+    "name": "로제몬:버스트모드",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d060",
+    "name": "로프몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d061",
+    "name": "로프몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d062",
+    "name": "록몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d063",
+    "name": "록몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d064",
+    "name": "루체몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d065",
+    "name": "루체몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d066",
+    "name": "루체몬:사탄 모드",
+    "aliases": [
+      "루체몬:사탄모드"
+    ],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d067",
+    "name": "루체몬:폴다운모드",
+    "aliases": [
+      "루체몬:폴라운모드"
+    ],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d068",
+    "name": "루체몬:폴다운모드(전회)",
+    "aliases": [
+      "루체몬:폴라운모드(전회)"
+    ],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d069",
+    "name": "리리스몬",
+    "aliases": [
+      "리레스몬"
+    ],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d070",
+    "name": "리바이어몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d071",
+    "name": "릴리몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d072",
+    "name": "릴리몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d073",
+    "name": "마왕몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d074",
+    "name": "마하가오가몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d075",
+    "name": "마하가오가몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d076",
+    "name": "매그너가루몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d077",
+    "name": "매그너몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "아머체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d078",
+    "name": "메가로그라우몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d079",
+    "name": "메가로그라우몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d080",
+    "name": "메기드라몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d081",
+    "name": "메르바몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d082",
+    "name": "메르크리몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d083",
+    "name": "메탈가루몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d084",
+    "name": "메탈그레이몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d085",
+    "name": "메탈그레이몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d086",
+    "name": "메탈시드라몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d087",
+    "name": "메탈에테몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d088",
+    "name": "묘티스몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d089",
+    "name": "묘티스몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d090",
+    "name": "미라쥬가오가몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d091",
+    "name": "미라쥬가오가몬:버스트모드",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d092",
+    "name": "밀레니엄몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d093",
+    "name": "바이오로터스몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d094",
+    "name": "바이킹몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d095",
+    "name": "반쵸레오몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d096",
+    "name": "반쵸레오몬:버스트모드",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d097",
+    "name": "발키리몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d098",
+    "name": "백호몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d099",
+    "name": "버드라몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d100",
+    "name": "버드라몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d101",
+    "name": "베놈묘티스몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d102",
+    "name": "베르제브몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d103",
+    "name": "베르제브몬:블래스트모드",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d104",
+    "name": "베리얼묘티스몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d105",
+    "name": "벨페몬:레이지모드",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d106",
+    "name": "벨페몬:슬립모드",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d107",
+    "name": "볼트몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d108",
+    "name": "볼프몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d109",
+    "name": "볼프몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d110",
+    "name": "브이몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d111",
+    "name": "브이몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d112",
+    "name": "블래스트몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d113",
+    "name": "블랙워그레이몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d114",
+    "name": "블리자몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d115",
+    "name": "블리자몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d116",
+    "name": "블리츠그레이몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d117",
+    "name": "블리츠몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d118",
+    "name": "블리츠몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d119",
+    "name": "샤벨레오몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d120",
+    "name": "샤우트몬DX",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d121",
+    "name": "샤우트몬X7슈페리올모드",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d122",
+    "name": "샤인그레이몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d123",
+    "name": "샤인그레이몬:루인모드",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d124",
+    "name": "샤인그레이몬:버스트모드",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d125",
+    "name": "샤크라몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d126",
+    "name": "세라피몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d127",
+    "name": "세인트가르고몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d128",
+    "name": "쉬라몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d129",
+    "name": "쉬라몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d130",
+    "name": "스사노오몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d131",
+    "name": "스카몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d132",
+    "name": "스카몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d133",
+    "name": "스팅몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d134",
+    "name": "스팅몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d135",
+    "name": "슬래쉬엔젤몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d136",
+    "name": "슬레이프몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d137",
+    "name": "시리우스몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d138",
+    "name": "실피드몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d139",
+    "name": "실피드몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d140",
+    "name": "아구몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d141",
+    "name": "아구몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d142",
+    "name": "아구몬-용기의유대-",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d143",
+    "name": "아그니몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d144",
+    "name": "아그니몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d145",
+    "name": "아르마몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d146",
+    "name": "아르마몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d147",
+    "name": "아큐라몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d148",
+    "name": "아큐라몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d149",
+    "name": "아트라캅테리몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d150",
+    "name": "아트라캅테리몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d151",
+    "name": "아포카리몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d152",
+    "name": "아폴로몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d153",
+    "name": "안티라몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d154",
+    "name": "안티라몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d155",
+    "name": "알파몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d156",
+    "name": "알파몬:왕룡검",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d157",
+    "name": "알포스브이드라몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d158",
+    "name": "에렉몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d159",
+    "name": "에렉몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d160",
+    "name": "에이션트스핑크스몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d161",
+    "name": "에테몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d162",
+    "name": "에테몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d163",
+    "name": "엑스브이몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d164",
+    "name": "엑스브이몬(전회)",
+    "aliases": [
+      "엑스브이몬몬(전회)"
+    ],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d165",
+    "name": "엑자몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d166",
+    "name": "엔젤몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d167",
+    "name": "엔젤몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d168",
+    "name": "엔젤우몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d169",
+    "name": "엔젤우몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d170",
+    "name": "오르디네몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d171",
+    "name": "오메가몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d172",
+    "name": "오메가몬 머시풀모드",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d173",
+    "name": "오메가몬alter-S",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d174",
+    "name": "오파니몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d175",
+    "name": "오파니몬:폴다운모드",
+    "aliases": [
+      "오파니몬 폴다운모드"
+    ],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d176",
+    "name": "왕펭귄몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d177",
+    "name": "울퉁몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d178",
+    "name": "울퉁몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d179",
+    "name": "워가루몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d180",
+    "name": "워가루몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d181",
+    "name": "워그레이몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d182",
+    "name": "원뿔몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d183",
+    "name": "원뿔몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d184",
+    "name": "저스티몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d185",
+    "name": "제스몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d186",
+    "name": "주엘비몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d187",
+    "name": "주엘비몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d188",
+    "name": "주작몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d189",
+    "name": "쥬드몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d190",
+    "name": "쥬드몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d191",
+    "name": "지드밀레니엄몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d192",
+    "name": "챠크몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d193",
+    "name": "챠크몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d194",
+    "name": "청룡몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d195",
+    "name": "추추몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d196",
+    "name": "추추몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d197",
+    "name": "츄몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d198",
+    "name": "츄몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d199",
+    "name": "카이젤그레이몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d200",
+    "name": "캅테리몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d201",
+    "name": "캅테리몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d202",
+    "name": "케루비몬(선)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d203",
+    "name": "케루비몬(악)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d204",
+    "name": "쿠즈하몬:무녀모드",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d205",
+    "name": "퀀터몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d206",
+    "name": "크라운몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d207",
+    "name": "크라운몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d208",
+    "name": "크레니엄몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d209",
+    "name": "크레스가루몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d210",
+    "name": "클라비스엔젤몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d211",
+    "name": "택티몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d212",
+    "name": "테리어몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d213",
+    "name": "테리어몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d214",
+    "name": "텐타몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d215",
+    "name": "텐타몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d216",
+    "name": "토리에몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d217",
+    "name": "토리에몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d218",
+    "name": "토우몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d219",
+    "name": "토우몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d220",
+    "name": "파닥몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d221",
+    "name": "파닥몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d222",
+    "name": "파라오몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d223",
+    "name": "파워드라몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d224",
+    "name": "파일드라몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d225",
+    "name": "파일드라몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d226",
+    "name": "파피몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d227",
+    "name": "파피몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d228",
+    "name": "파피몬-우정의유대-",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d229",
+    "name": "팔몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d230",
+    "name": "팔몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d231",
+    "name": "팔코몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d232",
+    "name": "팔코몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d233",
+    "name": "팩몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d234",
+    "name": "팩몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d235",
+    "name": "페닉스몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d236",
+    "name": "페어리몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d237",
+    "name": "페어리몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d238",
+    "name": "플래티나워매몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d239",
+    "name": "플롯트몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d240",
+    "name": "플롯트몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d241",
+    "name": "피노키몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d242",
+    "name": "피에몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d243",
+    "name": "피요몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d244",
+    "name": "피요몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d245",
+    "name": "피코데블몬",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d246",
+    "name": "피코데블몬(전회)",
+    "aliases": [],
+    "attribute": "바이러스",
+    "stage": "성장기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d247",
+    "name": "해바라기몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d248",
+    "name": "해바라기몬(전회)",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d249",
+    "name": "현무몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d250",
+    "name": "홀리드라몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d251",
+    "name": "홀리엔젤몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d252",
+    "name": "홀리엔젤몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d253",
+    "name": "화이트레오몬",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d254",
+    "name": "화이트레오몬(전회)",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "완전체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d255",
+    "name": "황금아르마몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d256",
+    "name": "황금아르마몬(전회)",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "성숙기",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d257",
+    "name": "황룡몬",
+    "aliases": [],
+    "attribute": "데이터",
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d258",
+    "name": "황제드라몬",
+    "aliases": [],
+    "attribute": "프리",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d259",
+    "name": "황제드라몬: 드래곤 모드",
+    "aliases": [
+      "활제드라몬:드래곤모드",
+      "황제드라몬:드래곤모드"
+    ],
+    "attribute": "프리",
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d260",
+    "name": "황제드라몬:팔라딘모드",
+    "aliases": [],
+    "attribute": "백신",
+    "stage": "초궁극체",
+    "hits": [
+      1,
+      0.1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "source",
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "d261",
+    "name": "가지몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d262",
+    "name": "가지몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d263",
+    "name": "머슈몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d264",
+    "name": "머슈몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d265",
+    "name": "호크몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d266",
+    "name": "호크몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d267",
+    "name": "스타몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d268",
+    "name": "휴몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "HWPX 세트효과 목록. 속성·성장단계 확인 대기"
+  },
+  {
+    "id": "d269",
+    "name": "에이션트볼케몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": "궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d270",
+    "name": "쿼츠몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": "초궁극체",
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d271",
+    "name": "코테몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d272",
+    "name": "코테몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d273",
+    "name": "무사몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d274",
+    "name": "아수라몬(전회)",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d275",
+    "name": "무사몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d276",
+    "name": "아수라몬",
+    "aliases": [],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  },
+  {
+    "id": "d277",
+    "name": "황금무사몬",
+    "aliases": [
+      "황금무사면"
+    ],
+    "attribute": null,
+    "stage": null,
+    "hits": [
+      1
+    ],
+    "special": null,
+    "patch": "2026.12.06.1",
+    "status": "pending",
+    "source": "사용자 요청"
+  }
+]

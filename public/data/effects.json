@@ -1,0 +1,3542 @@
+[
+  {
+    "id": "r181",
+    "name": "가루다몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d002": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r183",
+    "name": "가루몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d004": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r044",
+    "name": "가오가몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d008": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r047",
+    "name": "가오몬 3마리 배치시 가오몬, 가오몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d009": 3
+    },
+    "targets": [
+      "d009",
+      "d010"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r050",
+    "name": "가오몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d010": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r046",
+    "name": "가오몬(전회) 1마리, 가오가몬(전회) 1마리, 마하가오가몬(전회) 1마리 배치시 가오몬 계열(가오몬, 가오가몬, 마하가오가몬, 미라쥬가오가몬) 전체 데미지 5% 증가",
+    "required": {
+      "d010": 1,
+      "d008": 1,
+      "d075": 1
+    },
+    "targets": [
+      "d009",
+      "d007",
+      "d074",
+      "d090",
+      "d010",
+      "d008",
+      "d075"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "사용자 정정 / HWPX"
+  },
+  {
+    "id": "r060",
+    "name": "가이오몬 15%",
+    "required": {
+      "d011": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r177",
+    "name": "가지몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d261": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r198",
+    "name": "가지몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d262": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r070",
+    "name": "갓드라몬 15%",
+    "required": {
+      "d014": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r160",
+    "name": "그라우몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d020": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r124",
+    "name": "그랜쿠가몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d021": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r186",
+    "name": "그레이몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d023": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r141",
+    "name": "길몬 3마리 배치 시 길몬, 길몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d024": 3
+    },
+    "targets": [
+      "d024",
+      "d025"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r159",
+    "name": "길몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d025": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r150",
+    "name": "길몬(전회) 1마리, 그라우몬(전회) 1마리, 메가로그라우몬(전회) 1마리 배치 시 길몬 계열(길몬, 그라우몬, 메가로그라우몬, 메기드라몬, 듀크몬) 전체 데미지 5% 증가",
+    "required": {
+      "d025": 1,
+      "d020": 1,
+      "d079": 1
+    },
+    "targets": [
+      "d024",
+      "d019",
+      "d078",
+      "d080",
+      "d039"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r086",
+    "name": "네오묘티스몬 10%",
+    "required": {
+      "d026": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r034",
+    "name": "네오묘티스몬:다크네스 모드1 15%",
+    "required": {
+      "d027": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r110",
+    "name": "다크네스바그라몬 15%",
+    "required": {
+      "d030": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r106",
+    "name": "다크드라몬 10%",
+    "required": {
+      "d031": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r192",
+    "name": "데블몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d033": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r077",
+    "name": "도르빅크몬 10%",
+    "required": {
+      "d034": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r049",
+    "name": "두프트몬 10%",
+    "required": {
+      "d037": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r032",
+    "name": "듀나스몬 10%",
+    "required": {
+      "d038": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r048",
+    "name": "듀나스몬, 제스몬, 엑자몬, 두프트몬 3%",
+    "required": {
+      "d038": 1,
+      "d185": 1,
+      "d165": 1,
+      "d037": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 3.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r125",
+    "name": "듀크몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d039": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r040",
+    "name": "듀크몬, 듀크몬:크림슨모드 10%",
+    "required": {
+      "d039": 1,
+      "d040": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r041",
+    "name": "듀크몬:크림슨모드 15%",
+    "required": {
+      "d040": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r071",
+    "name": "디아블로몬 10%",
+    "required": {
+      "d041": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r168",
+    "name": "라라몬 3마리 배치 시 라라몬, 라라몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d042": 3
+    },
+    "targets": [
+      "d042",
+      "d043"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r171",
+    "name": "라라몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d043": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r169",
+    "name": "라라몬(전회) 1마리, 해바라기몬(전회) 1마리, 라일라몬(전회) 1마리 배치 시 라라몬 계열(라라몬, 해바라기몬, 라일라몬, 바이오로터스몬) 전체 데미지 5% 증가",
+    "required": {
+      "d043": 1,
+      "d248": 1,
+      "d045": 1
+    },
+    "targets": [
+      "d042",
+      "d247",
+      "d044",
+      "d093"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r173",
+    "name": "라일라몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d045": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r079",
+    "name": "라플레시몬 15%",
+    "required": {
+      "d046": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r003",
+    "name": "레베몬 1마리 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d051": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r004",
+    "name": "레베몬(전회) 1마리 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d052": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r055",
+    "name": "레이브몬, 레이브몬:버스트모드 10%",
+    "required": {
+      "d055": 1,
+      "d056": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r056",
+    "name": "레이브몬:버스트모드 15%",
+    "required": {
+      "d056": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r138",
+    "name": "로드나이트몬 10%",
+    "required": {
+      "d057": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r097",
+    "name": "로제몬, 로제몬:버스트모드 5%",
+    "required": {
+      "d058": 1,
+      "d059": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r053",
+    "name": "로제몬:버스트모드 15%",
+    "required": {
+      "d059": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r010",
+    "name": "로프몬 1마리, 테리어몬 1마리 배치시 로프몬, 테리어몬, 로프몬(전회), 테리어몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d060": 1,
+      "d212": 1
+    },
+    "targets": [
+      "d060",
+      "d212",
+      "d061",
+      "d213"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r009",
+    "name": "로프몬(전회) 1마리, 토리에몬(전회) 1마리, 안티라몬(전회) 1마리 배치시 로프몬, 토리에몬, 안티라몬, 케루비몬(악) 로프몬(전회) 토리에몬(전회), 안티라몬(전회) 데미지 5%",
+    "required": {
+      "d061": 1,
+      "d217": 1,
+      "d154": 1
+    },
+    "targets": [
+      "d060",
+      "d216",
+      "d153",
+      "d203",
+      "d061",
+      "d217",
+      "d154"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r016",
+    "name": "루체몬:사탄 모드, 루체몬:폴다운모드 10%",
+    "required": {
+      "d066": 1,
+      "d067": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r017",
+    "name": "루체몬:사탄 모드 15%",
+    "required": {
+      "d066": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r021",
+    "name": "루체몬:폴다운모드 10%",
+    "required": {
+      "d067": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r020",
+    "name": "루체몬:폴다운모드(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d068": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r036",
+    "name": "루체몬:폴다운모드, 베르제브몬:블래스트모드, 리리스몬, 벨페몬:레이지모드, 마왕몬 10%",
+    "required": {
+      "d067": 1,
+      "d103": 1,
+      "d069": 1,
+      "d105": 1,
+      "d073": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r002",
+    "name": "리리스몬 10% 증가",
+    "required": {
+      "d069": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r007",
+    "name": "마왕몬 10%",
+    "required": {
+      "d073": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r042",
+    "name": "마하가오가몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d075": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r006",
+    "name": "매그너가루몬 1마리 10%",
+    "required": {
+      "d076": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r137",
+    "name": "매그너몬 10%",
+    "required": {
+      "d077": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r031",
+    "name": "매그너몬, 오메가몬, 로드나이트몬, 알파몬, 듀나스몬 5%",
+    "required": {
+      "d077": 1,
+      "d171": 1,
+      "d057": 1,
+      "d155": 1,
+      "d038": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r178",
+    "name": "머슈몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d263": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r193",
+    "name": "머슈몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d264": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r161",
+    "name": "메가로그라우몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d079": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r039",
+    "name": "메기드라몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d080": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r098",
+    "name": "메르바몬 15%",
+    "required": {
+      "d081": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r067",
+    "name": "메르바몬, 메르크리몬 10%",
+    "required": {
+      "d081": 1,
+      "d082": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r068",
+    "name": "메르크리몬 10%",
+    "required": {
+      "d082": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r120",
+    "name": "메탈가루몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d083": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r185",
+    "name": "메탈그레이몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d085": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r130",
+    "name": "메탈그레이몬(전회), 메탈가루몬, 메가로그라우몬(전회), 래피드몬(전회) 메탈시드라몬 10%",
+    "required": {
+      "d085": 1,
+      "d083": 1,
+      "d079": 1,
+      "d048": 1,
+      "d086": 1
+    },
+    "targets": [
+      "d085",
+      "d083",
+      "d079",
+      "d048",
+      "d086"
+    ],
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r135",
+    "name": "메탈시드라몬 10%",
+    "required": {
+      "d086": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r029",
+    "name": "메탈에테몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d087": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r190",
+    "name": "묘티스몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d089": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r045",
+    "name": "미라쥬가오가몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d090": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r001",
+    "name": "미라쥬가오가몬 1마리, 미라쥬가오가몬:버스트모드 1마리 배치시 파티 내 데미지 10% 증가",
+    "required": {
+      "d090": 1,
+      "d091": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r013",
+    "name": "미라쥬가오가몬:버스트모드 15%",
+    "required": {
+      "d091": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r064",
+    "name": "밀레니엄몬 15%",
+    "required": {
+      "d092": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r065",
+    "name": "밀레니엄몬, 지드밀레니엄몬 10%",
+    "required": {
+      "d092": 1,
+      "d191": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r170",
+    "name": "바이오로터스몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d093": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r196",
+    "name": "반쵸레오몬, 레오몬 5%",
+    "required": {
+      "d095": 1,
+      "d053": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r012",
+    "name": "반쵸레오몬, 반쵸레오몬:버스트모드 5%",
+    "required": {
+      "d095": 1,
+      "d096": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r014",
+    "name": "반쵸레오몬:버스트모드 15%",
+    "required": {
+      "d096": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r126",
+    "name": "발키리몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d097": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r095",
+    "name": "백호몬 10%",
+    "required": {
+      "d098": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r195",
+    "name": "버드라몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d100": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r122",
+    "name": "베놈묘티스몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d101": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r167",
+    "name": "베르제브몬 10%",
+    "required": {
+      "d102": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r127",
+    "name": "베르제브몬, 베르제브몬:블래스트모드 10%",
+    "required": {
+      "d102": 1,
+      "d103": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r118",
+    "name": "베르제브몬:블래스트모드 15%",
+    "required": {
+      "d103": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r090",
+    "name": "베리얼묘티스몬 10%",
+    "required": {
+      "d104": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r015",
+    "name": "벨페몬:레이지모드 15%",
+    "required": {
+      "d105": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r019",
+    "name": "벨페몬:슬립모드, 벨페몬:레이지모드 5%",
+    "required": {
+      "d106": 1,
+      "d105": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r116",
+    "name": "볼프몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d108": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r051",
+    "name": "볼프몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d109": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r143",
+    "name": "브이몬 3마리 배치 시 브이몬, 브이몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d110": 3
+    },
+    "targets": [
+      "d110",
+      "d111"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r179",
+    "name": "브이몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d111": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r152",
+    "name": "브이몬(전회) 1마리, 엑스브이몬(전회) 1마리, 파일드라몬(전회) 1마리 배치 시 브이몬 계열(브이몬, 엑스브이몬, 파일드라몬, 황제드라몬, 황제드라몬: 드래곤 모드) 전체 데미지 5% 증가",
+    "required": {
+      "d111": 1,
+      "d164": 1,
+      "d225": 1
+    },
+    "targets": [
+      "d110",
+      "d163",
+      "d224",
+      "d258",
+      "d259"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r072",
+    "name": "블래스트몬, 리리스몬, 택티몬 10%",
+    "required": {
+      "d112": 1,
+      "d069": 1,
+      "d211": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r133",
+    "name": "블랙워그레이몬 10%",
+    "required": {
+      "d113": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r066",
+    "name": "블리자몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d114": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r080",
+    "name": "블리자몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d115": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r037",
+    "name": "블리츠그레이몬 10%",
+    "required": {
+      "d116": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r114",
+    "name": "샤우트몬DX 10%",
+    "required": {
+      "d120": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r093",
+    "name": "샤우트몬X7슈페리올모드 15%",
+    "required": {
+      "d121": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r113",
+    "name": "샤인그레이몬 10%",
+    "required": {
+      "d122": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r103",
+    "name": "샤인그레이몬, 샤인그레이몬:버스트모드 10%",
+    "required": {
+      "d122": 1,
+      "d124": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r074",
+    "name": "샤인그레이몬, 샤인그레이몬:버스트모드, 샤인그레이몬:루인모드 10%",
+    "required": {
+      "d122": 1,
+      "d124": 1,
+      "d123": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r081",
+    "name": "샤인그레이몬:루인모드 15%",
+    "required": {
+      "d123": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r104",
+    "name": "샤인그레이몬:버스트모드 15%",
+    "required": {
+      "d124": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r069",
+    "name": "샤인그레이몬:버스트모드, 샤인그레이몬:루인모드 10%",
+    "required": {
+      "d124": 1,
+      "d123": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r018",
+    "name": "샤크라몬, 쿠즈하몬:무녀모드 5%",
+    "required": {
+      "d125": 1,
+      "d204": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r188",
+    "name": "스사노오몬 15%",
+    "required": {
+      "d130": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r005",
+    "name": "스사노오몬, 카이젤그레이몬, 매그너가루몬 10%",
+    "required": {
+      "d130": 1,
+      "d199": 1,
+      "d076": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r026",
+    "name": "스타몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d267": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r157",
+    "name": "스팅몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d134": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r063",
+    "name": "슬래쉬엔젤몬 10%",
+    "required": {
+      "d135": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r052",
+    "name": "슬레이프몬 10%",
+    "required": {
+      "d136": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r108",
+    "name": "시리우스몬 10%",
+    "required": {
+      "d137": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r164",
+    "name": "실피드몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d139": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r199",
+    "name": "아구몬 3마리 배치 시 아구몬, 아구몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d140": 3
+    },
+    "targets": [
+      "d140",
+      "d141"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r187",
+    "name": "아구몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d141": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r144",
+    "name": "아구몬(전회) 1마리, 그레이몬(전회) 1마리, 메탈그레이몬(전회) 1마리 배치 시 아구몬 계열(아구몬, 그레이몬, 메탈그레이몬, 워그레이몬) 전체 데미지 5% 증가",
+    "required": {
+      "d141": 1,
+      "d023": 1,
+      "d085": 1
+    },
+    "targets": [
+      "d140",
+      "d022",
+      "d084",
+      "d181"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r092",
+    "name": "아구몬-용기의유대- 15%",
+    "required": {
+      "d142": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r175",
+    "name": "아그니몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d143": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r176",
+    "name": "아그니몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d144": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r163",
+    "name": "아큐라몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d148": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r101",
+    "name": "아포카리몬 15%",
+    "required": {
+      "d151": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r105",
+    "name": "아폴로몬 10%",
+    "required": {
+      "d152": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r158",
+    "name": "알파몬 15%",
+    "required": {
+      "d155": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r100",
+    "name": "알파몬, 알파몬:왕룡검 10%",
+    "required": {
+      "d155": 1,
+      "d156": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r084",
+    "name": "알파몬:왕룡검 15%",
+    "required": {
+      "d156": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r131",
+    "name": "알포스브이드라몬 10%",
+    "required": {
+      "d157": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r115",
+    "name": "에이션트스핑크스몬 10%",
+    "required": {
+      "d160": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r025",
+    "name": "에테몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d162": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r165",
+    "name": "엑스브이몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d164": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r022",
+    "name": "엑자몬 15%",
+    "required": {
+      "d165": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r112",
+    "name": "오르디네몬 15%",
+    "required": {
+      "d170": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r132",
+    "name": "오메가몬 15%",
+    "required": {
+      "d171": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r109",
+    "name": "오메가몬 머시풀모드 15%",
+    "required": {
+      "d172": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r154",
+    "name": "오메가몬, 로드나이트몬, 알포스브이드라몬, 매그너몬, 알파몬 5%",
+    "required": {
+      "d171": 1,
+      "d057": 1,
+      "d157": 1,
+      "d077": 1,
+      "d155": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r028",
+    "name": "오메가몬, 알파몬, 듀나스몬, 제스몬, 엑자몬 5%",
+    "required": {
+      "d171": 1,
+      "d155": 1,
+      "d038": 1,
+      "d185": 1,
+      "d165": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r099",
+    "name": "오메가몬, 알파몬, 알포스브이드라몬, 크레니엄몬, 슬레이프몬 10%",
+    "required": {
+      "d171": 1,
+      "d155": 1,
+      "d157": 1,
+      "d208": 1,
+      "d136": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r023",
+    "name": "오메가몬, 알포스브이드라몬, 알파몬, 듀나스몬, 제스몬 5%",
+    "required": {
+      "d171": 1,
+      "d157": 1,
+      "d155": 1,
+      "d038": 1,
+      "d185": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r043",
+    "name": "오메가몬, 알포스브이드라몬, 알파몬, 크레니엄몬 3%",
+    "required": {
+      "d171": 1,
+      "d157": 1,
+      "d155": 1,
+      "d208": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 3.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r107",
+    "name": "오메가몬, 오메가몬 머시풀모드 10%",
+    "required": {
+      "d171": 1,
+      "d172": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r166",
+    "name": "오메가몬alter-S 15%",
+    "required": {
+      "d173": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r058",
+    "name": "오파니몬, 오파니몬:폴다운모드 10%",
+    "required": {
+      "d174": 1,
+      "d175": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r057",
+    "name": "오파니몬:폴다운모드 15%",
+    "required": {
+      "d175": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r078",
+    "name": "왕펭귄몬 15%",
+    "required": {
+      "d176": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r189",
+    "name": "워가루몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d180": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r128",
+    "name": "워가루몬(전회), 바이킹몬, 레나몬(전회) 8%",
+    "required": {
+      "d180": 1,
+      "d094": 1,
+      "d050": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 8.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r119",
+    "name": "워그레이몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d181": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r059",
+    "name": "저스티몬 10%",
+    "required": {
+      "d184": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r024",
+    "name": "제스몬 10%",
+    "required": {
+      "d185": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r180",
+    "name": "주엘비몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d187": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r094",
+    "name": "주작몬 10%",
+    "required": {
+      "d188": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r091",
+    "name": "지드밀레니엄몬 15%",
+    "required": {
+      "d191": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r033",
+    "name": "챠크몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d192": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r194",
+    "name": "챠크몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d193": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r096",
+    "name": "청룡몬 10%",
+    "required": {
+      "d194": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r142",
+    "name": "추추몬 3마리 배치 시 추추몬, 추추몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d195": 3
+    },
+    "targets": [
+      "d195",
+      "d196"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r156",
+    "name": "추추몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d196": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r151",
+    "name": "추추몬(전회) 1마리, 스팅몬(전회) 1마리, 주엘비몬(전회) 1마리 배치 시 추추몬 계열(추추몬, 스팅몬, 주엘비몬, 그랜쿠가몬) 전체 데미지 5% 증가",
+    "required": {
+      "d196": 1,
+      "d134": 1,
+      "d187": 1
+    },
+    "targets": [
+      "d195",
+      "d133",
+      "d186",
+      "d021"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r030",
+    "name": "츄몬 3마리 배치 시 츄몬, 츄몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d197": 3
+    },
+    "targets": [
+      "d197",
+      "d198"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r035",
+    "name": "츄몬(전회) 1마리, 스카몬(전회) 1마리, 에테몬(전회) 1마리 배치시 츄몬 계열(츄몬, 스카몬, 에테몬, 메탈에테몬(같은 형태 시 전회 포함 이하 생략)) 전체 대미지 5% 증가",
+    "required": {
+      "d198": 1,
+      "d132": 1,
+      "d162": 1
+    },
+    "targets": [
+      "d197",
+      "d131",
+      "d161",
+      "d087",
+      "d198",
+      "d132",
+      "d162"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r038",
+    "name": "카이젤그레이몬 10%",
+    "required": {
+      "d199": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r008",
+    "name": "케루비몬(악) 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d203": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r111",
+    "name": "케루비몬(악), 루체몬:사탄 모드, 베리얼묘티스몬, 아포카리몬, 오르디네몬 10%",
+    "required": {
+      "d203": 1,
+      "d066": 1,
+      "d104": 1,
+      "d151": 1,
+      "d170": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r061",
+    "name": "퀀터몬 15%",
+    "required": {
+      "d205": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r054",
+    "name": "크라운몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d207": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r085",
+    "name": "크레스가루몬 10%",
+    "required": {
+      "d209": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r076",
+    "name": "클라비스엔젤몬 10%",
+    "required": {
+      "d210": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r075",
+    "name": "택티몬 10%",
+    "required": {
+      "d211": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r062",
+    "name": "파라오몬 10%",
+    "required": {
+      "d222": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r136",
+    "name": "파워드라몬 10%",
+    "required": {
+      "d223": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r148",
+    "name": "파워드라몬, 피노키몬, 메탈시드라몬, 피에몬 10%",
+    "required": {
+      "d223": 1,
+      "d241": 1,
+      "d086": 1,
+      "d242": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r155",
+    "name": "파일드라몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d225": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r146",
+    "name": "파피몬 3마리 배치 시 파피몬, 파피몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d226": 3
+    },
+    "targets": [
+      "d226",
+      "d227"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r184",
+    "name": "파피몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d227": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r149",
+    "name": "파피몬(전회) 1마리, 가루몬(전회) 1마리, 워가루몬(전회) 1마리 배치 시 파피몬 계열(파피몬, 가루몬, 워가루몬, 메탈가루몬) 전체 데미지 5% 증가",
+    "required": {
+      "d227": 1,
+      "d004": 1,
+      "d180": 1
+    },
+    "targets": [
+      "d226",
+      "d003",
+      "d179",
+      "d083"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r174",
+    "name": "파피몬-우정의유대- 15%",
+    "required": {
+      "d228": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r102",
+    "name": "팔코몬 3마리 배치시 팔코몬, 팔코몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d231": 3
+    },
+    "targets": [
+      "d231",
+      "d232"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r082",
+    "name": "팔코몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d232": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r083",
+    "name": "팔코몬(전회) 1마리, 팩몬(전회) 1마리, 크라운몬(전회) 1마리 배치시 팔코몬 계열(팔코몬, 팩몬,크라운몬, 레이브몬, 레이브몬:버스트모드) 전체 데미지 5% 증가",
+    "required": {
+      "d232": 1,
+      "d234": 1,
+      "d207": 1
+    },
+    "targets": [
+      "d231",
+      "d233",
+      "d206",
+      "d055",
+      "d056"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r073",
+    "name": "팩몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d234": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r121",
+    "name": "페닉스몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d235": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r117",
+    "name": "플래티나워매몬 배치 시 데미지 10% 증가",
+    "required": {
+      "d238": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "사용자 정정 / HWPX"
+  },
+  {
+    "id": "r134",
+    "name": "피에몬 10%",
+    "required": {
+      "d242": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r145",
+    "name": "피요몬 3마리 배치 시 피요몬, 피요몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d243": 3
+    },
+    "targets": [
+      "d243",
+      "d244"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r182",
+    "name": "피요몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d244": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r197",
+    "name": "피요몬(전회) 1마리, 버드라몬(전회) 1마리, 가루다몬(전회) 1마리 배치 시 피요몬 계열(피요몬, 가루다몬, 버드라몬, 페닉스몬) 전체 데미지 5% 증가",
+    "required": {
+      "d244": 1,
+      "d100": 1,
+      "d002": 1
+    },
+    "targets": [
+      "d243",
+      "d001",
+      "d099",
+      "d235"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r147",
+    "name": "피코데블몬 3마리 배치 시 피코데블몬, 피코데블몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d245": 3
+    },
+    "targets": [
+      "d245",
+      "d246"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r191",
+    "name": "피코데블몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d246": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r153",
+    "name": "피코데블몬(전회) 1마리, 데블몬(전회) 1마리, 묘티스몬(전회) 1마리 배치 시 피코데블몬 계열(피코데블몬, 데블몬, 묘티스몬, 베놈묘티스몬) 전체 데미지 5% 증가",
+    "required": {
+      "d246": 1,
+      "d033": 1,
+      "d089": 1
+    },
+    "targets": [
+      "d245",
+      "d032",
+      "d088",
+      "d101"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r172",
+    "name": "해바라기몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d248": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r089",
+    "name": "현무몬 10%",
+    "required": {
+      "d249": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 10.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r140",
+    "name": "호크몬 3마리 배치 시 호크몬, 호크몬(전회) 추가 데미지 15 증가",
+    "required": {
+      "d265": 3
+    },
+    "targets": [
+      "d265",
+      "d266"
+    ],
+    "kind": "flat",
+    "value": 15,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r162",
+    "name": "호크몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d266": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r139",
+    "name": "호크몬(전회) 1마리, 아큐라몬(전회) 1마리, 실피드몬(전회) 1마리 배치 시 호크몬 계열(호크몬, 아큐라몬, 실피드몬, 발키리몬) 전체 데미지 5% 증가",
+    "required": {
+      "d266": 1,
+      "d148": 1,
+      "d139": 1
+    },
+    "targets": [
+      "d265",
+      "d147",
+      "d138",
+      "d097"
+    ],
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r129",
+    "name": "홀리엔젤몬(전회), 엔젤우몬(전회) 5%",
+    "required": {
+      "d252": 1,
+      "d169": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 5.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r088",
+    "name": "황제드라몬: 드래곤 모드 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d259": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r011",
+    "name": "황룡몬 15%",
+    "required": {
+      "d257": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r123",
+    "name": "황제드라몬 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d258": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r087",
+    "name": "황제드라몬:팔라딘모드 15%",
+    "required": {
+      "d260": 1
+    },
+    "targets": null,
+    "kind": "percent",
+    "value": 15.0,
+    "stacking": "settings",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": "원문 공통 주석에 따라 파티 데미지로 해석",
+    "defaultEnabled": true,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r027",
+    "name": "휴몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d268": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "pending",
+    "patch": "2026.12.06.1",
+    "issue": null,
+    "defaultEnabled": false,
+    "source": "HWPX / v0.5"
+  },
+  {
+    "id": "r200",
+    "name": "에이션트볼케몬 배치 시 데미지 10% 증가",
+    "required": {
+      "d269": 1
+    },
+    "kind": "percent",
+    "value": 10,
+    "targets": null,
+    "stacking": "settings",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  },
+  {
+    "id": "r201",
+    "name": "쿼츠몬 배치 시 데미지 15% 증가",
+    "required": {
+      "d270": 1
+    },
+    "kind": "percent",
+    "value": 15,
+    "targets": null,
+    "stacking": "settings",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  },
+  {
+    "id": "r202",
+    "name": "코테몬(전회) 1마리 배치 시 파티 추가 데미지 100",
+    "required": {
+      "d272": 1
+    },
+    "kind": "flat",
+    "value": 100,
+    "targets": null,
+    "stacking": "add",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  },
+  {
+    "id": "r203",
+    "name": "무사몬(전회) 1마리 배치 시 파티 추가 데미지 100",
+    "required": {
+      "d273": 1
+    },
+    "kind": "flat",
+    "value": 100,
+    "targets": null,
+    "stacking": "add",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  },
+  {
+    "id": "r204",
+    "name": "아수라몬(전회) 1마리 배치 시 파티 추가 데미지 100",
+    "required": {
+      "d274": 1
+    },
+    "kind": "flat",
+    "value": 100,
+    "targets": null,
+    "stacking": "add",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  },
+  {
+    "id": "r205",
+    "name": "황금무사몬 1마리 배치 시 파티 추가 데미지 100",
+    "required": {
+      "d277": 1
+    },
+    "kind": "flat",
+    "value": 100,
+    "targets": null,
+    "stacking": "add",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  },
+  {
+    "id": "r206",
+    "name": "코테몬 계열 데미지 5% 증가",
+    "required": {
+      "d272": 1,
+      "d273": 1,
+      "d274": 1
+    },
+    "kind": "percent",
+    "value": 5,
+    "targets": [
+      "d271",
+      "d275",
+      "d276",
+      "d277"
+    ],
+    "stacking": "settings",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  },
+  {
+    "id": "r207",
+    "name": "코테몬 3마리 배치 시 추가 데미지 15",
+    "required": {
+      "d271": 3
+    },
+    "kind": "flat",
+    "value": 15,
+    "targets": [
+      "d271",
+      "d272"
+    ],
+    "stacking": "add",
+    "status": "verified",
+    "patch": "2026.12.06.1",
+    "source": "사용자 추가 규칙",
+    "issue": null,
+    "defaultEnabled": true
+  }
+]

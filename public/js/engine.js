@@ -1,0 +1,103 @@
+export const scenarios = [
+  {name:'전체 효과 적용', owned:true, equipment:true},
+  {name:'디지몬 보유효과 제외', owned:false, equipment:true},
+  {name:'장비 보유효과 제외', owned:true, equipment:false},
+  {name:'두 보유효과 제외', owned:false, equipment:false},
+];
+const sum = list => list.reduce((total, value) => total + value, 0);
+const product = list => list.reduce((total, value) => total * value, 1);
+const fraction = percent => Math.min(100,Math.max(0,percent))/100;
+export const multiplier = percent => 1 + percent/100;
+
+export function attackCounts(species, combat) {
+  const stage = combat.stages[species?.stage];
+  const special = species?.special ?? stage;
+  const actions = stage?.maxActions ?? 0;
+  const counted = Boolean(stage && special && special.specialMode !== 'unknown'
+    && special.specialCoefficient !== null);
+  const attacks = counted ? Math.min(special.specialCount, special.specialMode === 'replace' ? actions : 120) : 0;
+  const normal = actions - (counted && special.specialMode === 'replace' ? attacks : 0);
+  const hits = species?.hits ?? [1];
+  return { normal, special:attacks, coefficient:counted ? special.specialCoefficient : null,
+    normalHits:normal*hits.length, hitWeights:hits, hitFactor:sum(hits), stageKnown:Boolean(stage),
+    status:stage?.status ?? 'pending' };
+}
+
+export function evaluateRules(team, effects, settings, species) {
+  const counts = new Map();
+  for (const mon of team) counts.set(mon.speciesId,(counts.get(mon.speciesId) ?? 0)+1);
+  return effects.map(effect => {
+    const missing = Object.entries(effect.required)
+      .filter(([id,count]) => (counts.get(id) ?? 0) < count)
+      .map(([id,count]) => `${species.get(id)?.name ?? id} ${counts.get(id) ?? 0}/${count}`);
+    const enabled = effect.status === 'verified' || (settings.ruleOverrides[effect.id]
+      ?? (settings.allPending || effect.defaultEnabled));
+    return {...effect,enabled,missing,active:enabled && !missing.length};
+  });
+}
+
+export function resolveTeam(slots, inventory) {
+  const records = new Map(inventory.map(mon=>[mon.id,mon]));
+  return [...new Set(slots)].filter(id=>records.has(id)).map(id=>records.get(id));
+}
+
+function setMultiplier(effects, mode) {
+  const add = [];
+  const multiply = [];
+  for (const effect of effects) {
+    const stacking = effect.stacking === 'settings' ? mode : effect.stacking;
+    (stacking === 'add' ? add : multiply).push(effect.value);
+  }
+  return multiplier(sum(add))*product(multiply.map(multiplier));
+}
+
+// Keep UI and engine explicit about representable results.
+function checked(number) {
+  if (!Number.isFinite(number)) throw Error('계산 범위를 벗어났습니다.');
+  return number;
+}
+
+export function calculate(data, state, slots, scenario) {
+  const species = new Map(data.species.map(row=>[row.id,row]));
+  const team = resolveTeam(slots,state.inventory);
+  const effects = evaluateRules(team,[...data.effects,...state.settings.legacyEffects],state.settings,species);
+  const active = effects.filter(effect=>effect.active);
+  const account = state.account;
+  const owned = scenario.owned ? multiplier(account.owned) : 1;
+  const equipment = scenario.equipment ? multiplier(account.equipment) : 1;
+  const encyclopedia = multiplier(account.encyclopedia);
+  const accountFactor = encyclopedia*(account.titleOn ? account.titleMultiplier : 1)
+    *(account.costumeOn ? 1.02 : 1)*(account.tamerOn ? account.tamerMultiplier : 1);
+  const rows = team.map(mon => {
+    const meta = species.get(mon.speciesId);
+    const applicable = active.filter(effect=>effect.targets===null || effect.targets.includes(mon.speciesId));
+    const set = setMultiplier(applicable.filter(effect=>effect.kind==='percent'),state.settings.stacking);
+    const flat = sum(applicable.filter(effect=>effect.kind==='flat').map(effect=>effect.value));
+    const attribute = (mon.attributes[state.settings.boss] ?? 100)/100;
+    const passive = 1+fraction(mon.passiveChance)*mon.passiveDamage/100;
+    const critical = mon.legacyCritical === null
+      ? 1+fraction(mon.crit)*(data.combat.criticalBase/100+mon.critDmg/100-1) : 1;
+    const counts = attackCounts(meta,data.combat);
+    const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);
+    const includedFlat = state.settings.flatMode === 'perAttack' ? flat : 0;
+    const attack = checked(single*counts.hitFactor+includedFlat);
+    const index = checked(attack*counts.normal+single*counts.special*(counts.coefficient ?? 0));
+    return {mon,name:meta?.name ?? mon.legacyName,owned,equipment,encyclopedia,accountFactor,
+      attribute,set,flat,passive,critical,counts,single,attack,index};
+  });
+  return {rows,effects,active,total:checked(sum(rows.map(row=>row.index)))};
+}
+
+export function compare(a,b) {
+  const left = new Set(a.active.map(effect=>effect.id));
+  const right = new Set(b.active.map(effect=>effect.id));
+  return {difference:b.total-a.total, relative:a.total ? (b.total/a.total-1)*100 : null,
+    gained:b.active.filter(effect=>!left.has(effect.id)), lost:a.active.filter(effect=>!right.has(effect.id))};
+}
+
+export function simulate(current, two, three) {
+  const growth = two*Math.log1p(.02)+three*Math.log1p(.03);
+  const relative = Math.expm1(growth);
+  const increase = checked((100+current)*relative);
+  return {total:checked(current+increase), increase, relative:checked(relative*100)};
+}

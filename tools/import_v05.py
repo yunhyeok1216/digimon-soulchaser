@@ -1,0 +1,138 @@
+"""Rebuild the initial dataset from the three original attachments."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
+
+cli = argparse.ArgumentParser()
+for name in ('html', 'seed', 'hwpx'):
+    cli.add_argument(name, type=Path)
+cli.add_argument('--out', type=Path, default=Path('public/data'))
+args = cli.parse_args()
+seed = json.loads(args.seed.read_text())
+assert seed == json.loads(re.search(r'<script id="seed"[^>]*>(.*?)</script>', args.html.read_text(), re.S)[1])
+with ZipFile(args.hwpx) as source:
+    root = ET.fromstring(source.read('Contents/section0.xml'))
+lines = [node.text.strip() for node in root.iter() if node.tag.endswith('}t') and node.text and node.text.strip()]
+start = lines.index('1. 디지몬 이름')
+end = next(i for i, line in enumerate(lines) if line.startswith('2. 세트효과'))
+fixes = {
+    '루체몬:사탄모드': '루체몬:사탄 모드', '루체몬:폴라운모드': '루체몬:폴다운모드',
+    '리레스몬': '리리스몬', '활제드라몬:드래곤모드': '황제드라몬: 드래곤 모드',
+    '황제드라몬:드래곤모드': '황제드라몬: 드래곤 모드',
+    '엑스브이몬몬(전회)': '엑스브이몬(전회)', '오파니몬 폴다운모드': '오파니몬:폴다운모드',
+    '기루다몬': '가루다몬', '성숙시': '성숙기', '레이머 레벨': '테이머 레벨',
+    '황금무사면': '황금무사몬'
+}
+def clean(value):
+    for wrong, correct in fixes.items():
+        value = value.replace(wrong, correct)
+    return value
+
+source_species = {}
+for line in lines[start+1:end]:
+    match = re.fullmatch(r'\d\) (\S+)종', line)
+    if match:
+        attribute = match[1]
+    elif line.startswith('-'):
+        stage = clean(line.strip('-'))
+    else:
+        source_species[clean(line)] = (attribute, stage)
+source_rules = Counter(clean(line.lstrip('- ')) for line in lines[end+1:])
+seed_rules = Counter(clean(row['label']) for row in seed['rules'])
+print('HWPX only:', list((source_rules - seed_rules).elements()))
+print('Seed only:', list((seed_rules - source_rules).elements()))
+print('Species discrepancies:', [(row, source_species.get(clean(row['name']))) for row in seed['digimon']
+    if source_species.get(clean(row['name'])) != (row['attribute'], row['stage'])])
+print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) for row in seed['digimon']}))
+
+version = '2026.12.06.1'
+species = {}
+def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
+    record = dict(id=f'd{len(species)+1:03}', name=name, aliases=[], attribute=attribute,
+                  stage=stage, hits=[1, .1] if name=='황제드라몬:팔라딘모드' else [1],
+                  special=None, patch=version, status=status, source=source)
+    species[name] = record
+
+for entry in seed['digimon']:
+    add(clean(entry['name']), entry['attribute'], entry['stage'], 'source', 'HWPX / v0.5')
+for name in ['가지몬','가지몬(전회)','머슈몬','머슈몬(전회)','호크몬','호크몬(전회)','스타몬(전회)','휴몬(전회)']:
+    add(name, source='HWPX 세트효과 목록. 속성·성장단계 확인 대기')
+for name, stage in [('에이션트볼케몬','궁극체'), ('쿼츠몬','초궁극체'), ('코테몬',None),
+                    ('코테몬(전회)',None), ('무사몬(전회)',None), ('아수라몬(전회)',None),
+                    ('무사몬',None), ('아수라몬',None), ('황금무사몬',None)]:
+    if name not in species:
+        add(name, stage=stage)
+for wrong, correct in fixes.items():
+    for name, record in species.items():
+        if correct in name:
+            record['aliases'].append(name.replace(correct, wrong))
+
+effects = []
+for raw in seed['rules']:
+    label = clean(raw['label']).split('  (이하', 1)[0]
+    required = [clean(name) for name in raw['required']]
+    targets = []
+    issue = None
+    status = 'pending'
+    if raw['id'] == 130:
+        required = [*required[:-1], '래피드몬(전회)', '메탈시드라몬']
+        issue = '원문 구분자 누락. 두 종류로 해석했으며 발동 조건 확인 대기'
+        targets = required
+    elif '계열(' in label:
+        family = label.split('계열(', 1)[1].split(')', 1)[0].split('(')[0]
+        targets = [name.strip() for name in family.split(',')]
+        if raw['id'] in (35, 46):
+            targets += [f'{name}(전회)' for name in targets if f'{name}(전회)' in species]
+    elif raw['id'] == 9:
+        targets = ['로프몬','토리에몬','안티라몬','케루비몬(악)','로프몬(전회)','토리에몬(전회)','안티라몬(전회)']
+    elif raw['id'] == 10:
+        targets = ['로프몬','테리어몬','로프몬(전회)','테리어몬(전회)']
+    elif raw['target'] == 'specific':
+        targets = [required[0], f'{required[0]}(전회)']
+    if raw['id'] == 149:
+        label = label.replace('아구몬 계열', '파피몬 계열')
+    if raw['id'] in (46, 117):
+        status = 'verified'
+    if raw['target'] == 'party' and raw['kind'] == 'percent' and '파티' not in label:
+        issue = '원문 공통 주석에 따라 파티 데미지로 해석'
+    missing = [name for name in required+targets if name not in species]
+    assert not missing, (raw, missing)
+    if raw['id'] == 117:
+        label = '플래티나워매몬 배치 시 데미지 10% 증가'
+    needs = Counter(required)
+    if len(required)==1:
+        needs[required[0]] = raw['copies']
+    effects.append(dict(id=f'r{raw["id"]:03}', name=label,
+        required={species[name]['id']: count for name,count in needs.items()},
+        targets=[species[name]['id'] for name in targets] if targets else None,
+        kind=raw['kind'], value=raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
+        status=status, patch=version, issue=issue, defaultEnabled=raw['enabled'] and raw['id']!=130,
+        source='사용자 정정 / HWPX' if status=='verified' else 'HWPX / v0.5'))
+
+def effect(name, required, kind, value, targets=None):
+    effects.append(dict(id=f'r{len(effects)+1:03}',name=name,
+        required={species[key]['id']:value for key,value in required.items()},
+        kind=kind,value=value,targets=[species[key]['id'] for key in targets] if targets else None,
+        stacking='settings' if kind=='percent' else 'add',status='verified',patch=version,
+        source='사용자 추가 규칙',issue=None,defaultEnabled=True))
+for name, value in [('에이션트볼케몬',10),('쿼츠몬',15)]:
+    effect(f'{name} 배치 시 데미지 {value}% 증가',{name:1},'percent',value)
+family = ['코테몬','무사몬','아수라몬','황금무사몬']
+reincarnated = [f'{name}(전회)' for name in family[:3]]
+for name in [*reincarnated,'황금무사몬']:
+    effect(f'{name} 1마리 배치 시 파티 추가 데미지 100',{name:1},'flat',100)
+effect('코테몬 계열 데미지 5% 증가',dict.fromkeys(reincarnated,1),'percent',5,family)
+effect('코테몬 3마리 배치 시 추가 데미지 15',{'코테몬':3},'flat',15,['코테몬','코테몬(전회)'])
+
+combat = dict(version=version, duration=120, criticalBase=130, delay=1, stages={
+    stage: dict(gauge=gauge, maxActions=int(120//(100/gauge+1)), specialCount=0,
+                specialCoefficient=None,specialMode='unknown',status='estimated')
+    for stage,gauge in [('초궁극체',40),('궁극체',30),('완전체',25),('성숙기',40),('성장기',40),('아머체',40)]
+})
+args.out.mkdir(parents=True, exist_ok=True)
+for key, data in [('species',list(species.values())),('effects',effects),('combat',combat)]:
+    (args.out/f'{key}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

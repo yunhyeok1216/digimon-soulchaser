@@ -1,0 +1,175 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateData} from '../public/js/data.js';
+import {attackCounts,calculate,compare,scenarios,simulate} from '../public/js/engine.js';
+import {backup,defaults,importBackup,loadState,newMon,normalizeSlots,persist,restore} from '../public/js/storage.js';
+
+const data=Object.fromEntries(['species','effects','combat'].map(key=>[
+  key,JSON.parse(readFileSync(new URL(`../public/data/${key}.json`,import.meta.url)))
+]));
+const species=name=>data.species.find(row=>row.name===name);
+const rule=id=>data.effects.find(row=>row.id===id);
+const close=(value,expected,tolerance=1e-9)=>assert.ok(Math.abs(value-expected)<=tolerance,`${value} ≠ ${expected}`);
+function team(names=['아구몬'], fields={}) {
+  const state=defaults();
+  state.inventory=names.map(name=>({...newMon(species(name).id),atk:100,...fields}));
+  state.decks.a=normalizeSlots(state.inventory.map(mon=>mon.id));
+  return state;
+}
+const result=(state,mode=scenarios[0],database=data,deck='a')=>calculate(database,state,state.decks[deck],mode);
+const memory=()=>{
+  const values=new Map();
+  return {getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};
+};
+
+test('참조 무결성과 초기 데이터 수량',()=>{
+  validateData(data);
+  assert.equal(data.species.length,277);
+  assert.equal(data.effects.length,207);
+  assert.equal(data.effects.filter(r=>r.required[species('플래티나워매몬').id]&&r.value===10).length,1);
+  assert.throws(()=>validateData({...data,effects:[{...rule('r046'),required:{bad:1}}]}),/참조/);
+});
+
+test('네 보유효과 조건이 각각 독립적이며 다른 배율을 보존한다',()=>{
+  const state=team();
+  Object.assign(state.account,{owned:2_000_000,equipment:200,encyclopedia:50,titleOn:true,titleMultiplier:2,costumeOn:true});
+  const original=structuredClone(state);
+  const factors=[20001*3,3,20001,1];
+  scenarios.forEach((mode,i)=>{
+    const row=result(state,mode).rows[0];
+    close(row.attack,100*1.5*2*1.02*factors[i],1e-6);
+    close(row.index,row.attack*row.counts.normal,1e-5);
+  });
+  assert.deepEqual(state,original);
+});
+
+test('크리티컬 실측 비율, 기대값, 속성 강화 및 패시브',()=>{
+  const state=team(['아구몬'],{atk:545839,crit:100,critDmg:46});
+  close(result(state).rows[0].attack,960676,1.0);
+  Object.assign(state.inventory[0],{crit:60,passiveChance:80,passiveDamage:17,attributes:{백신:80,데이터:100,바이러스:110}});
+  for (const [boss,factor] of [['백신',.8],['데이터',1],['바이러스',1.1]]) {
+    state.settings.boss=boss;
+    const row=result(state).rows[0];
+    close(row.critical,1.456);close(row.passive,1.136);close(row.attribute,factor);
+  }
+});
+
+test('종류가 같아도 개체는 구분하고 중복 개체를 제외한다',()=>{
+  const state=team(['아구몬','아구몬','아구몬','아구몬(전회)']);
+  const [a,b]=state.decks.a;
+  assert.notEqual(a,b);
+  assert.deepEqual(normalizeSlots([a,a,b]),[a,null,b,null,null]);
+  state.settings.ruleOverrides.r199=true;
+  const calculated=result(state);
+  assert.equal(calculated.rows.length,4);
+  assert.ok(calculated.active.some(effect=>effect.id==='r199'));
+  for (const row of calculated.rows) {
+    assert.equal(row.flat,15);
+    assert.equal(row.attack,100);
+  }
+  state.settings.flatMode='perAttack';
+  assert.equal(result(state).rows[0].attack,115);
+  state.decks.a=[a,a,b,null,null];
+  assert.ok(!result(state).active.some(effect=>effect.id==='r199'));
+});
+
+test('가오몬 정정 조건과 계열 대상, 코테몬 세트 및 깡딜',()=>{
+  const state=team(['가오몬(전회)','가오가몬(전회)','마하가오가몬(전회)','미라쥬가오가몬','아구몬']);
+  const calculated=result(state);
+  assert.ok(calculated.active.some(effect=>effect.id==='r046'));
+  assert.deepEqual(calculated.rows.map(row=>row.set),[1.05,1.05,1.05,1.05,1]);
+  state.inventory[1].speciesId=species('가오몬(전회)').id;
+  assert.ok(!result(state).active.some(effect=>effect.id==='r046'));
+  const kote=team(['코테몬(전회)','무사몬(전회)','아수라몬(전회)','황금무사몬','코테몬']);
+  assert.deepEqual(result(kote).rows.map(row=>row.flat),[400,400,400,400,400]);
+  assert.deepEqual(result(kote).rows.map(row=>row.set),[1,1,1,1.05,1.05]);
+  const triplet=team(['코테몬','코테몬','코테몬','코테몬(전회)','아구몬']);
+  assert.deepEqual(result(triplet).rows.map(row=>row.flat),[115,115,115,115,100]);
+});
+
+test('파티 퍼센트 중첩 방식을 변경한다',()=>{
+  const state=team(['에이션트볼케몬','쿼츠몬','플래티나워매몬','아구몬']);
+  close(result(state).rows.at(-1).set,1.35);
+  state.settings.stacking='multiply';
+  close(result(state).rows.at(-1).set,1.10*1.15*1.10);
+});
+
+test('정수 공격 횟수, 팔라딘 2타, 특수공격 대체 및 보류',()=>{
+  const paladin=species('황제드라몬:팔라딘모드');
+  const base=attackCounts(paladin,data.combat);
+  assert.equal(base.normal,34);
+  assert.equal(base.normalHits,68);
+  close(base.hitFactor,1.1);
+  const state=team([paladin.name]);
+  for (const effect of data.effects) state.settings.ruleOverrides[effect.id]=false;
+  close(result(state).total,34*110);
+  const database=structuredClone(data);
+  const stage=database.combat.stages[paladin.stage];
+  Object.assign(stage,{specialCount:3,specialCoefficient:2,specialMode:'unknown'});
+  assert.equal(result(state,scenarios[0],database).rows[0].counts.special,0);
+  stage.specialMode='replace';
+  const replacement=result(state,scenarios[0],database).rows[0];
+  assert.equal(replacement.counts.normal,31);
+  assert.equal(replacement.counts.special,3);
+  close(replacement.index,31*110+3*200);
+  stage.specialMode='additional';
+  close(result(state,scenarios[0],database).total,34*110+3*200);
+});
+
+test('A/B 차이, 효과 변화, 계정 설정과 개체 업데이트',()=>{
+  const state=team(['쿼츠몬','아구몬']);
+  const [quartz,agu]=state.decks.a;
+  state.decks.a=normalizeSlots([agu]);
+  state.decks.b=normalizeSlots([agu,quartz]);
+  state.decks.presets.push({id:'preset',name:'B',slots:state.decks.b.slice()});
+  const a=result(state), b=result(state,scenarios[0],data,'b');
+  assert.equal(compare(a,b).difference,b.total-a.total);
+  assert.ok(compare(a,b).gained.some(e=>e.name.includes('쿼츠몬')));
+  assert.ok(compare(b,a).lost.some(e=>e.name.includes('쿼츠몬')));
+  state.account.owned=100;
+  close(result(state).total,a.total*2);
+  close(result(state,scenarios[0],data,'b').total,b.total*2);
+  state.inventory[1].atk=250;
+  const refreshed=calculate(data,state,state.decks.presets[0].slots,scenarios[0]);
+  assert.equal(refreshed.rows[0].mon.atk,250);
+});
+
+test('백업 왕복, 마이그레이션, 이름 변경 및 공용 DB 업데이트',()=>{
+  const storage=memory();
+  const legacy={version:1,state:{account:{owned:88,critOn:true},mons:{리레스몬:{atk:3500,crit:60,critDmg:'176',attrBonuses:{백신:80}},기타:{atk:77}},
+    slots:['리레스몬','리레스몬','기타'],presets:{레이드:['리레스몬']},rules:{140:true},
+    targetAttribute:'백신',customRules:[{id:'my',label:'이전 규칙',required:['리레스몬'],kind:'percent',value:11,target:'party',enabled:true}]}};
+  const migrated=importBackup(legacy,data);
+  assert.equal(migrated.inventory[0].speciesId,species('리리스몬').id);
+  assert.equal(migrated.inventory[0].legacyCritical,176);
+  assert.equal(migrated.inventory[1].legacyName,'기타');
+  assert.equal(migrated.account.owned,88);
+  assert.equal(migrated.decks.a[1],null);
+  assert.equal(migrated.decks.presets[0].slots[0],migrated.inventory[0].id);
+  assert.equal(migrated.settings.legacyEffects.length,1);
+  assert.equal(result(migrated).rows[0].critical,1);
+  assert.equal(result(migrated).rows[0].set,1.21);
+  assert.deepEqual(importBackup(JSON.parse(JSON.stringify(backup(migrated))),data),migrated);
+  assert.throws(()=>importBackup({...legacy,state:{...legacy.state,slots:['누락']}},data));
+  restore(migrated,storage);
+  const next=structuredClone(data);
+  next.species.find(row=>row.name==='리리스몬').name='변경된 리리스몬';
+  assert.deepEqual(loadState(next,storage),migrated);
+  assert.equal(result(migrated,scenarios[0],next).rows[0].name,'변경된 리리스몬');
+  const preexisting=memory();
+  preexisting.setItem('digimon-raid-v01',JSON.stringify(legacy.state));
+  const loaded=loadState(data,preexisting);
+  persist(loaded,preexisting);
+  assert.deepEqual(loadState(data,preexisting),loaded);
+});
+
+test('성장 시뮬레이터는 큰 보유율과 작은 증가도 표현한다',()=>{
+  const current=2_000_000;
+  const calculated=simulate(current,2,3);
+  close(calculated.total,(100+current)*1.02**2*1.03**3-100,1e-8);
+  close(calculated.increase,calculated.total-current);
+  close(calculated.relative,(1.02**2*1.03**3-1)*100);
+  assert.equal(simulate(1e50,0,0).total,1e50);
+  assert.throws(()=>simulate(current,1e10,0),/계산 범위/);
+});

@@ -1,0 +1,56 @@
+{
+  "version": "2026.12.06.1",
+  "duration": 120,
+  "criticalBase": 130,
+  "delay": 1,
+  "stages": {
+    "초궁극체": {
+      "gauge": 40,
+      "maxActions": 34,
+      "specialCount": 0,
+      "specialCoefficient": null,
+      "specialMode": "unknown",
+      "status": "estimated"
+    },
+    "궁극체": {
+      "gauge": 30,
+      "maxActions": 27,
+      "specialCount": 0,
+      "specialCoefficient": null,
+      "specialMode": "unknown",
+      "status": "estimated"
+    },
+    "완전체": {
+      "gauge": 25,
+      "maxActions": 24,
+      "specialCount": 0,
+      "specialCoefficient": null,
+      "specialMode": "unknown",
+      "status": "estimated"
+    },
+    "성숙기": {
+      "gauge": 40,
+      "maxActions": 34,
+      "specialCount": 0,
+      "specialCoefficient": null,
+      "specialMode": "unknown",
+      "status": "estimated"
+    },
+    "성장기": {
+      "gauge": 40,
+      "maxActions": 34,
+      "specialCount": 0,
+      "specialCoefficient": null,
+      "specialMode": "unknown",
+      "status": "estimated"
+    },
+    "아머체": {
+      "gauge": 40,
+      "maxActions": 34,
+      "specialCount": 0,
+      "specialCoefficient": null,
+      "specialMode": "unknown",
+      "status": "estimated"
+    }
+  }
+}
