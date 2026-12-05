@@ -1,5 +1,5 @@
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
-import {calculate,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
+import {calculate,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
@@ -9,10 +9,8 @@ let data,state,timer;
 let presetSelection='';
 let backupCandidate;
 let ruleQuery='';
-let activeEffectsOpen=false;
 const openSavedEffects=new Set();
 let inventoryQuery='';
-const comparisonModes=[scenarios[0],scenarios[3]];
 
 function announce(message) {
   notice.textContent=message;
@@ -53,7 +51,7 @@ function saveDeck() {
   }
 }
 
-function appliedEffects(effects,open,onToggle,team) {
+function appliedEffects(effects,open,onToggle) {
   return el('details',{open},
     el('summary',{onclick:event=>{
       event.preventDefault();
@@ -61,11 +59,7 @@ function appliedEffects(effects,open,onToggle,team) {
       details.open=!details.open;
       onToggle(details.open);
     }},`적용된 배치효과 ${effects.length}개`),
-    effects.length ? el('ul',{},effects.slice().sort(byName).map(effect=>{
-      const targets=effect.targets===null ? team : team?.filter(mon=>effect.targets.includes(mon.speciesId));
-      return el('li',{},el('span',{},effect.name),targets?.length
-        ? el('small',{},`적용 · ${targets.map(labelOf).join(', ')} · +${n(effect.value)}${effect.kind==='percent'?'%':''}`) : null);
-    }))
+    effects.length ? el('ul',{},effects.slice().sort(byName).map(effect=>el('li',{},effect.name)))
       : el('p',{},'발동 조건을 충족한 배치효과가 없습니다.'));
 }
 
@@ -121,15 +115,17 @@ function deck() {
       }):null, el('a',{href:'#decks',className:'chip'},'덱 보관함 열기')));
 }
 
-function breakdown(result,mode) {
+function breakdown(result) {
   const f=value=>`×${n(value)}`;
-  return el('details',{},el('summary',{},mode.name),
+  return el('details',{open:true},el('summary',{},'전체 효과 적용'),
     result.rows.length ? el('div',{className:'scroll',tabIndex:0,'aria-label':'공격 지표 표'},el('table',{},
       el('thead',{},el('tr',{},['디지몬','예상 공격력','120초 공격 지표','덱 기여도'].map(label=>el('th',{scope:'col'},label)))),
-      el('tbody',{},result.rows.map(r=>el('tr',{},el('td',{},labelOf(r.mon),
+      el('tbody',{},result.rows.map(r=>el('tr',{},el('th',{scope:'row'},labelOf(r.mon),
         el('small',{},`입력 ${n(r.mon.atk)} · 도감 ${f(r.encyclopedia)} · 계정 공통 ${f(r.accountFactor)}`),
         el('small',{},`디지몬 보유 ${f(r.owned)} · 장비 보유 ${f(r.equipment)} · 속성 ${f(r.attribute)}`),
         el('small',{},`세트 ${f(r.set)} · 패시브 ${f(r.passive)} · 공격 후 파티 패시브 ${f(r.partyPassive)} · 크리티컬 ${f(r.critical)}`),
+        r.appliedEffects.length ? el('ul',{className:'row-effects'},r.appliedEffects.slice().sort(byName).map(effect=>
+          el('li',{},`+${n(effect.value)}${effect.kind==='percent'?'%':''} · ${effect.name}`))) : null,
         el('small',{},`일반 ${r.counts.normal}회 · 일반 타격 ${r.counts.normalHits}회 (${r.counts.hitWeights.map(v=>n(v*100)+'%').join(' + ')}) · 특수 ${r.counts.special}회${r.counts.coefficient===null?'':` (${f(r.counts.coefficient)})`}`),
         el('small',{},`${r.counts.stageKnown?statuses[r.counts.status]:'성장단계 확인 대기'}${r.mon.legacyCritical===null?'':' · 이전 크리티컬 수치 확인 대기'}`)),
         el('td',{},n(r.attack)),el('td',{},r.counts.stageKnown?n(r.index):'—'),
@@ -138,10 +134,8 @@ function breakdown(result,mode) {
 }
 
 function raid() {
-  const all=comparisonModes.map(mode=>({mode,result:calculate(data,state,state.decks.a,mode)}));
-  const [full,excluded]=all.map(item=>item.result);
-  const delta=compare(full,excluded);
-  return [hero('레이드 덱 계산기','같은 5인 덱에서 디지몬·장비 보유효과를 둘 다 뺐을 때의 변화를 비교하세요.'),
+  const result=calculate(data,state,state.decks.a,scenarios[0]);
+  return [hero('레이드 덱 계산기','현재 편성의 예상 공격력과 배치효과를 확인하세요.'),
     el('div',{className:'stack'},
       section(el('div',{className:'row between'},el('h2',{},'계산 설정'),el('a',{href:'#account',className:'chip'},'보유효과 수정')),
         el('div',{className:'fields'},
@@ -152,22 +146,9 @@ function raid() {
       state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
       deck(),
       section(el('h2',{},'120초 덱 공격 지표'),
-        el('div',{className:'result-grid'},all.map(({mode,result},i)=>el('article',{className:'metric'},
-          el('h3',{},i===0?'전체 효과 적용':'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(result.total)),
-          i===0?appliedEffects(result.active,activeEffectsOpen,open=>{activeEffectsOpen=open;},result.rows.map(row=>row.mon)):null))),
-        el('p',{},'제외 시 변화량 '+n(delta.difference)+' · '+(delta.relative===null?'변화율 —':n(delta.relative)+'%')),
+        el('div',{className:'result-grid'},el('article',{className:'metric'},el('strong',{},n(result.total)))),
         el('small',{},'공격 횟수는 추정치입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
-      section(el('h2',{},'디지몬별 예상 공격력'),attackMatrix(all),all.map(({mode,result})=>breakdown(result,mode))))];
-}
-
-function attackMatrix(all) {
-  const rows=all[0].result.rows;
-  if (!rows.length) return null;
-  return el('div',{className:'scroll',tabIndex:0,'aria-label':'조건별 예상 공격력'},
-    el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},'디지몬'),
-      all.map(({mode})=>el('th',{scope:'col'},mode.name)))),
-    el('tbody',{},rows.map((record,index)=>el('tr',{},el('th',{scope:'row'},labelOf(record.mon)),
-      all.map(item=>el('td',{},n(item.result.rows[index].attack))))))));
+      section(el('h2',{},'디지몬별 예상 공격력'),breakdown(result)))];
 }
 
 function editor(existing) {
@@ -374,7 +355,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.4 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.5 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

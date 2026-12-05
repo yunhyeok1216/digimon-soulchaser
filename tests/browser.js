@@ -71,22 +71,20 @@ try {
   await slot.selectOption(values[0]);
   assert.equal(await page.getByLabel('덱 슬롯 2',{exact:true}).locator('option').count(),2);
   assert.equal(await page.getByLabel('덱 슬롯 1',{exact:true}).count(),1);
-  await page.getByRole('heading',{name:'디지몬·장비 보유효과 모두 제외'}).waitFor();
+  await page.locator('summary').getByText('전체 효과 적용',{exact:true}).waitFor();
+  assert.equal(await page.getByText(/두 보유효과 제외|디지몬·장비 보유효과 모두 제외|제외 시 변화량/).count(),0);
   await page.getByLabel('배치효과 % 합산 방식').waitFor();
   assert.equal(await page.getByLabel('고정 추가 피해').count(),0);
   assert.equal(await page.getByLabel(/덱 [AB] 슬롯/).count(),0);
-  const attackCells=page.getByLabel('조건별 예상 공격력').locator('tbody td');
-  await attackCells.first().waitFor();
-  const attacks=await attackCells.allTextContents();
-  assert.equal(attacks.length,2);
-  assert.ok(new Set(attacks).size===2);
+  const attackTable=page.getByLabel('공격 지표 표');
+  await attackTable.locator('tbody tr').first().waitFor();
+  assert.equal(await attackTable.locator('tbody tr').count(),1);
   const totals=await page.locator('.result-grid strong').allTextContents();
   assert.match(totals[0],/^\d{1,3}(,\d{3}){5,}(\.\d+)?$/);
   page.once('dialog',dialog=>dialog.accept('첫 번째 레이드'));
   await page.getByRole('button',{name:'현재 덱 새로 저장'}).click();
-  await page.getByText('적용된 배치효과 0개',{exact:true}).click();
   await slot.selectOption(values[1]);
-  await page.getByText('쿼츠몬 배치 시 데미지 15% 증가',{exact:true}).waitFor();
+  await attackTable.getByText('+15% · 쿼츠몬 배치 시 데미지 15% 증가',{exact:true}).waitFor();
   page.once('dialog',dialog=>dialog.accept('두 번째 레이드'));
   await page.getByRole('button',{name:'현재 덱 새로 저장'}).click();
   await page.getByRole('link',{name:'덱 보관함 열기'}).click();
@@ -157,20 +155,17 @@ try {
   await page.getByRole('link',{name:'레이드 계산',exact:true}).click();
   await page.getByLabel('덱 슬롯 1',{exact:true}).selectOption({label:'알파몬 · 공격 100'});
   await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption({label:'알파몬:왕룡검 · 공격 100'});
-  const fullCard=page.locator('.metric').filter({has:page.getByRole('heading',{name:'전체 효과 적용',exact:true})});
-  const applied=fullCard.locator('details').filter({hasText:'적용된 배치효과'});
-  if (await applied.getAttribute('open')===null) await applied.locator('summary').click();
-  await applied.getByText('알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가',{exact:true}).waitFor();
-  await applied.getByRole('listitem').filter({hasText:'함께 배치 시 두 디지몬 데미지 15% 증가'})
-    .getByText('적용 · 알파몬, 알파몬:왕룡검 · +15%',{exact:true}).waitFor();
-  const matrix=page.getByLabel('조건별 예상 공격력');
+  await page.getByLabel('덱 슬롯 3',{exact:true}).selectOption(values[0]);
+  const alphaEffect='+15% · 알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가';
   for (const name of ['알파몬','알파몬:왕룡검']) {
-    const row=matrix.getByRole('row').filter({has:page.getByRole('rowheader',{name,exact:true})});
-    assert.equal(await row.locator('td').last().innerText(),'145');
+    const row=attackTable.getByRole('row').filter({has:page.getByRole('rowheader',{name:new RegExp('^'+name+'\\s*입력')})});
+    await row.getByText(alphaEffect,{exact:true}).waitFor();
+    assert.equal(await row.locator('td').first().innerText(),'870,000,000,000,435');
   }
+  const unaffected=attackTable.getByRole('row').filter({hasText:'아구몬 · 첫 개체'});
+  assert.equal(await unaffected.getByText(alphaEffect,{exact:true}).count(),0);
   await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption('');
-  await applied.getByText('알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가',{exact:true}).waitFor({state:'detached'});
-  assert.equal(await matrix.getByRole('row').filter({has:page.getByRole('rowheader',{name:'알파몬',exact:true})}).locator('td').last().innerText(),'115');
+  await attackTable.getByText(alphaEffect,{exact:true}).first().waitFor({state:'detached'});
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');
 } finally {

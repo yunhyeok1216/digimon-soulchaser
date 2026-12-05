@@ -73,6 +73,7 @@ test('등록된 배치효과 207개는 조건을 채운 편성에서 모두 발�
     assert.ok(full.active.some(row=>row.id===effect.id),effect.name);
     for (const row of full.rows) {
       const applies=effect.targets===null || effect.targets.includes(row.mon.speciesId);
+      assert.deepEqual(row.appliedEffects.map(entry=>entry.id),applies?[effect.id]:[],effect.name);
       assert.equal(row.set,applies && effect.kind==='percent'?1+effect.value/100:1,effect.name);
       assert.equal(row.flat,applies && effect.kind==='flat'?effect.value:0,effect.name);
     }

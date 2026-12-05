@@ -107,7 +107,7 @@ export function calculate(data, state, slots, scenario) {
     const attack = checked(single*counts.hitFactor+flat);
     const index = counts.stageKnown ? checked(attack*counts.normal+single*counts.special*(counts.coefficient ?? 0)) : null;
     return {mon,name:meta?.name ?? mon.legacyName,owned,equipment,encyclopedia,accountFactor,
-      attribute,set,flat,passive,partyPassive,critical,counts,single,attack,index};
+      attribute,set,flat,appliedEffects:applicable,passive,partyPassive,critical,counts,single,attack,index};
   });
   const total = rows.some(row=>row.index===null) ? null : checked(sum(rows.map(row=>row.index)));
   return {rows,effects,active,total};
