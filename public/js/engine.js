@@ -81,17 +81,20 @@ export function calculate(data, state, slots, scenario) {
     const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);
     const includedFlat = state.settings.flatMode === 'perAttack' ? flat : 0;
     const attack = checked(single*counts.hitFactor+includedFlat);
-    const index = checked(attack*counts.normal+single*counts.special*(counts.coefficient ?? 0));
+    const index = counts.stageKnown ? checked(attack*counts.normal+single*counts.special*(counts.coefficient ?? 0)) : null;
     return {mon,name:meta?.name ?? mon.legacyName,owned,equipment,encyclopedia,accountFactor,
       attribute,set,flat,passive,critical,counts,single,attack,index};
   });
-  return {rows,effects,active,total:checked(sum(rows.map(row=>row.index)))};
+  const total = rows.some(row=>row.index===null) ? null : checked(sum(rows.map(row=>row.index)));
+  return {rows,effects,active,total};
 }
 
 export function compare(a,b) {
   const left = new Set(a.active.map(effect=>effect.id));
   const right = new Set(b.active.map(effect=>effect.id));
-  return {difference:b.total-a.total, relative:a.total ? (b.total/a.total-1)*100 : null,
+  const comparable = a.total!==null && b.total!==null;
+  return {difference:comparable ? b.total-a.total : null,
+    relative:comparable && a.total ? (b.total/a.total-1)*100 : null,
     gained:b.active.filter(effect=>!left.has(effect.id)), lost:a.active.filter(effect=>!right.has(effect.id))};
 }
 

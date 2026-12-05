@@ -135,6 +135,20 @@ test('A/B 차이, 효과 변화, 계정 설정과 개체 업데이트',()=>{
   assert.equal(refreshed.rows[0].mon.atk,250);
 });
 
+test('성장단계 정보를 모르면 불완전한 덱 합계와 증감률을 보류한다',()=>{
+  const state=team(['아구몬','가지몬']);
+  state.decks.b=normalizeSlots([state.decks.a[0]]);
+  for (const mode of scenarios) {
+    const a=result(state,mode), b=result(state,mode,data,'b');
+    assert.ok(a.rows[0].index>0);
+    assert.ok(a.rows[1].attack>0);
+    assert.equal(a.rows[1].index,null);
+    assert.equal(a.total,null);
+    assert.equal(compare(a,b).difference,null);
+    assert.equal(compare(b,a).relative,null);
+  }
+});
+
 test('백업 왕복, 마이그레이션, 이름 변경 및 공용 DB 업데이트',()=>{
   const storage=memory();
   const legacy={version:1,state:{account:{owned:88,critOn:true},mons:{리레스몬:{atk:3500,crit:60,critDmg:'176',attrBonuses:{백신:80}},기타:{atk:77}},

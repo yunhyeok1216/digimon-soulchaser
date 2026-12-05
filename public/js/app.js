@@ -144,7 +144,7 @@ function raidResults(all) {
       el('div',{className:'result-grid'},all.map(({s,a,b,delta})=>el('article',{className:`metric${s===selected.s?' selected':''}`},
         el('h3',{},s.name),el('strong',{},`A  ${n(a.total)}`),el('strong',{},`B  ${n(b.total)}`),
         el('small',{},`B − A  ${n(delta.difference)} · ${delta.relative===null?'증가율 —':n(delta.relative)+'%'}`)))),
-      el('small',{},'공격 횟수는 추정치입니다. 방어력·방어관통과 미확정 특수공격은 지표에서 제외됩니다. 성장단계 미확인 개체는 단발 지표만 제공됩니다.')),
+      el('small',{},'공격 횟수는 추정치입니다. 방어력·방어관통과 미확정 특수공격은 지표에서 제외됩니다. 성장단계 미확인 개체는 단발 지표를 표시하며 해당 덱의 합계와 증감률은 보류합니다.')),
     section(el('h2',{},'디지몬별 예상 공격력'),attackMatrix(all,'a'),attackMatrix(all,'b'),all.map(({s,a,b})=>el('div',{className:'stack'},breakdown(a,'a',s),breakdown(b,'b',s)))),
     section(el('h2',{},'덱 B의 세트효과 변화'),
       el('div',{className:'grid'},effects('새로 발동',selected.delta.gained),effects('사라짐',selected.delta.lost)),
