@@ -33,7 +33,7 @@ def clean(value):
     return value
 
 source_correction_patch = '2026.12.06.3'
-database_version = '2026.12.06.4'
+database_version = '2026.12.06.5'
 species = {}
 for line in lines[start+1:end]:
     match = re.fullmatch(r'\d\) (\S+)종', line)
@@ -53,7 +53,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.06.4'
+database_version = '2026.12.06.5'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1

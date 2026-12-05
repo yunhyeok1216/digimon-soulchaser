@@ -81,8 +81,7 @@ export function calculate(data, state, slots, scenario) {
       ? 1+fraction(mon.crit)*(data.combat.criticalBase/100+mon.critDmg/100-1) : 1;
     const counts = attackCounts(meta,data.combat);
     const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);
-    const includedFlat = state.settings.flatMode === 'perAttack' ? flat : 0;
-    const attack = checked(single*counts.hitFactor+includedFlat);
+    const attack = checked(single*counts.hitFactor+flat);
     const index = counts.stageKnown ? checked(attack*counts.normal+single*counts.special*(counts.coefficient ?? 0)) : null;
     return {mon,name:meta?.name ?? mon.legacyName,owned,equipment,encyclopedia,accountFactor,
       attribute,set,flat,passive,critical,counts,single,attack,index};

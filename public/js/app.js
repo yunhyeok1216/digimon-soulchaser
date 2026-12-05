@@ -106,7 +106,7 @@ function breakdown(result,mode) {
         el('small',{},`디지몬 보유 ${f(r.owned)} · 장비 보유 ${f(r.equipment)} · 속성 ${f(r.attribute)}`),
         el('small',{},`세트 ${f(r.set)} · 패시브 ${f(r.passive)} · 크리티컬 ${f(r.critical)}`),
         el('small',{},`일반 ${r.counts.normal}회 · 일반 타격 ${r.counts.normalHits}회 (${r.counts.hitWeights.map(v=>n(v*100)+'%').join(' + ')}) · 특수 ${r.counts.special}회${r.counts.coefficient===null?'':` (${f(r.counts.coefficient)})`}`),
-        el('small',{},`고정 추가 +${n(r.flat)} · ${r.counts.stageKnown?statuses[r.counts.status]:'성장단계 확인 대기'}${r.mon.legacyCritical===null?'':' · 이전 크리티컬 수치 확인 대기'}`)),
+        el('small',{},`${r.counts.stageKnown?statuses[r.counts.status]:'성장단계 확인 대기'}${r.mon.legacyCritical===null?'':' · 이전 크리티컬 수치 확인 대기'}`)),
         el('td',{},n(r.attack)),el('td',{},r.counts.stageKnown?n(r.index):'—'),
         el('td',{},result.total?`${n(r.index/result.total*100)}%`:'—'))))
     )) : el('p',{},'보관함에 등록한 디지몬을 이 덱에 편성하세요.'));
@@ -121,9 +121,9 @@ function raid() {
       section(el('div',{className:'row between'},el('h2',{},'계산 설정'),el('a',{href:'#account',className:'chip'},'보유효과 수정')),
         el('div',{className:'fields'},
           field('레이드 보스 속성',select([['','중립 · 100%'],...attributes.map(key=>[key,key])],state.settings.boss,value=>settings('boss',value))),
-          field('세트 퍼센트 중첩',select([['add','합연산 가정'],['multiply','곱연산 가정']],state.settings.stacking,value=>settings('stacking',value))),
-          field('고정 추가 피해',select([['separate','별도 표시'],['perAttack','일반 공격당 1회 가산 가정']],state.settings.flatMode,value=>settings('flatMode',value)),
-            '예를 들어 +100은 발동한 세트효과가 정해진 대상에게 더해 주는 피해 100입니다. 가산 모드는 일반 공격당 한 번 더하는 계산 가정입니다.'))),
+          field('배치효과 % 합산 방식',
+            select([['add','합산 · +10%와 +15% → +25%'],['multiply','곱셈 · +10%와 +15% → +26.5%']],state.settings.stacking,value=>settings('stacking',value)),
+            '같은 디지몬에게 동시에 적용된 배치효과의 데미지 증가율끼리 계산합니다. 보유효과 배율과 숫자로 더하는 배치효과는 이 설정의 계산 대상에서 제외됩니다.'))),
       state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
       deck(),
       section(el('h2',{},'현재 편성에서 발동한 배치효과'),
@@ -342,7 +342,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.0 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.1 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

@@ -64,6 +64,9 @@ try {
   assert.equal(await page.getByLabel('덱 슬롯 2',{exact:true}).locator('option').count(),2);
   assert.equal(await page.getByLabel('덱 슬롯 1',{exact:true}).count(),1);
   await page.getByRole('heading',{name:'디지몬·장비 보유효과 모두 제외'}).waitFor();
+  await page.getByLabel('배치효과 % 합산 방식').waitFor();
+  assert.equal(await page.getByLabel('고정 추가 피해').count(),0);
+  assert.equal(await page.getByLabel(/덱 [AB] 슬롯/).count(),0);
   const attackCells=page.getByLabel('조건별 예상 공격력').locator('tbody td');
   await attackCells.first().waitFor();
   const attacks=await attackCells.allTextContents();

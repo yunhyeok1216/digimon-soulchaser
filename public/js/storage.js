@@ -12,15 +12,18 @@ export const defaults = () => ({
   account:{encyclopedia:0,owned:0,equipment:0,titleOn:false,titleMultiplier:1,
     costumeOn:false,tamerOn:false,tamerMultiplier:1},
   decks:{a:empty(),b:empty(),presets:[]},
-  settings:{boss:'',owned:true,equipment:true,stacking:'add',flatMode:'separate',
+  settings:{boss:'',owned:true,equipment:true,stacking:'add',
     allPending:false,ruleOverrides:{},legacyEffects:[]},
 });
 
 export function preservePreviousDeck(state) {
   const {b,presets}=state.decks;
+  for (const preset of presets) {
+    if (preset.name==='이전 덱 B') preset.name='이전 편성';
+  }
   if (!b.some(Boolean)) return state;
   if (!presets.some(preset=>preset.slots.every((id,index)=>id===b[index]))) {
-    presets.push({id:uid(),name:'이전 덱 B',slots:[...b]});
+    presets.push({id:uid(),name:'이전 편성',slots:[...b]});
   }
   state.decks.b=empty();
   return state;
@@ -67,7 +70,7 @@ export function validateState(state, data) {
   }
   const s = state.settings;
   assert(object(s) && ['',...attributes].includes(s.boss) && ['add','multiply'].includes(s.stacking)
-    && ['separate','perAttack'].includes(s.flatMode) && ['owned','equipment','allPending'].every(key=>typeof s[key]==='boolean')
+    && ['owned','equipment','allPending'].every(key=>typeof s[key]==='boolean')
     && object(s.ruleOverrides) && Object.values(s.ruleOverrides).every(value=>typeof value==='boolean')
     && Array.isArray(s.legacyEffects), '개인 계산 설정 오류');
   if (s.legacyEffects.length) validateData({...data,effects:[...data.effects,...s.legacyEffects]});

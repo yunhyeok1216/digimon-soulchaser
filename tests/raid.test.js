@@ -84,6 +84,7 @@ test('원본 효과를 기본 적용하고 기존 덱 B를 덱 보관함으로 �
   assert.deepEqual(state.decks.a,oldA);
   assert.equal(state.decks.presets.length,1);
   assert.deepEqual(state.decks.presets[0].slots,oldB);
+  assert.equal(state.decks.presets[0].name,'이전 편성');
   assert.ok(state.decks.b.every(id=>id===null));
 });
 
@@ -109,10 +110,8 @@ test('종류가 같아도 개체는 구분하고 중복 개체를 제외한다',
   assert.ok(calculated.active.some(effect=>effect.id==='r199'));
   for (const row of calculated.rows) {
     assert.equal(row.flat,115);
-    assert.equal(row.attack,100);
+    assert.equal(row.attack,215);
   }
-  state.settings.flatMode='perAttack';
-  assert.equal(result(state).rows[0].attack,215);
   state.decks.a=[a,a,b,null,null];
   assert.ok(!result(state).active.some(effect=>effect.id==='r199'));
 });
