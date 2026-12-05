@@ -53,7 +53,7 @@ function saveDeck() {
   }
 }
 
-function appliedEffects(effects,open,onToggle) {
+function appliedEffects(effects,open,onToggle,team) {
   return el('details',{open},
     el('summary',{onclick:event=>{
       event.preventDefault();
@@ -61,7 +61,11 @@ function appliedEffects(effects,open,onToggle) {
       details.open=!details.open;
       onToggle(details.open);
     }},`적용된 배치효과 ${effects.length}개`),
-    effects.length ? el('ul',{},effects.slice().sort(byName).map(effect=>el('li',{},effect.name)))
+    effects.length ? el('ul',{},effects.slice().sort(byName).map(effect=>{
+      const targets=effect.targets===null ? team : team?.filter(mon=>effect.targets.includes(mon.speciesId));
+      return el('li',{},el('span',{},effect.name),targets?.length
+        ? el('small',{},`적용 · ${targets.map(labelOf).join(', ')} · +${n(effect.value)}${effect.kind==='percent'?'%':''}`) : null);
+    }))
       : el('p',{},'발동 조건을 충족한 배치효과가 없습니다.'));
 }
 
@@ -98,7 +102,7 @@ function deckLibrary() {
       })))),presets.length?null:section(el('p',{},'저장한 덱이 없습니다.')))];
 }
 
-function deck(effects) {
+function deck() {
   const slots=state.decks.a;
   const inventory=sortedInventory();
   const selected=state.decks.presets.find(p=>p.id===presetSelection);
@@ -110,7 +114,6 @@ function deck(effects) {
         draft.decks.a[index]=value||null;
         draft.decks.a=normalizeSlots(draft.decks.a);
       }),{'aria-label':`덱 슬롯 ${index+1}`})))),
-    appliedEffects(effects,activeEffectsOpen,open=>{activeEffectsOpen=open;}),
     row(button('현재 덱 새로 저장',saveDeck,{className:'primary'}),
       selected?button('저장한 덱 업데이트',()=>{
         if(confirm(`“${selected.name}”을 현재 편성으로 저장할까요?`))
@@ -147,10 +150,11 @@ function raid() {
             select([['add','합산 · +10%와 +15% → +25%'],['multiply','곱셈 · +10%와 +15% → +26.5%']],state.settings.stacking,value=>settings('stacking',value)),
             '같은 디지몬에게 동시에 적용된 배치효과의 데미지 증가율끼리 계산합니다. 보유효과 배율과 숫자로 더하는 배치효과는 이 설정의 계산 대상에서 제외됩니다.'))),
       state.inventory.length ? null : section(el('h2',{},'편성할 디지몬을 등록하세요'),el('a',{href:'#box',className:'chip'},'보관함 열기 ↗')),
-      deck(full.active),
+      deck(),
       section(el('h2',{},'120초 덱 공격 지표'),
         el('div',{className:'result-grid'},all.map(({mode,result},i)=>el('article',{className:'metric'},
-          el('h3',{},i===0?'디지몬·장비 보유효과 적용':'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(result.total))))),
+          el('h3',{},i===0?'전체 효과 적용':'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(result.total)),
+          i===0?appliedEffects(result.active,activeEffectsOpen,open=>{activeEffectsOpen=open;},result.rows.map(row=>row.mon)):null))),
         el('p',{},'제외 시 변화량 '+n(delta.difference)+' · '+(delta.relative===null?'변화율 —':n(delta.relative)+'%')),
         el('small',{},'공격 횟수는 추정치입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
       section(el('h2',{},'디지몬별 예상 공격력'),attackMatrix(all),all.map(({mode,result})=>breakdown(result,mode))))];
@@ -178,11 +182,16 @@ function editor(existing) {
   const criticalDamage=number(mon.legacyCritical===null?mon.critDmg:null,{required:mon.legacyCritical===null});
   const passive=number(mon.passiveDamage),chance=number(mon.passiveChance,{max:100});
   const duration=number(mon.passiveSeconds??30,{min:0.1,max:120,required:true});
-  const durationField=field('파티 효과 지속 시간 (초)',duration);
-  const trigger=select([['start','전투 시작 시 · 자신'],['afterAttack','공격 직후 · 파티 전체']],
-    mon.passiveTrigger??'start',value=>{durationField.hidden=value!=='afterAttack';duration.disabled=durationField.hidden;});
-  durationField.hidden=trigger.value!=='afterAttack';
-  duration.disabled=durationField.hidden;
+  const durationField=field('파티 효과 지속 시간 (초)',duration,
+    '예: 60% 확률로 30초 동안 7% 증가라면 발동 확률 60, 지속 시간 30, 데미지 증가 7을 입력하세요.');
+  let attackTriggered=mon.passiveTrigger==='afterAttack';
+  const specialPassive=check('공격 턴 직후 발동 · 파티 전원',attackTriggered,value=>{
+    attackTriggered=value;
+    durationField.hidden=!value;
+    duration.disabled=!value;
+  });
+  durationField.hidden=!attackTriggered;
+  duration.disabled=!attackTriggered;
   const attrInputs=Object.fromEntries(attributes.map(attr=>[attr,number(mon.attributes[attr],{placeholder:'100'})]));
   const dialog=el('dialog',{className:'panel'});
   const form=el('form',{className:'stack',onsubmit:event=>{
@@ -194,8 +203,8 @@ function editor(existing) {
       atk:Number(attack.value),crit:Number(critical.value),
       critDmg:Number(criticalDamage.value),legacyCritical:criticalDamage.value===''?mon.legacyCritical:null,
       attributes:Object.fromEntries(attributes.filter(key=>attrInputs[key].value!=='').map(key=>[key,Number(attrInputs[key].value)])),
-      passiveDamage:Number(passive.value),passiveChance:Number(chance.value),passiveTrigger:trigger.value,
-      ...(trigger.value==='afterAttack'?{passiveSeconds:Number(duration.value)}:{})};
+      passiveDamage:Number(passive.value),passiveChance:Number(chance.value),passiveTrigger:attackTriggered?'afterAttack':'start',
+      ...(attackTriggered?{passiveSeconds:Number(duration.value)}:{})};
     if (apply(d=>{d.inventory=existing?d.inventory.map(r=>r.id===existing.id?value:r):[...d.inventory,value];},false)) {
       if (!existing) inventoryQuery='';
       dialog.close();
@@ -208,8 +217,8 @@ function editor(existing) {
     field('크리티컬 확률 (%)',critical),field('크리티컬 데미지 증가 (%)',criticalDamage,
       `기본 ${data.combat.criticalBase}%에 더하는 증가율입니다.${mon.legacyCritical===null?'':` 이전 값 ${mon.legacyCritical}%의 의미를 확인한 뒤 입력하세요.`}`),
     attributes.map(attr=>field(`${attr} 속성 강화 (%)`,attrInputs[attr])),
-    field('패시브 유형',trigger,'공격 직후 유형은 공격마다 발동 확률을 적용합니다. 재발동 시 지속 시간이 갱신된다고 가정합니다.'),
-    field('패시브 데미지 증가 (%)',passive),field('패시브 발동 확률 (%)',chance),durationField),
+    field('패시브 데미지 증가 (%)',passive),field('패시브 발동 확률 (%)',chance),
+    specialPassive,durationField),
   row(el('button',{type:'submit',className:'primary'},'저장'),button('닫기',()=>dialog.close())));
   if (existing && !meta(mon)) speciesInput.required=false;
   dialog.append(form);
@@ -365,7 +374,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.3 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.4 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
