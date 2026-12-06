@@ -1,7 +1,7 @@
 import {easyGrowthLoss,scoreFuture} from './future-engine.js';
 const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5}};
 const mix=id=>Array.from(id).reduce((hash,ch)=>Math.imul(hash^ch.charCodeAt(0),16777619),2166136261)>>>0;
-export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false,groups=[],minChanges=2,onTeam}, progress=()=>{}){
+export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false,groups=[],minChanges=2,onTeam,trackTies=false}, progress=()=>{}){
   const ranked=[], selected=[], roleCounts={};
   const roleLimit=quotas[format];
   if(roleLimit)candidates=candidates.filter(entry=>entry.role in roleLimit);
@@ -12,7 +12,7 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
   }
   let threshold=Infinity;
   const easyByCount=[];
-  const grouped=[];
+  const grouped=[], ties=[];
   const poolTypes=new Set([...selected,...candidates].map(entry=>entry.speciesId));
   effects=effects.filter(effect=>effect.kind==='percent'&&Object.keys(effect.required).every(id=>poolTypes.has(id)));
   let scanned=0, valid=0, visited=0, approximate=false;
@@ -47,6 +47,11 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
         const count=easyCount(selected);
         if(result.total>(easyByCount[count]?.total??-1))easyByCount[count]=result;
       }
+      if(trackTies){
+        const previous=ranked[0]?.total;
+        if(previous===undefined||result.total>previous+1e-7)ties.length=0;
+        if(previous===undefined||result.total>=previous-1e-7)ties.push(result);
+      }
       if(ranked.length<limit || result.total>ranked.at(-1).total){
         ranked.push(result);
         ranked.sort((a,b)=>b.total-a.total);
@@ -65,7 +70,7 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
     }
   }
   visit(0);
-  return {ranked,grouped,easyByCount,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
+  return {ranked,grouped,ties,easyByCount,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
 }
 
 

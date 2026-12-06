@@ -113,3 +113,5 @@ code {color:#b1f4df; overflow-wrap:anywhere}
 .boss-team > li {padding:4px 8px; border:1px solid var(--edge); border-radius:6px}
 .boss-best {border-block:1px solid var(--edge); padding:8px 0}
 .boss-best > p {margin:4px 0}
+
+.ordinary-label {display:inline-block; margin-inline-start:6px; color:var(--accent)}

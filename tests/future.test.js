@@ -166,3 +166,13 @@ test('다양성 추천은 상위 10개 밖까지 검사하고 추천끼리 중�
   assert.ok(filtered.ranked.every(team=>team.rows.some(mon=>mon.id==='9')&&!team.rows.some(mon=>mon.id==='0')));
   assert.equal(rankAlternatives(request,{retain:100,overlap:0}).ranked.length,0);
 });
+
+test('최강 덱 탐색은 같은 점수의 서로 다른 편성을 모두 기록한다',()=>{
+  const candidates=Array.from({length:6},(_,i)=>({
+    id:String(i),speciesId:String(i),attack:100,role:'딜러'
+  }));
+  const result=searchFuture({candidates,effects:[],species:kinds,settings,format:'raid',limit:1,trackTies:true});
+  assert.equal(result.ranked.length,1);
+  assert.equal(result.ties.length,6);
+  assert.ok(result.ties.every(team=>team.total===500));
+});

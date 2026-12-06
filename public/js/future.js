@@ -170,19 +170,34 @@ export function futurePage(data,getRaid,render){
         item.active.some(effect=>effect.kind==='percent')?el('ul',{},item.active.filter(effect=>effect.kind==='percent').map(effect=>el('li',{},effect.name)))
           :el('p',{},'발동한 퍼센트 배치효과가 없습니다.'))));
   }
-  function publicTeam(team){
-    return el('ul',{className:'boss-team'},team.rows.map(mon=>el('li',{},mon.name)));
+  function publicTeam(team,markOrdinary=false){
+    return el('ul',{className:'boss-team'},team.rows.map(mon=>el('li',{},mon.name,
+      markOrdinary&&mon.easyGrowth?el('small',{className:'ordinary-label'},'일반체'):null)));
   }
   function publicFormat(boss,entry){
     const basic=entry.format==='raid';
-    const {best,platinum,threshold,exchange,easy,featured,swap,rageSwap}=entry;
+    const {best,ties,platinum,threshold,exchange,exchangeTies,easy,featured,swap,rageSwap}=entry;
     const difference=team=>{
       const delta=(team.total/best.total-1)*100;
       return '최고 덱 대비 '+n(Math.abs(delta))+'% '+(delta<-1e-9?'낮음':delta>1e-9?'높음':'차이');
     };
-    const summary=(label,team,open=false)=>team?el('details',{open},el('summary',{},label+' · '+difference(team)),publicTeam(team)):
+    function scoreChange(team,from=best){
+      const delta=team.total-from.total;
+      return el('p',{},'120초 공격 지표 '+n(from.total)+' → '+n(team.total)+
+        ' · '+(delta>1e-7?'+':delta<-1e-7?'−':'')+n(Math.abs(delta))+
+        ' ('+(delta>1e-7?'+':delta<-1e-7?'−':'')+n(Math.abs(delta/from.total*100))+'%)');
+    }
+    function rosterChange(team){
+      const removed=best.rows.filter(mon=>!team.rows.some(member=>member.id===mon.id));
+      const added=team.rows.filter(mon=>!best.rows.some(member=>member.id===mon.id));
+      return removed.length?el('p',{},'제외 '+removed.map(mon=>mon.name).join(', ')+' / 추가 '+added.map(mon=>mon.name).join(', ')):null;
+    }
+    const summary=(label,team,open=false)=>team?el('details',{open},el('summary',{},label+' · '+difference(team)),
+      scoreChange(team),rosterChange(team),publicTeam(team)):
       el('p',{},label+' · 역할 조건을 충족하는 덱이 없습니다.');
-    const swapLine=change=>el('p',{},change.outgoing.name+' → '+change.incoming.name+' · '+difference(change));
+    const swapLine=(change,from)=>el('li',{},el('strong',{},change.outgoing.name+' → '+change.incoming.name),
+      scoreChange(change,from),
+      el('small',{},'교체 멤버 기여도 '+n(change.outgoing.raidIndex)+' → '+n(change.rows.find(mon=>mon.id===change.incoming.id).raidIndex)));
     const first=featured.find(item=>item.label==='오메가몬 alter-S 포함');
     const rage=featured.find(item=>item.label==='벨페몬:레이지모드 포함')?.team;
     return section(el('h4',{},boss+' '+(basic?'기본 레이드':'클랜 레이드')),
@@ -191,19 +206,22 @@ export function futurePage(data,getRaid,render){
       first?.team?summary(first.label,first.team,true):null,
       best?el('div',{className:'boss-best'},el('strong',{},'최고 점수 덱'),
         el('p',{},'120초 공격 지표 '+n(best.total)),publicTeam(best)):el('p',{},'역할 조건을 충족하는 덱이 없습니다.'),
+      ties.length?el('details',{},el('summary',{},'최고 점수 동점 덱 '+ties.length+'개'),ties.map(team=>
+        el('div',{},scoreChange(team),rosterChange(team),publicTeam(team)))):null,
       best?featured.filter(item=>item!==first).map(item=>summary(item.label,item.team)):null,
-      rageSwap?el('details',{open:true},el('summary',{},'지드밀레니엄몬·밀레니엄몬 유지 · 벨페몬만 교체'),
-        swapLine(rageSwap),el('p',{},'벨페몬 편성 덱 대비 '+n((rageSwap.total/rage.total-1)*100)+'% 변화'),publicTeam(rageSwap)):null,
+      rageSwap.length?el('details',{open:true},el('summary',{},'지드밀레니엄몬·밀레니엄몬 유지 · 벨페몬만 교체'),
+        el('ul',{},rageSwap.map(change=>swapLine(change,rage)))):null,
       platinum?el('details',{open:true},el('summary',{},'플래티나워매몬 교체 기준'),
         el('p',{},'현재 속성 배율 '+n(platinumPercent[boss])+'%'+(best?' · '+difference(platinum):'')),
         threshold==null?null:el('p',{},'미편성 최고 덱과 같아지는 배율 약 '+n(threshold*100)+'%. 이보다 높으면 편성 덱이 앞섭니다.'),
-        publicTeam(platinum)):null,
-      best?el('details',{open:Boolean(easy)},el('summary',{},'육성 쉬운 일반체 추천'),
+        scoreChange(platinum),rosterChange(platinum),publicTeam(platinum)):null,
+      best?el('details',{open:Boolean(easy)},el('summary',{},'일반체를 더 넣은 대안'),
         easy?[el('p',{},'일반체 '+best.rows.filter(mon=>mon.easyGrowth).length+' → '+easy.rows.filter(mon=>mon.easyGrowth).length+
-          '마리 · '+difference(easy)),publicTeam(easy)]
+          '마리 · '+difference(easy)),scoreChange(easy),rosterChange(easy),publicTeam(easy,true)]
         :el('p',{},'최고 덱과 '+n(easyGrowthLoss*100)+'% 이내에서 일반체 수를 늘릴 수 있는 편성이 없습니다.')):null,
-      swap?el('details',{},el('summary',{},'한 자리 교체'),swapLine(swap)):null,
-      best?exchange?summary('겹치는 디지몬 없는 대체 덱',exchange):
+      swap.length?el('details',{},el('summary',{},'한 자리 교체 · '+swap.length+'개'),el('ul',{},swap.map(change=>swapLine(change,best)))):null,
+      best?exchange?[summary('겹치는 디지몬 없는 대체 덱',exchange),
+        ...exchangeTies.map(team=>summary('비중복 대체 덱 동점',team))]:
         el('p',{},'역할 조건을 충족하는 비중복 대체 덱이 없습니다.'):null);
   }
   function diversitySection(){
