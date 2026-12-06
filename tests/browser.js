@@ -240,16 +240,23 @@ try {
   useFixture=false;
   const actual=await browser.newPage({viewport:{width:390,height:844}});
   await actual.goto(origin+'/raid/#future');
-  await actual.getByLabel('플래티나워매몬 속성 강화').selectOption('10');
+  await actual.getByLabel('백신 보스 · 플래티나워매몬 속성 배율 (%)').fill('70');
+  await actual.getByLabel('백신 보스 · 플래티나워매몬 속성 배율 (%)').press('Tab');
+  await actual.getByRole('checkbox',{name:/크리티컬 장비 6세트/}).check();
   await actual.getByRole('button',{name:'보스별 추천 덱 찾기'}).click();
   for(const boss of ['백신','바이러스','데이터']){
     await actual.getByRole('heading',{name:boss+' 기본 레이드'}).waitFor({timeout:60000});
     await actual.getByRole('heading',{name:boss+' 클랜 레이드'}).waitFor();
   }
-  assert.equal(await actual.getByText('교환 가능한 덱 · 2자리 이상',{exact:true}).count(),6);
-  assert.equal(await actual.getByText(/교체 기준 약/).count(),6);
+  assert.equal(await actual.getByText('플래티나워매몬 교체 기준',{exact:true}).count(),3);
+  assert.equal(await actual.getByText(/알파몬 조합/).count(),2);
+  for(const card of await actual.locator('.boss-comparison > section:first-child').all()){
+    assert.equal(await card.getByText('플래티나워매몬',{exact:true}).count(),0);
+  }
+  assert.equal(await actual.getByText(/오메가몬 alter-S 포함/).count(),1);
+  assert.equal(await actual.getByText(/벨페몬만 교체/).count(),1);
   assert.equal(await actual.getByText('육성 쉬운 일반체 추천',{exact:true}).count(),6);
-  assert.equal(await actual.getByText(/현재 배율 70%/).count(),2);
+  assert.equal(await actual.getByText(/현재 속성 배율 70%/).count(),1);
   for(const width of [390,1440]){
     await actual.setViewportSize({width,height:844});
     const [basic,clan]=await actual.locator('.boss-comparison').first().locator(':scope > section').evaluateAll(cards=>

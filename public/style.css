@@ -108,3 +108,8 @@ code {color:#b1f4df; overflow-wrap:anywhere}
 @media (max-width:600px) {
   .boss-comparison {grid-template-columns:minmax(0,1fr)}
 }
+
+.boss-team {display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:8px 0}
+.boss-team > li {padding:4px 8px; border:1px solid var(--edge); border-radius:6px}
+.boss-best {border-block:1px solid var(--edge); padding:8px 0}
+.boss-best > p {margin:4px 0}

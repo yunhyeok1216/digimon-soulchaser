@@ -115,7 +115,20 @@ export const platinumEnhancement={
   20:{백신:95,데이터:245,바이러스:160}
 };
 
-export function publicCandidates(species,standards,model,stage,combat,boss,enhancement=20){
+// 장비 세트 자료(2026-09-24)에서 크리티컬 유형으로 식별한 종류 ID.
+const critGearIds=new Set([
+  'd142','d260','d096','d156','d123','d014','d136','d249','d210','d135',
+  'd257','d165','d046','d038','d098','d086','d120','d185',
+  'd116','d241','d026','d057','d191','d102','d151','d031','d041','d170','d104','d113',
+  'd199','d235','d181','d250','d055','d127','d203','d083','d119','d093','d090',
+  'd125','d080','d087','d259','d021'
+]);
+
+export function gearCritMultiplier(eligible,enabled){
+  return enabled?(1+(eligible?0.54:0.49)*0.76)/(1+0.49*0.76):1;
+}
+
+export function publicCandidates(species,standards,model,stage,combat,boss,platinumPercent=platinumEnhancement[20][boss],gearCrit=false){
   const rows=[];
   for(const mon of species){
     const platinum=mon.name==='플래티나워매몬';
@@ -124,7 +137,7 @@ export function publicCandidates(species,standards,model,stage,combat,boss,enhan
     const counts=attackCounts(mon,combat);
     const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);
     if(entry.attack!==null && entry.role && counts.stageKnown && raidWeight>0){
-      rows.push({...entry,platinum,easyGrowth:easyGrowthIds.has(mon.id),attributeFactor:platinum?platinumEnhancement[enhancement][boss]/100:2.45,raidWeight,attacks:counts.normal+counts.special,timing:counts.status});
+      rows.push({...entry,platinum,easyGrowth:easyGrowthIds.has(mon.id),attributeFactor:platinum?platinumPercent/100:2.45,raidWeight,critFactor:gearCritMultiplier(critGearIds.has(mon.id),gearCrit),attacks:counts.normal+counts.special,timing:counts.status});
     }
   }
   return rows;
@@ -137,7 +150,7 @@ export function scoreFuture(team,effects,species,settings){
     const multiplier=setMultiplier(applies.filter(effect=>effect.kind==='percent'),settings.stacking);
     const flat=applies.filter(effect=>effect.kind==='flat').reduce((sum,effect)=>sum+effect.value,0);
     const final=member.attack===null?null:member.attack*multiplier;
-    return {...member,multiplier,flat,final,raidIndex:final===null?null:final*(member.raidWeight??1)*(member.attributeFactor??1)};
+    return {...member,multiplier,flat,final,raidIndex:final===null?null:final*(member.raidWeight??1)*(member.attributeFactor??1)*(member.critFactor??1)};
   });
   const total=rows.some(row=>row.final===null)?null:rows.reduce((sum,row)=>sum+row.raidIndex,0);
   if(total!==null&&!Number.isFinite(total)) fail('덱 공격력 범위를 초과했습니다.');

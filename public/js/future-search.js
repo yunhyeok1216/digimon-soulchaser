@@ -1,7 +1,7 @@
 import {easyGrowthLoss,scoreFuture} from './future-engine.js';
-const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5},mixed:{딜러:4,탱커:1}};
+const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5}};
 const mix=id=>Array.from(id).reduce((hash,ch)=>Math.imul(hash^ch.charCodeAt(0),16777619),2166136261)>>>0;
-export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false}, progress=()=>{}){
+export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false,groups=[],minChanges=2}, progress=()=>{}){
   const ranked=[], selected=[], roleCounts={};
   const roleLimit=quotas[format];
   if(roleLimit)candidates=candidates.filter(entry=>entry.role in roleLimit);
@@ -12,6 +12,7 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
   }
   let threshold=Infinity;
   const easyByCount=[];
+  const grouped=[];
   const poolTypes=new Set([...selected,...candidates].map(entry=>entry.speciesId));
   effects=effects.filter(effect=>effect.kind==='percent'&&Object.keys(effect.required).every(id=>poolTypes.has(id)));
   let scanned=0, valid=0, visited=0, approximate=false;
@@ -29,14 +30,17 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
       if(scanned>=budget){approximate=true;return;}
       scanned++;
       if(scanned%500===0)progress({scanned,valid,upper});
-      if(reference&&selected.filter(entry=>!reference.has(entry.id)).length<2)return;
+      if(reference&&selected.filter(entry=>!reference.has(entry.id)).length<minChanges)return;
       valid++;
       const result=scoreFuture(selected,effects,species,settings);
       if(result.total===null)return;
       if(required&&baseline!==undefined){
         const row=result.rows.find(entry=>entry.id===required.id);
-        const slope=row.final*row.raidWeight;
+        const slope=row.final*row.raidWeight*(row.critFactor??1);
         if(slope>0)threshold=Math.min(threshold,Math.max(0,(baseline-(result.total-row.raidIndex))/slope));
+      }
+      for(const [i,ids] of groups.entries()){
+        if(result.total>(grouped[i]?.total??-1)&&ids.every(id=>selected.some(entry=>entry.speciesId===id)))grouped[i]=result;
       }
       if(trackEasy){
         const count=easyCount(selected);
@@ -60,7 +64,7 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
     }
   }
   visit(0);
-  return {ranked,easyByCount,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
+  return {ranked,grouped,easyByCount,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
 }
 
 

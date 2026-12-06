@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {bossAdvantage,candidate,measure,publicCandidates,scoreFuture,stages,standard,validateGrowth,validateStandards} from '../public/js/future-engine.js';
+import {bossAdvantage,candidate,gearCritMultiplier,measure,publicCandidates,scoreFuture,stages,standard,validateGrowth,validateStandards} from '../public/js/future-engine.js';
 import {easyGrowthAlternative,searchFuture} from '../public/js/future-search.js';
 import {draftToDocument,exportCSV,importCSV,draftsFromRaid} from '../public/js/future-import.js';
 import {loadFutureState,saveFutureState} from '../public/js/future-storage.js';
@@ -119,7 +119,7 @@ test('공용 실측 우선과 메기드라몬 영원20 역산, 보스별 추정 
     const top=result.ranked[0];
     close(top.total,top.rows.reduce((sum,row)=>sum+row.final*row.raidWeight*row.attributeFactor,0));
     const platinum=candidates.find(x=>x.platinum);
-    assert.equal(publicCandidates(species,rows,model,'t6',read('combat'),boss,10).find(x=>x.platinum).attributeFactor,
+    assert.equal(publicCandidates(species,rows,model,'t6',read('combat'),boss,{백신:70,데이터:170,바이러스:120}[boss]).find(x=>x.platinum).attributeFactor,
       {백신:0.7,데이터:1.7,바이러스:1.2}[boss]);
     const reference=new Set(top.rows.map(x=>x.id));
     const options={candidates,effects:rules,species:kinds,settings,format:'clan',limit:1,budget:1000000};
@@ -140,4 +140,11 @@ test('육성 추천은 3% 이내에서 여러 자리를 바꾸고 일반체 수�
   assert.deepEqual(easy.rows.filter(mon=>mon.easyGrowth).map(mon=>mon.id),['5','6']);
   assert.equal(easy.total,536);
   assert.equal(best.total,540);
+});
+
+
+test('크리티컬 장비 6세트는 해당 종류의 확률 5%p만 반영한다',()=>{
+  close(gearCritMultiplier(true,true),1.4104/1.3724);
+  assert.equal(gearCritMultiplier(true,false),1);
+  assert.equal(gearCritMultiplier(false,true),1);
 });

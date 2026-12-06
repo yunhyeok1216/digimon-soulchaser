@@ -1,22 +1,52 @@
+import {scoreFuture} from './future-engine.js';
 import {easyGrowthAlternative,searchFuture} from './future-search.js';
+
+const highlights={
+  바이러스:[['오메가몬 조합','d171','d172'],['알파몬 조합','d155','d156']],
+  데이터:[['오메가몬 alter-S 포함','d173'],['지드밀레니엄몬 + 밀레니엄몬','d191','d092'],
+    ['벨페몬:레이지모드 포함','d191','d092','d105']]
+};
+const higher=(a,b)=>a&&(!b||a.total>=b.total)?a:b;
+
+function singleSwap(team,candidates,data,outId){
+  if(!team)return null;
+  const used=new Set(team.rows.map(mon=>mon.id));
+  let best=null;
+  for(const outgoing of team.rows){
+    if(outId&&outgoing.speciesId!==outId)continue;
+    for(const incoming of candidates){
+      if(used.has(incoming.id)||outgoing.role!==incoming.role)continue;
+      const rows=team.rows.map(mon=>mon.id===outgoing.id?incoming:mon);
+      const result=scoreFuture(rows,data.effects,data.species,data.settings);
+      if(!best||result.total>best.total)best={...result,incoming,outgoing};
+    }
+  }
+  return best;
+}
 
 function compareBoss(data,boss,candidates){
   const platinum=candidates.find(entry=>entry.platinum);
   const others=candidates.filter(entry=>!entry.platinum);
   return ['raid','clan'].map(format=>{
+    const basic=format==='raid';
+    const labels=(highlights[boss]??[]).filter(([label])=>basic?label!=='벨페몬:레이지모드 포함':label!=='오메가몬 alter-S 포함');
+    const groups=labels.map(([, ...ids])=>ids);
     const progress=p=>{
       if(p.scanned%2500===0)self.postMessage({type:'progress',boss,...p});
     };
     const request={...data,candidates:others,format,limit:1,budget:1000000};
-    const base=searchFuture({...request,trackEasy:true},progress);
-    const comparison=platinum?searchFuture({...request,candidates,
-      format:format==='raid'?'mixed':'clan',required:platinum,trackEasy:format==='clan',baseline:base.ranked[0]?.total},progress):null;
-    const best=format==='clan'&&(comparison?.ranked[0]?.total??-1)>(base.ranked[0]?.total??-1)
-      ?comparison.ranked[0]:base.ranked[0];
-    const exchange=best?searchFuture({...request,candidates:format==='clan'?candidates:others,
-      reference:new Set(best.rows.map(entry=>entry.id))},progress):null;
-    const easy=easyGrowthAlternative(best,format==='clan'?[base,comparison]:[base]);
+    const base=searchFuture({...request,trackEasy:true,groups},progress);
+    const comparison=!basic&&platinum?searchFuture({...request,candidates,required:platinum,
+      trackEasy:true,groups,baseline:base.ranked[0]?.total},progress):null;
+    const best=higher(base.ranked[0],comparison?.ranked[0]);
+    const pool=basic?others:candidates;
+    const reference=new Set(best?.rows.map(entry=>entry.id));
+    const exchange=best?searchFuture({...request,candidates:pool.filter(entry=>!reference.has(entry.id))},progress):null;
+    const easy=easyGrowthAlternative(best,[base,comparison]);
+    const featured=labels.map(([label],i)=>({label,team:higher(base.grouped[i],comparison?.grouped[i])}));
+    const rage=featured.find(item=>item.label==='벨페몬:레이지모드 포함')?.team;
     return {format,best,easy,base:base.ranked[0],platinum:comparison?.ranked[0],threshold:comparison?.threshold,
+      featured,swap:singleSwap(best,pool,data),rageSwap:singleSwap(rage,pool,data,'d105'),
       exchange:exchange?.ranked[0],approximate:[base,comparison,exchange].some(result=>result?.approximate)};
   });
 }
