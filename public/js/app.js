@@ -268,7 +268,13 @@ function account() {
     }},section(el('h2',{},'보유효과'),el('div',{className:'fields'},input('encyclopedia','도감 AP 증가 (%)','표시 공격력 포함 여부 확인 대기 · 별도 배율 가정'),
       input('owned','디지몬 보유 데미지 증가 (%)'),input('equipment','장비 보유 데미지 증가 (%)')),el('p',{},'2,000,000을 입력하면 20,001배로 적용됩니다.')),
     section(el('h2',{},'칭호 · 의상 · 테이머'),
-      el('p',{},'칭호와 테이머 레벨이 표시 공격력에 이미 포함되어 중복 적용됐을 수 있습니다. 확인하려면 계산기의 해당 체크박스를 하나씩 해제하고 저장한 뒤, 같은 덱의 결과를 비교하세요. 탐험가 의상은 1.02배로 영향이 작습니다.'),
+      el('aside',{className:'verification-note','aria-labelledby':'verification-note-title'},
+        el('h3',{id:'verification-note-title'},'계산값과 실측값이 다른 이유'),
+        el('p',{},'계산기는 120초 동안 추정 최대 공격 횟수를 채운 경우의 기대값을 보여줍니다. 실제 공격 횟수가 적거나 크리티컬·패시브 발동이 다르면 실측값도 달라질 수 있습니다.'),
+        el('p',{},el('strong',{},'칭호·테이머 레벨은 중복 적용 가능성을 확인 중입니다.'),
+          ' 게임의 표시 공격력에 이미 포함된 효과라면 계산기에서 체크했을 때 한 번 더 곱해집니다.'),
+        el('p',{},el('strong',{},'확인 방법 '),'게임의 최종 크리티컬 데미지를 확인한 뒤, 계산기에서 먼저 ',
+          el('strong',{},'칭호 적용'), '을 해제하고 저장하세요. 같은 덱의 지표를 비교한 뒤 테이머 레벨도 따로 확인할 수 있습니다. 게임 설정은 그대로 두세요.')),
       el('div',{className:'fields'},
       el('div',{},toggle('titleOn','칭호 적용'),input('titleMultiplier','칭호 능력치 배율')),
       el('div',{},toggle('costumeOn','탐험가 의상 적용'),el('small',{},'공격력 ×1.02')),
@@ -365,7 +371,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.10 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.11 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
