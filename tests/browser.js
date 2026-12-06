@@ -206,7 +206,20 @@ try {
   assert.equal(await page.getByLabel('목표 육성 6',{exact:true}).inputValue(),'t4');
   await page.reload();
   assert.equal(await page.getByLabel('목표 육성 6',{exact:true}).inputValue(),'t4');
-  await page.getByRole('radio',{name:'일반 레이드 (딜러 5)',exact:true}).check();
+  await page.getByRole('radio',{name:'일반 레이드 딜러 5',exact:true}).check();
+  const raidChoices=page.getByRole('group',{name:'레이드 유형'});
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:844});
+    const labels=await raidChoices.locator('label').evaluateAll(rows=>rows.map(row=>{
+      const box=row.getBoundingClientRect(),radio=row.querySelector('input').getBoundingClientRect(),
+        text=row.querySelector('span').getBoundingClientRect();
+      return {top:box.top,left:box.left,radio:radio.width,gap:text.left-radio.right};
+    }));
+    assert.equal(labels.length,3);
+    assert.ok(labels.every(row=>row.radio===16&&row.gap>=8));
+    assert.ok(width===390?labels[1].top>labels[0].top:labels[1].left>labels[0].left&&labels[1].top===labels[0].top);
+  }
+
   await page.getByRole('button',{name:'탐색 시작'}).click();
   await page.getByText(/완전 탐색 · .*등록된 선택 후보 기준/).waitFor();
   await page.locator('summary').getByText(/^1위 · /).waitFor();

@@ -36,8 +36,8 @@ p,small,.muted {color:var(--muted)}
 .row {display:flex; align-items:center; flex-wrap:wrap; gap:10px}
 .between {justify-content:space-between}
 button,input,select,textarea {font:inherit}
-button,input:not([type=checkbox]),select,textarea {border:1px solid #4c5c75; border-radius:8px; padding:9px 11px; min-height:42px; min-width:0}
-input:not([type=checkbox]),select,textarea {color:#f2f5ff; background:#111a2a; width:100%}
+button,input:not([type=checkbox], [type=radio]),select,textarea {border:1px solid #4c5c75; border-radius:8px; padding:9px 11px; min-height:42px; min-width:0}
+input:not([type=checkbox], [type=radio]),select,textarea {color:#f2f5ff; background:#111a2a; width:100%}
 textarea {resize:vertical}
 button {cursor:pointer; color:inherit; background:#293952; font-weight:650}
 button:hover,nav a:hover {background:#354b64}
@@ -94,3 +94,14 @@ code {color:#b1f4df; overflow-wrap:anywhere}
   .future-candidate {grid-template-columns:minmax(0,1fr) auto}
   .future-candidate > label:first-child {grid-column:1/-1}
 }
+
+.future-formats {min-inline-size:0; margin:0; padding:0; border:0}
+.future-formats legend {padding:0; margin-bottom:10px; font-weight:700}
+.future-format-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.future-format-choice {display:grid; grid-template-columns:16px minmax(0,1fr); align-items:start; gap:10px; min-width:0;
+  padding:11px 12px; border:1px solid var(--edge); border-radius:8px; background:#111a2a; cursor:pointer}
+.future-format-choice:has(:checked) {border-color:var(--accent); background:#203b48}
+.future-format-choice input {width:16px; height:16px; margin:4px 0 0; accent-color:var(--accent)}
+.future-format-choice strong,.future-format-choice small {display:block}
+.future-format-choice small {margin-top:2px}
+@media (max-width:700px) {.future-format-grid {grid-template-columns:1fr}}

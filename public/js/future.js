@@ -2,7 +2,7 @@ import {el,hero,section,field,select,n,row,button} from './dom.js';
 import {candidate,loadFuture,stages} from './future-engine.js';
 import {loadFutureState,saveFutureState} from './future-storage.js';
 
-const formats=[['clan','클랜 레이드 (딜러 3 · 탱커 1 · 힐러 1)'],['raid','일반 레이드 (딜러 5)'],['free','자유 편성 (역할 무관)']];
+const formats=[['clan','클랜 레이드','딜러 3 · 탱커 1 · 힐러 1'],['raid','일반 레이드','딜러 5'],['free','자유 편성','역할 무관']];
 const unknownReason=entry=>[entry.attack===null?'공격력 미등록':null,!entry.role?'역할 미등록':null].filter(Boolean).join(' · ');
 
 export function futurePage(data,getRaid,render){
@@ -126,9 +126,11 @@ export function futurePage(data,getRaid,render){
           candidateRows(items),
           button('+ 디지몬 추가',()=>update([...candidates,{speciesId:null,stage:bulkStage}])),
           unknown?el('p',{},'공격력 또는 역할이 미등록인 후보 '+unknown+'마리는 탐색에서 제외됩니다.'):null),
-        section(el('fieldset',{},el('legend',{},'레이드 유형'),
-          formats.map(([value,label])=>el('label',{className:'check'},el('input',{type:'radio',name:'future-format',value,checked:format===value,
-            onchange:()=>{format=value;cancel();result=null;refresh();}}),label))),
+        section(el('fieldset',{className:'future-formats'},el('legend',{},'레이드 유형'),
+          el('div',{className:'future-format-grid'},formats.map(([value,label,description])=>el('label',{className:'future-format-choice'},
+            el('input',{type:'radio',name:'future-format',value,checked:format===value,
+              onchange:()=>{format=value;cancel();result=null;refresh();}}),
+            el('span',{},el('strong',{},label),el('small',{},description)))))),
           field('배치효과 중첩',select([['add','합연산'],['multiply','곱연산']],stacking,value=>{stacking=value;cancel();result=null;refresh();})),
           row(button('탐색 시작',begin,{className:'primary',disabled:Boolean(worker)}),
             worker?button('취소',()=>{cancel();message='탐색을 취소했습니다.';refresh();}):null),
