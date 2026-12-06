@@ -267,9 +267,10 @@ try {
     has:actual.getByRole('heading',{name:'백신 기본 레이드',exact:true})
   });
   await vaccineRaid.locator('summary').getByText(/^최고 점수 동점 덱/).waitFor();
-  await vaccineRaid.locator('summary').getByText(/^한 자리 교체/).click();
-  await vaccineRaid.getByText(/교체 멤버 기여도/).first().waitFor();
-  await vaccineRaid.getByText(/120초 공격 지표 .* → .*0%/).first().waitFor();
+  const swaps=vaccineRaid.locator('details').filter({has:actual.locator('summary').getByText(/^한 자리 교체/)});
+  await swaps.locator('summary').click();
+  await swaps.getByText(/교체 멤버 기여도/).first().waitFor();
+  await swaps.getByText(/120초 공격 지표 .* → .*0%/).first().waitFor();
   await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
   await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
   assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);
