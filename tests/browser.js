@@ -65,9 +65,7 @@ try {
     await dialog.waitFor({state:'hidden'});
   }
   await page.getByRole('link',{name:'계정 설정',exact:true}).click();
-  const verification=page.getByRole('complementary',{name:'계산값과 실측값이 다른 이유'});
-  await verification.getByText(/중복 적용 가능성/).waitFor();
-  await verification.getByText(/실제 공격 횟수가 적거나/).waitFor();
+  await page.getByText('칭호·테이머 레벨은 중복 적용 가능성이 있어 체크 해제를 권장합니다.',{exact:true}).waitFor();
   await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('200000000000000');
   await page.getByLabel('장비 보유 데미지 증가 (%)').fill('200');
   await page.getByRole('button',{name:'계정 설정 저장'}).click();

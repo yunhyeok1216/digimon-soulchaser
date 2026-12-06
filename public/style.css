@@ -85,6 +85,4 @@ code {color:#b1f4df; overflow-wrap:anywhere}
 
 .result-range {display:block; margin-top:4px; color:#aebcd0; overflow-wrap:anywhere}
 
-.verification-note {display:grid; gap:8px; padding:14px 16px; border:1px solid #685733; border-inline-start:4px solid #f0c77b; border-radius:8px; background:#29251e; color:#f5e8ce; line-height:1.55}
-.verification-note h3 {color:#ffdc98}
-.verification-note p {margin:0; color:inherit}
+.verification-note {padding:14px 16px; border:1px solid #685733; border-inline-start:4px solid #f0c77b; border-radius:8px; background:#29251e; color:#f5e8ce; line-height:1.55}
