@@ -51,7 +51,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.06.7'
+database_version = '2026.12.06.8'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -103,13 +103,14 @@ for raw in seed['rules']:
     if raw['id'] == 130:
         required = [*required[:-1], '래피드몬(전회)', '메탈시드라몬']
         label = label.replace('래피드몬(전회) 메탈시드라몬','래피드몬(전회), 메탈시드라몬')
-        issue = '래피드몬(전회)과 메탈시드라몬을 각각 1마리로 참조하는 조건 확인. 적용 대상 범위 확인 대기'
-        targets = required
+        issue = '원문 공통 주석에 따라 파티 전체 적용. 래피드몬(전회)과 메탈시드라몬은 각각 1마리'
     elif '계열(' in label:
         family = label.split('계열(', 1)[1].split(')', 1)[0].split('(')[0]
         targets = [name.strip() for name in family.split(',')]
-        if raw['id'] in (35, 46):
-            targets += [f'{name}(전회)' for name in targets if f'{name}(전회)' in species]
+        alternate_forms = [f'{name}(전회)' for name in targets if f'{name}(전회)' in species]
+        targets += alternate_forms
+        if alternate_forms and raw['id'] not in (35, 46):
+            issue = '프리셋의 계열 공통 주석에 따라 동일 계열 전회 형태 포함'
     elif raw['id'] == 9:
         targets = ['로프몬','토리에몬','안티라몬','케루비몬(악)','로프몬(전회)','토리에몬(전회)','안티라몬(전회)']
     elif raw['id'] == 10:
@@ -138,7 +139,7 @@ for raw in seed['rules']:
         required={species[name]['id']: count for name,count in needs.items()},
         targets=[species[name]['id'] for name in targets] if targets else None,
         kind=raw['kind'], value=10 if raw['id']==100 else raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
-        status=status, patch={27:correction_patch,130:correction_patch,100:database_version}.get(raw['id'],version), issue=issue, defaultEnabled=True,
+        status=status, patch={27:correction_patch,130:database_version,100:'2026.12.06.7'}.get(raw['id'],database_version if issue and issue.startswith('프리셋의 계열') else version), issue=issue, defaultEnabled=True,
         source='사용자 제공 세트효과 프리셋' if raw['id']==100 else ('사용자 정정 / HWPX' if status=='verified' else 'HWPX / v0.5')))
 
 def effect(name, required, kind, value, targets=None):

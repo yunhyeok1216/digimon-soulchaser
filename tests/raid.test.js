@@ -99,6 +99,16 @@ test('알파몬 동시 편성 효과 10%는 파티 전체에 적용된다',()=>{
   assert.ok(!result(state).active.some(effect=>effect.id==='r100'));
 });
 
+test('원본 계열 프리셋은 명시된 계열의 전회 형태도 적용 대상으로 삼는다',()=>{
+  for(const effect of data.effects.filter(effect=>Number(effect.id.slice(1))<=199&&effect.name.includes('계열('))){
+    for(const id of effect.targets){
+      const form=species(data.species.find(mon=>mon.id===id).name+'(전회)');
+      if(form)assert.ok(effect.targets.includes(form.id),effect.name);
+    }
+  }
+  assert.equal(rule('r130').targets,null);
+});
+
 test('공격 직후 파티 패시브는 후속 공격에만 확률과 지속 시간을 적용한다',()=>{
   const state=team(['아구몬','파피몬']);
   Object.assign(state.inventory[0],{passiveTrigger:'afterAttack',passiveChance:60,passiveDamage:7,passiveSeconds:30});
