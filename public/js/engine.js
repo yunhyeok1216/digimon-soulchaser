@@ -43,7 +43,7 @@ export function resolveTeam(slots, inventory) {
   return [...new Set(slots)].filter(id=>records.has(id)).map(id=>records.get(id));
 }
 
-function setMultiplier(effects, mode) {
+export function setMultiplier(effects, mode) {
   const add = [];
   const multiply = [];
   for (const effect of effects) {

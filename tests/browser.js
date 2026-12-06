@@ -181,6 +181,43 @@ try {
   }
   await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption('');
   await alphaEntry.waitFor({state:'detached'});
+  const savedRaid=await page.evaluate(()=>localStorage.getItem('soulchaser.raid.v2.inventory'));
+  await page.getByRole('link',{name:'미래 육성 덱',exact:true}).click();
+  await page.getByRole('heading',{name:'미래 덱 편성'}).waitFor();
+  await page.getByLabel('디지몬 1',{exact:true}).fill('아구몬');
+  await page.getByLabel('디지몬 1',{exact:true}).press('Tab');
+  await page.getByText('공격력 미확인 · 아구몬',{exact:true}).waitFor();
+  await page.getByText('개인 임시 공격력 · 역할 · 개별 목표',{exact:true}).click();
+  await page.getByLabel('디지몬 이름',{exact:true}).fill('아구몬');
+  await page.getByLabel('태초 9레벨 공격력',{exact:true}).fill('100');
+  await page.getByRole('button',{name:'환산 미리 보기',exact:true}).click();
+  await page.getByText('태초 100 · 영원 20레벨 0성 3,920',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'개인 입력 저장',exact:true}).click();
+  await page.getByText(/표준 미래 덱 공격력 .*추정 데이터 포함/).waitFor();
+  const futureIds=JSON.parse(await readFile('dist/data/species.json','utf8')).slice(0,6).map(s=>s.id);
+  await page.evaluate(ids=>{
+    const key='soulchaser.future.v1', state=JSON.parse(localStorage.getItem(key));
+    for(const [index,id] of ids.entries())state.plans[id]={origin:100+index,role:'딜러'};
+    localStorage.setItem(key,JSON.stringify(state));
+  },futureIds);
+  await page.reload();
+  await page.getByRole('button',{name:'탐색 시작'}).click();
+  await page.getByText(/완전 탐색 · 등록된 유효 후보 기준/).waitFor();
+  await page.locator('summary').getByText(/^1위 · /).waitFor();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('soulchaser.raid.v2.inventory')),savedRaid);
+  await page.goto(origin+'/tools/future-admin.html');
+  await page.getByRole('button',{name:'개별 행 추가'}).click();
+  await page.getByLabel('이름 또는 ID',{exact:true}).fill('아구몬');
+  await page.getByLabel('역할',{exact:true}).selectOption('딜러');
+  await page.getByLabel('태초 공격력',{exact:true}).fill('100');
+  await page.getByLabel('출처',{exact:true}).fill('테스트 실측');
+  await page.getByLabel('패치',{exact:true}).fill('test');
+  await page.getByRole('button',{name:'검사 및 환산 미리 보기'}).click();
+  await page.getByText('검사 완료 · 1종',{exact:true}).waitFor();
+  await page.getByRole('checkbox',{name:/공용 데이터로 내보내는 것을 승인/}).check();
+  const exported=page.waitForEvent('download');
+  await page.getByRole('button',{name:'승인한 공용 공격력 JSON 내보내기'}).click();
+  assert.equal((await exported).suggestedFilename(),'standard-attack.json');
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');
 } finally {

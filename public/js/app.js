@@ -1,3 +1,4 @@
+import {futurePage} from './future.js';
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
 import {calculateRange,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
@@ -363,9 +364,10 @@ function render() {
 
 try {
   data=await loadData();
+  pages.future=futurePage(data,()=>state,render);
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.12 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.1.0 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

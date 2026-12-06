@@ -1,3 +1,4 @@
+import {validateGrowth,validateStandards} from '../public/js/future-engine.js';
 import {cp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {validateData} from '../public/js/data.js';
@@ -5,6 +6,8 @@ import {validateData} from '../public/js/data.js';
 const data = {};
 for (const key of ['species','effects','combat']) data[key]=JSON.parse(await readFile(`public/data/${key}.json`));
 validateData(data);
+const growth=validateGrowth(JSON.parse(await readFile('public/data/growth.json')));
+validateStandards(JSON.parse(await readFile('public/data/standard-attack.json')),data.species,growth);
 
 async function list(dir, prefix='') {
   const entries=await readdir(dir,{withFileTypes:true});

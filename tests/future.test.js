@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {candidate,measure,scoreFuture,stages,standard,validateGrowth,validateStandards} from '../public/js/future-engine.js';
+import {searchFuture} from '../public/js/future-search.js';
+import {draftToDocument,exportCSV,importCSV,draftsFromRaid} from '../public/js/future-import.js';
+import {futureBackup,loadFutureState,restoreFutureBackup,saveFutureState} from '../public/js/future-storage.js';
+const read=key=>JSON.parse(readFileSync(new URL('../public/data/'+key+'.json',import.meta.url)));
+const model=validateGrowth(read('growth')), list=stages(model), species=read('species');
+const type=name=>species.find(s=>s.name===name);
+const kinds=new Map(species.map(s=>[s.id,s]));
+const rules=read('effects');
+const settings={stacking:'add',ruleOverrides:{},allPending:false};
+const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} vs ${expected}`);
+function mon(name,origin,role='딜러',owned=true,id){
+  return candidate(type(name),null,{origin,role},model,'s0',owned,id);
+}
+
+test('직접 입력, 강화돌파·초월 완료 배율, 장비 보정과 역산 왕복',()=>{
+  const base=measure({method:'direct',origin:300},model);
+  close(base.eternal,11760);
+  assert.equal(list.length,14);
+  for(const stage of list.filter(s=>s.id!=='origin')){
+    const attack=base.eternal*stage.factor+120;
+    const inverse=measure({method:'reverse',attack,gear:120,level:stage.level,stars:stage.stars,transcend:stage.transcend},model);
+    close(inverse.origin,300);
+    close(inverse.eternal*stage.factor+120,attack);
+  }
+  close(list.find(s=>s.id==='s6').factor,13535/11757);
+  close(list.find(s=>s.id==='t6').factor,13535/11757*3843/1168);
+  for(const input of [{stars:0,transcend:0,level:19},{stars:6,transcend:1,level:23},{stars:5,transcend:2,level:28}]){
+    assert.throws(()=>measure({method:'reverse',attack:100,gear:10,...input},model),/완료 레벨/);
+  }
+  assert.throws(()=>measure({method:'reverse',attack:100,gear:101,level:20,stars:0,transcend:0},model),/보정값/);
+});
+
+test('실측 우선, 역산 차이, 미확인·임시 공격력, 독립 저장 복원',()=>{
+  const unknown=candidate(type('아구몬'),null,{},model,'s0',false);
+  assert.equal(scoreFuture([unknown],rules,kinds,settings).total,null);
+  assert.equal(mon('아구몬',100).estimated,true);
+  const row={direct:{origin:100},reverse:{attack:1000,gear:0,stars:0,transcend:0,level:20}};
+  assert.equal(standard(row,model).origin,100);
+  assert.ok(standard(row,model).difference<0);
+  const storage={data:new Map(),getItem(key){return this.data.get(key)??null;},setItem(key,value){this.data.set(key,value);}};
+  storage.setItem('soulchaser.raid.v2.inventory','preserved');
+  const state=loadFutureState(storage);
+  state.plans[unknown.speciesId]={origin:100,stage:'s6'};
+  saveFutureState(state,storage);
+  const renamed=species.map(s=>s.id===unknown.speciesId?{...s,name:'새 표시명'}:s);
+  assert.deepEqual(restoreFutureBackup(futureBackup(loadFutureState(storage)),renamed,new Set(list.map(s=>s.id))),state);
+  assert.equal(storage.getItem('soulchaser.raid.v2.inventory'),'preserved');
+});
+
+test('파티와 특정 대상, 동일 종류 3마리, 합산·곱셈, 정수 효과 분리',()=>{
+  const ids=[type('아구몬').id,type('쿼츠몬').id];
+  const make=(id,required,targets,value,kind='percent')=>({id,required,targets,value,kind,status:'verified',stacking:'settings'});
+  const effects=[make('one',{[ids[1]]:1},null,10),make('three',{[ids[0]]:3},[ids[0]],15),
+    make('flat',{[ids[0]]:3},null,100,'flat')];
+  const team=[mon('아구몬',100),mon('아구몬',100),mon('아구몬',100),mon('쿼츠몬',100)];
+  const add=scoreFuture(team,effects,kinds,settings);
+  const mul=scoreFuture(team,effects,kinds,{...settings,stacking:'multiply'});
+  close(add.rows[0].final,3920*1.25);
+  close(mul.rows[0].final,3920*1.10*1.15);
+  close(add.rows[3].final,3920*1.10);
+  assert.equal(add.rows[3].flat,100);
+  assert.equal(scoreFuture(team.slice(1),effects,kinds,settings).active.length,1);
+});
+
+test('역할 조합과 미보유 후보 완전 탐색, 작은 집합의 최적값 대조',()=>{
+  const all=[mon('아구몬',100),mon('파피몬',120),mon('가오몬',130),mon('쿼츠몬',200,'딜러',false),
+    mon('코테몬',60,'탱커'),mon('무사몬',70,'힐러'),mon('아수라몬',80,'딜러')];
+  const search=(format,required=[])=>searchFuture({candidates:all,effects:rules,species:kinds,settings,format,required});
+  const clan=search('clan');
+  assert.equal(clan.approximate,false);
+  assert.equal(clan.valid,10);
+  assert.ok(clan.ranked[0].rows.some(x=>!x.owned));
+  assert.deepEqual(clan.ranked[0].rows.map(x=>x.role).sort(),['딜러','딜러','딜러','탱커','힐러']);
+  const raid=search('raid');
+  assert.equal(raid.valid,1);
+  assert.equal(raid.ranked[0].rows.every(x=>x.role==='딜러'),true);
+  const exhaustive=[];
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){
+    exhaustive.push(scoreFuture(all.filter((_,k)=>k!==i&&k!==j),rules,kinds,settings).total);
+  }
+  close(search('free').ranked[0].total,Math.max(...exhaustive));
+  assert.ok(search('free',[type('코테몬').id]).ranked.every(x=>x.rows.some(row=>row.name==='코테몬')));
+  assert.equal(searchFuture({candidates:all,effects:rules,species:kinds,settings,format:'free',budget:1}).approximate,true);
+});
+
+test('CSV 검증, 기존 보관함 로컬 초안, 공용 JSON 검사',()=>{
+  const row={name:'아구몬',method:'direct',role:'딜러',origin:100,patch:'테스트',source:'실측, 1회',status:'verified'};
+  const parsed=importCSV(exportCSV([row]));
+  assert.equal(parsed[0].source,row.source);
+  const check=draftToDocument([row],species,model,'v1');
+  assert.equal(check.document.records[0].direct.eternal,3920.0000000000005);
+  assert.equal(draftToDocument([row,row],species,model,'v1').results[1].message,'중복 데이터 또는 역할 불일치');
+  assert.ok(draftToDocument([{...row,name:'없음'}],species,model,'v1').results[0].message);
+  assert.ok(draftToDocument([{...row,role:''}],species,model,'v1').results[0].message);
+  assert.equal(draftsFromRaid({state:{inventory:[{speciesId:type('아구몬').id,atk:5000}]}},species)[0].attack,5000);
+  validateStandards(read('standard-attack'),species,model);
+});
