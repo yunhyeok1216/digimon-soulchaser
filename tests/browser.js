@@ -65,6 +65,7 @@ try {
     await dialog.waitFor({state:'hidden'});
   }
   await page.getByRole('link',{name:'계정 설정',exact:true}).click();
+  await page.getByText(/칭호와 테이머 레벨이 표시 공격력에 이미 포함되어/).waitFor();
   await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('200000000000000');
   await page.getByLabel('장비 보유 데미지 증가 (%)').fill('200');
   await page.getByRole('button',{name:'계정 설정 저장'}).click();
@@ -78,8 +79,8 @@ try {
   assert.equal(await page.getByLabel('덱 슬롯 1',{exact:true}).count(),1);
   await page.locator('summary').getByText('전체 효과 적용',{exact:true}).waitFor();
   await page.locator('.result-grid').getByRole('heading',{name:'디지몬·장비 보유효과 모두 제외'}).waitFor();
-  await page.getByLabel('칭호·테이머 레벨 적용 비교').getByRole('rowheader',{name:'둘 다 미적용'}).waitFor();
-  await page.getByRole('heading',{name:'디지몬별 배율 내역'}).waitFor();
+  assert.equal(await page.getByRole('heading',{name:'디지몬별 배율 내역'}).count(),0);
+  assert.equal(await page.getByLabel('칭호·테이머 레벨 적용 비교').count(),0);
   await page.getByLabel('배치효과 % 합산 방식').waitFor();
   assert.equal(await page.getByLabel('고정 추가 피해').count(),0);
   assert.equal(await page.getByLabel(/덱 [AB] 슬롯/).count(),0);

@@ -89,14 +89,6 @@ function damageIndex(single,flat,counts) {
   return (single*counts.hitFactor+flat)*counts.normal + single*counts.special*(counts.coefficient??0);
 }
 
-export function effectContributions(row) {
-  return row.factors.map(([name,factor],index)=>{
-    const withoutFactor=product(row.factors.filter((_,i)=>i!==index).map(([,value])=>value));
-    const without=row.index===null ? null : damageIndex(row.mon.atk*withoutFactor,row.flat,row.counts);
-    return {name,factor,change:Number.isFinite(without)?row.index-without:null};
-  });
-}
-
 export function calculate(data, state, slots, scenario, probability=fraction) {
   const species = new Map(data.species.map(row=>[row.id,row]));
   const team = resolveTeam(slots,state.inventory);
@@ -106,9 +98,9 @@ export function calculate(data, state, slots, scenario, probability=fraction) {
   const owned = scenario.owned ? multiplier(account.owned) : 1;
   const equipment = scenario.equipment ? multiplier(account.equipment) : 1;
   const encyclopedia = multiplier(account.encyclopedia);
-  const title = (scenario.title ?? account.titleOn) ? account.titleMultiplier : 1;
+  const title = account.titleOn ? account.titleMultiplier : 1;
   const costume = account.costumeOn ? 1.02 : 1;
-  const tamer = (scenario.tamer ?? account.tamerOn) ? account.tamerMultiplier : 1;
+  const tamer = account.tamerOn ? account.tamerMultiplier : 1;
   const accountFactor = encyclopedia*title*costume*tamer;
   const attacks = team.map(mon=>{
     const counts=attackCounts(species.get(mon.speciesId),data.combat);
@@ -125,14 +117,11 @@ export function calculate(data, state, slots, scenario, probability=fraction) {
     const {passive,partyPassive}=passiveMultipliers(mon,times,sources,probability);
     const criticalFinal = mon.critFinal ?? (mon.legacyCritical===null ? data.combat.criticalBase+mon.critDmg : 100);
     const critical = 1+probability(mon.crit)*(criticalFinal/100-1);
-    const factors=[['디지몬 보유효과',owned],['장비 보유효과',equipment],['도감 AP',encyclopedia],
-      ['칭호',title],['탐험가 의상',costume],['테이머 레벨',tamer],['속성 강화',attribute],
-      ['배치효과',set],['패시브 기대값',passive],['크리티컬 기대값',critical]];
     const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);
     const attack = checked(single*counts.hitFactor+flat);
     const index = counts.stageKnown ? checked(damageIndex(single,flat,counts)) : null;
     return {mon,name:meta?.name ?? mon.legacyName,owned,equipment,encyclopedia,accountFactor,
-      attribute,set,flat,appliedEffects:applicable,passive,partyPassive,critical,criticalFinal,factors,counts,single,attack,index};
+      attribute,set,flat,appliedEffects:applicable,passive,partyPassive,critical,counts,single,attack,index};
   });
   const total = rows.some(row=>row.index===null) ? null : checked(sum(rows.map(row=>row.index)));
   return {rows,effects,active,total};

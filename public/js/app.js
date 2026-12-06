@@ -1,5 +1,5 @@
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
-import {calculate,calculateRange,compare,effectContributions,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
+import {calculateRange,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
@@ -141,33 +141,6 @@ function attackTable({expected:result,minimum,maximum}) {
       el('td',{},result.total?`${n(r.index/result.total*100)}%`:'—'))))));
 }
 
-function titleTamerCheck() {
-  const modes=[
-    ['둘 다 적용',true,true],['칭호만 적용',true,false],
-    ['테이머 레벨만 적용',false,true],['둘 다 미적용',false,false],
-  ];
-  return section(el('h2',{},'칭호·테이머 레벨 중복 적용 검증'),
-    el('p',{},'칭호 4.6배와 테이머 레벨 2.755배가 표시 공격력에 포함됐는지 확인 중입니다. 아래 표는 현재 저장된 배율을 사용하며 계정 설정을 변경하지 않습니다.'),
-    el('div',{className:'scroll',tabIndex:0,'aria-label':'칭호·테이머 레벨 적용 비교'},el('table',{},
-      el('thead',{},el('tr',{},['적용 조건','디지몬·장비 보유효과 적용','디지몬·장비 보유효과 제외'].map(label=>el('th',{scope:'col'},label)))),
-      el('tbody',{},modes.map(([label,title,tamer])=>el('tr',{},el('th',{scope:'row'},label),
-        [scenarios[0],scenarios[3]].map(mode=>el('td',{},n(calculate(data,state,state.decks.a,{...mode,title,tamer}).total)))))))));
-}
-
-function calculationDetails(result) {
-  return section(el('h2',{},'디지몬별 배율 내역'),
-    el('p',{},'현재 설정의 120초 기대값에서 배율을 한 번에 하나씩 1배로 바꿨을 때의 차이입니다. 각 기여량은 서로 겹칠 수 있습니다.'),
-    result.rows.map(row=>el('details',{},el('summary',{},labelOf(row.mon)),
-      el('p',{},`입력 공격력 ${n(row.mon.atk)} · 크리티컬 확률 ${n(row.mon.crit)}% · 계산에 사용한 최종 크리티컬 데미지 ${n(row.criticalFinal)}%`),
-      row.mon.critFinal===undefined?el('p',{},row.mon.legacyCritical===null
-        ? '기존 입력값으로 계산 중입니다. 보관함에서 게임의 최종 크리티컬 데미지를 확인해 입력하세요.'
-        : '이전 백업의 크리티컬 값은 확인 전까지 계산에서 보류합니다.'):null,
-      el('div',{className:'scroll',tabIndex:0},el('table',{},
-        el('thead',{},el('tr',{},['효과','적용 배율','120초 기여량'].map(label=>el('th',{scope:'col'},label)))),
-        el('tbody',{},effectContributions(row).map(({name,factor,change})=>el('tr',{},
-          el('th',{scope:'row'},name),el('td',{},`×${n(factor)}`),el('td',{},n(change))))))))));
-}
-
 function raid() {
   const result=calculateRange(data,state,state.decks.a,scenarios[0]);
   const excluded=calculateRange(data,state,state.decks.a,scenarios[3]);
@@ -188,10 +161,8 @@ function raid() {
           el('article',{className:'metric'},el('h3',{},'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(excluded.expected.total)),rangeLine(excluded.minimum.total,excluded.maximum.total))),
         delta.difference===null?null:el('p',{},`제외 시 기대값 변화량 ${n(delta.difference)}${delta.relative===null?'':` (${n(delta.relative)}%)`}`),
         el('small',{},'굵은 숫자는 기대값입니다. 최소~최대는 추정 공격 횟수를 고정하고 크리티컬과 패시브의 발동 결과가 달라질 때의 범위입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
-      titleTamerCheck(),
       section(fullEffects(result.expected)),
-      section(el('h2',{},'디지몬별 예상 공격력'),attackTable(result)),
-      calculationDetails(result.expected))];
+      section(el('h2',{},'디지몬별 예상 공격력'),attackTable(result)))];
 }
 
 function editor(existing) {
@@ -296,10 +267,12 @@ function account() {
       if (apply(d=>{Object.assign(d.account,flags,Object.fromEntries(Object.entries(values).map(([key,v])=>[key,Number(v.value)])));})) announce('계정 설정을 저장했습니다.');
     }},section(el('h2',{},'보유효과'),el('div',{className:'fields'},input('encyclopedia','도감 AP 증가 (%)','표시 공격력 포함 여부 확인 대기 · 별도 배율 가정'),
       input('owned','디지몬 보유 데미지 증가 (%)'),input('equipment','장비 보유 데미지 증가 (%)')),el('p',{},'2,000,000을 입력하면 20,001배로 적용됩니다.')),
-    section(el('h2',{},'칭호 · 의상 · 테이머'),el('div',{className:'fields'},
-      el('div',{},toggle('titleOn','칭호 적용'),input('titleMultiplier','칭호 능력치 배율','4.6배가 표시 공격력에 포함됐는지 검증 중')),
+    section(el('h2',{},'칭호 · 의상 · 테이머'),
+      el('p',{},'칭호와 테이머 레벨이 표시 공격력에 이미 포함되어 중복 적용됐을 수 있습니다. 확인하려면 계산기의 해당 체크박스를 하나씩 해제하고 저장한 뒤, 같은 덱의 결과를 비교하세요. 탐험가 의상은 1.02배로 영향이 작습니다.'),
+      el('div',{className:'fields'},
+      el('div',{},toggle('titleOn','칭호 적용'),input('titleMultiplier','칭호 능력치 배율')),
       el('div',{},toggle('costumeOn','탐험가 의상 적용'),el('small',{},'공격력 ×1.02')),
-      el('div',{},toggle('tamerOn','테이머 레벨 적용'),input('tamerMultiplier','테이머 레벨 능력치 배율','2.755배가 표시 공격력에 포함됐는지 검증 중')))),
+      el('div',{},toggle('tamerOn','테이머 레벨 적용'),input('tamerMultiplier','테이머 레벨 능력치 배율')))),
     row(el('button',{type:'submit',className:'primary'},'계정 설정 저장')))];
 }
 
@@ -392,7 +365,7 @@ try {
   data=await loadData();
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.0.9 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.0.10 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
