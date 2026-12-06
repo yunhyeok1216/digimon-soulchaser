@@ -1,5 +1,5 @@
 import {loadData} from '../public/js/data.js';
-import {loadFuture,roles,validateGrowth,validateStandards} from '../public/js/future-engine.js';
+import {loadFuture,roles,stages,validateGrowth,validateStandards} from '../public/js/future-engine.js';
 import {columns,draftToDocument,draftsFromRaid,draftsFromStandards,exportCSV,importCSV} from '../public/js/future-import.js';
 import {button,check,download,el,field,n,row,section,select} from '../public/js/dom.js';
 const root=document.querySelector('#future-admin'),status=document.querySelector('#future-status');
@@ -56,7 +56,9 @@ function render(){
         el('tbody',{},drafts.map((draft,i)=>{
           const item=preview?.results[i];
           return el('tr',{},Object.keys(columns).map(key=>el('td',{},inputs(draft,key))),
-            el('td',{},item?.message??(item?.values?'태초 '+n(item.values.origin)+' · 영원 '+n(item.values.eternal):'—')),
+            el('td',{},item?.message??(item?.values?el('details',{},
+              el('summary',{},'태초 '+n(item.values.origin)+' · 영원 '+n(item.values.eternal)),
+              stages(model).map(stage=>el('p',{},stage.label+' · '+n(stage.id==='origin'?item.values.origin:item.values.eternal*stage.factor)))):'—')),
             el('td',{},button('삭제',()=>{drafts.splice(i,1);reset();render();})));
         })))),
       row(button('검사 및 환산 미리 보기',report(()=>{

@@ -87,17 +87,15 @@ export async function loadFuture(species,root=new URL('../data/',import.meta.url
   return {model:validateGrowth(model),document:validateStandards(document,species,model)};
 }
 
-export function candidate(species,row,plan,model,stage,owned,id=species.id){
+export function candidate(species,row,model,stage,id=species.id){
   const max=stages(model).find(item=>item.id===stage);
   if(!max) fail('목표 육성 단계를 확인하세요.');
-  const info=standard(row,model);
-  const temp=positive(plan?.origin);
-  const base=temp?measure({method:'direct',origin:plan.origin},model):info;
+  const base=standard(row,model);
   const attack=base?(max.id==='origin'?base.origin:base.eternal*max.factor):null;
   if(attack!==null&&!positive(attack)) fail('목표 공격력 범위를 초과했습니다.');
-  return {id,speciesId:species.id,name:species.name,role:plan?.role||row?.role||null,owned,
-    attribute:species.attribute,stage:max.id,stageLabel:max.label,base,attack,estimated:Boolean(temp || (info && (info.method==='reverse'||info.status!=='verified'))),
-    difference:info?.difference??null};
+  return {id,speciesId:species.id,name:species.name,role:row?.role??null,
+    attribute:species.attribute,stage:max.id,stageLabel:max.label,base,attack,estimated:Boolean(base && (base.method==='reverse'||base.status!=='verified')),
+    difference:base?.difference??null};
 }
 
 export function scoreFuture(team,effects,species,settings){
