@@ -10,7 +10,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.json':'application/jso
 const initial=await readFile('dist/data/combat.json','utf8');
 const speciesCount=JSON.parse(await readFile('dist/data/species.json','utf8')).length;
 const worker=await readFile('dist/sw.js','utf8');
-let updated=false;
+let updated=false, useFixture=true;
 const server=createServer(async (req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   const app=pathname.startsWith('/raid/');
@@ -20,7 +20,7 @@ const server=createServer(async (req,res)=>{
   try {
     assert.ok(file.startsWith(root+'/'));
     let bytes=await readFile(file);
-    if (app && local==='data/standard-attack.json') {
+    if (app && useFixture && local==='data/standard-attack.json') {
       const rows=JSON.parse(await readFile('dist/data/species.json','utf8')).slice(0,6);
       bytes=JSON.stringify({version:'test',records:rows.map((s,index)=>({speciesId:s.id,role:'딜러',status:'verified',patch:'test',source:'fixture',direct:{origin:100+index}}))});
     }
@@ -188,7 +188,7 @@ try {
   const savedRaid=await page.evaluate(()=>localStorage.getItem('soulchaser.raid.v2.inventory'));
   const records=JSON.parse(await readFile('dist/data/species.json','utf8')).slice(0,6);
   await page.getByRole('link',{name:'미래 육성 덱',exact:true}).click();
-  await page.getByRole('heading',{name:'디지몬 후보'}).waitFor();
+  await page.getByRole('heading',{name:'내 디지몬 후보'}).waitFor();
   assert.equal(await page.getByText(/공격력 직접 입력|공격력 역산|미래 덱 JSON 백업/).count(),0);
   const first=page.getByLabel('디지몬 후보 1',{exact:true});
   await first.fill('아구몬');
@@ -226,17 +226,38 @@ try {
   assert.equal(await page.evaluate(()=>localStorage.getItem('soulchaser.raid.v2.inventory')),savedRaid);
   await page.goto(origin+'/tools/future-admin.html');
   await page.getByRole('button',{name:'개별 행 추가'}).click();
-  await page.getByLabel('이름 또는 ID',{exact:true}).fill('아구몬');
-  await page.getByLabel('역할',{exact:true}).selectOption('딜러');
-  await page.getByLabel('태초 공격력',{exact:true}).fill('100');
-  await page.getByLabel('출처',{exact:true}).fill('테스트 실측');
-  await page.getByLabel('패치',{exact:true}).fill('test');
+  const lastAdminRow=page.locator('#future-admin tbody tr').last();
+  await lastAdminRow.getByLabel('이름 또는 ID',{exact:true}).fill('아구몬');
+  await lastAdminRow.getByLabel('역할',{exact:true}).selectOption('딜러');
+  await lastAdminRow.getByLabel('태초 공격력',{exact:true}).fill('100');
+  await lastAdminRow.getByLabel('출처',{exact:true}).fill('테스트 실측');
+  await lastAdminRow.getByLabel('패치',{exact:true}).fill('test');
   await page.getByRole('button',{name:'검사 및 환산 미리 보기'}).click();
-  await page.getByText('검사 완료 · 1종',{exact:true}).waitFor();
+  const standardCount=JSON.parse(await readFile('dist/data/standard-attack.json','utf8')).records.length;
+  await page.getByText('검사 완료 · '+(standardCount+1)+'종',{exact:true}).waitFor();
   await page.getByRole('checkbox',{name:/공용 데이터로 내보내는 것을 승인/}).check();
   const exported=page.waitForEvent('download');
   await page.getByRole('button',{name:'승인한 공용 공격력 JSON 내보내기'}).click();
   assert.equal((await exported).suggestedFilename(),'standard-attack.json');
+  useFixture=false;
+  const actual=await browser.newPage({viewport:{width:390,height:844}});
+  await actual.goto(origin+'/raid/#future');
+  await actual.getByRole('button',{name:'보스별 추천 덱 찾기'}).click();
+  await actual.getByRole('heading',{name:'백신 보스 · 데이터종'}).waitFor();
+  await actual.getByRole('heading',{name:'바이러스 보스 · 백신종'}).waitFor();
+  await actual.getByRole('heading',{name:'데이터 보스 · 바이러스종'}).waitFor();
+  assert.equal(await actual.getByText(/교환 가능한 디지몬/).count(),3);
+  const personal=actual.getByLabel('디지몬 후보 1',{exact:true});
+  await personal.fill('아구몬(전회)');
+  await personal.press('Tab');
+  await actual.getByText('현재 공격력으로 개인 역산',{exact:true}).click();
+  await actual.getByLabel('현재 표시 공격력',{exact:true}).fill('11777');
+  await actual.getByLabel('괄호 안 장비 보정',{exact:true}).fill('20');
+  await actual.getByLabel('현재 육성 단계',{exact:true}).selectOption('s0');
+  await actual.getByLabel('역할',{exact:true}).selectOption('딜러');
+  await actual.getByRole('button',{name:'개인 역산 저장'}).click();
+  await actual.getByText(/태초 9레벨 299\.923/).waitFor();
+  await actual.close();
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');
 } finally {

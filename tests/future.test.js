@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {candidate,measure,scoreFuture,stages,standard,validateGrowth,validateStandards} from '../public/js/future-engine.js';
+import {bossAdvantage,candidate,measure,publicCandidates,scoreFuture,stages,standard,validateGrowth,validateStandards} from '../public/js/future-engine.js';
 import {searchFuture} from '../public/js/future-search.js';
 import {draftToDocument,exportCSV,importCSV,draftsFromRaid} from '../public/js/future-import.js';
 import {loadFutureState,saveFutureState} from '../public/js/future-storage.js';
@@ -99,4 +99,25 @@ test('CSV 검증, 기존 보관함 로컬 초안, 공용 JSON 검사',()=>{
   assert.ok(draftToDocument([{...row,role:''}],species,model,'v1').results[0].message);
   assert.equal(draftsFromRaid({state:{inventory:[{speciesId:type('아구몬').id,atk:5000}]}},species)[0].attack,5000);
   validateStandards(read('standard-attack'),species,model);
+});
+
+
+test('공용 실측 우선과 메기드라몬 영원20 역산, 보스별 추정 120초와 교환 후보',()=>{
+  const rows=new Map(read('standard-attack').records.map(row=>[row.speciesId,row]));
+  assert.equal(rows.size,119);
+  const alpha=rows.get(type('알파몬:왕룡검').id);
+  assert.equal(standard(alpha,model).origin,501);
+  assert.ok(alpha.reverse && standard(alpha,model).difference>0);
+  const megidra=standard(rows.get(type('메기드라몬').id),model);
+  close(megidra.eternal,15468);
+  close(megidra.origin,15468/39.2);
+  for(const [boss,attribute] of Object.entries(bossAdvantage)){
+    const candidates=publicCandidates(species,rows,model,'t6',read('combat'),boss);
+    assert.ok(candidates.length>=5 && candidates.every(x=>x.attribute===attribute&&x.attacks>0&&!x.name.includes('(전회)')));
+    const result=searchFuture({candidates,effects:rules,species:kinds,settings,format:'clan',limit:1,replacements:true,budget:1000000});
+    assert.equal(result.approximate,false);
+    const top=result.ranked[0];
+    close(top.total,top.rows.reduce((sum,row)=>sum+row.final*row.raidWeight,0));
+    assert.ok(result.alternatives.length>0 && result.alternatives.every(x=>x.outgoing.role===x.incoming.role&&x.total<=top.total));
+  }
 });

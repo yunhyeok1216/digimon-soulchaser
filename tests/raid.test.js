@@ -26,7 +26,7 @@ const memory=()=>{
 
 test('참조 무결성과 초기 데이터 수량',()=>{
   validateData(data);
-  assert.equal(data.species.length,276);
+  assert.equal(data.species.length,277);
   assert.equal(data.effects.length,207);
   assert.equal(data.effects.filter(r=>r.required[species('플래티나워매몬').id]&&r.value===10).length,1);
   assert.throws(()=>validateData({...data,effects:[{...rule('r046'),required:{bad:1}}]}),/참조/);

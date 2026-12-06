@@ -2,7 +2,7 @@ import {measure,roles,validateStandards} from './future-engine.js';
 
 export const columns={name:'이름 또는 ID',role:'역할',method:'입력 방식',origin:'태초 공격력',
   attack:'표시 공격력',gear:'장비 보정',stars:'강화돌파',transcend:'초월',level:'레벨',
-  account:'측정 당시 계정 조건',source:'출처',patch:'패치',status:'검증 상태'};
+  account:'측정 당시 계정 조건',source:'출처',patch:'패치',status:'검증 상태',note:'비고'};
 const defaults={method:'unknown',status:'pending'};
 const optional=value=>value===''||value==null?undefined:Number(value);
 const methods=['direct','reverse','unknown'];
@@ -36,6 +36,7 @@ export function draftToDocument(rows,species,model,version){
         values=measure({method,...input},model);
         row[method]={...input,...measurement,...values};
       }
+      if(draft.note?.trim())row.note=draft.note.trim();
       records.set(mon.id,row);
       results.push({values,id:mon.id});
     }catch(error){results.push({message:error.message});}

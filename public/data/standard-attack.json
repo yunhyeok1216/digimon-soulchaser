@@ -1,1 +1,2032 @@
-{"version":"2026-12-06.1","records":[]}
+{
+  "version": "2026-12-07.2",
+  "records": [
+    {
+      "speciesId": "d260",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 80722,
+        "gear": 476,
+        "stars": 6,
+        "transcend": 6,
+        "level": 45,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d156",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 80682,
+        "gear": 436,
+        "stars": 6,
+        "transcend": 6,
+        "level": 45,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d155",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 55012,
+        "gear": 304,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 432,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d123",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63181,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 497,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d124",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 54756,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 488,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d172",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63763,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d171",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 47542,
+        "gear": 290,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 423,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d142",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 21809,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d122",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18791,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d157",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 15590,
+        "gear": 115,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d130",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18643,
+        "gear": 175,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 428,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d056",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 21802,
+        "gear": 253,
+        "stars": 3,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 478,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d175",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 20517,
+        "gear": 154,
+        "stars": 1,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 469,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d014",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 21605,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 497,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d096",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 24577,
+        "gear": 184,
+        "stars": 6,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d136",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d137",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18791,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d152",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d249",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18041,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d184",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18791,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d210",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19197,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d135",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19197,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d181",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16805,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d235",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d203",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d055",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d095",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 31595,
+        "gear": 276,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d208",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 14476,
+        "gear": 147,
+        "stars": 6,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d279",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 9651,
+        "gear": 136,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d127",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 10452,
+        "gear": 140,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d202",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 10452,
+        "gear": 140,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d112",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 12042,
+        "gear": 136,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d064",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 7937,
+        "gear": 0,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인 · 장비 괄호 표기 없음, 0으로 가정"
+      },
+      "note": "장비 표기가 없어 0으로 가정."
+    },
+    {
+      "speciesId": "d126",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 24257,
+        "gear": 217,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d174",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 21497,
+        "gear": 136,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d250",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 9655,
+        "gear": 140,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d257",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63763,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d121",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63802,
+        "gear": 352,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d205",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63763,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d046",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 54756,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 488,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d176",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 56307,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d059",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 43053,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 442,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d091",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19516,
+        "gear": 253,
+        "stars": 1,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 444,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d165",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19402,
+        "gear": 234,
+        "stars": 1,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 442,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d228",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 21878,
+        "gear": 253,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d194",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d209",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18401,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d120",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d185",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d038",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d037",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18401,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d211",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19197,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d086",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16026,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d108",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 데이터 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다. 장비 표기가 없어 0으로 가정.",
+      "reverse": {
+        "attack": 11906,
+        "gear": 0,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인 · 장비 괄호 표기 없음, 0으로 가정"
+      }
+    },
+    {
+      "speciesId": "d083",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 15614,
+        "gear": 146,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d090",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d093",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d107",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 38298,
+        "gear": 281,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d119",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 10452,
+        "gear": 140,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d204",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 25191,
+        "gear": 217,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d058",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 25138,
+        "gear": 217,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d125",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 10452,
+        "gear": 140,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d173",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 80713,
+        "gear": 467,
+        "stars": 6,
+        "transcend": 6,
+        "level": 45,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d191",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63826,
+        "gear": 376,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d092",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63826,
+        "gear": 376,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d103",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 63801,
+        "gear": 351,
+        "stars": 6,
+        "transcend": 4,
+        "level": 36,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d102",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 46381,
+        "gear": 151,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 414,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d011",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 53749,
+        "gear": 328,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 478,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d030",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 51672,
+        "gear": 313,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 460,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d040",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19402,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 445,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d066",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 23262,
+        "gear": 253,
+        "stars": 4,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d067",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 20742,
+        "gear": 209,
+        "stars": 6,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 422,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d105",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19447,
+        "gear": 184,
+        "stars": 1,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 444,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d073",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d069",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d151",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19824,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 455,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d081",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 20418,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 469,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d188",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d116",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d242",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 17205,
+        "gear": 143,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d241",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16026,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d223",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16798,
+        "gear": 142,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d027",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 21809,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d031",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18401,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d160",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18791,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d222",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19197,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d041",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19197,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d170",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19824,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 455,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d034",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19197,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d104",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18791,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d113",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16807,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d082",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19213,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d278",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 21809,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      },
+      "direct": {
+        "origin": 501,
+        "status": "verified",
+        "source": "사용자 제공 태초 9레벨 기준 공격력",
+        "patch": "2026-12-07 자료 취합"
+      }
+    },
+    {
+      "speciesId": "d026",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d057",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 17213,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d269",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 19193,
+        "gear": 147,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d039",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 15613,
+        "gear": 145,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d080",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "사용자 확인: 영원 20레벨 0성.",
+      "reverse": {
+        "attack": 15617,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d087",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d101",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 17598,
+        "gear": 145,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d277",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d070",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 31437,
+        "gear": 276,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d238",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 36231,
+        "gear": 276,
+        "stars": 6,
+        "transcend": 3,
+        "level": 32,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d106",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "reverse": {
+        "attack": 22737,
+        "gear": 266,
+        "stars": 6,
+        "transcend": 2,
+        "level": 28,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d077",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 16768,
+        "gear": 112,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d199",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d076",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 18010,
+        "gear": 151,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d143",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다. 장비 표기가 없어 0으로 가정.",
+      "reverse": {
+        "attack": 11906,
+        "gear": 0,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인 · 장비 괄호 표기 없음, 0으로 가정"
+      }
+    },
+    {
+      "speciesId": "d051",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다. 장비 표기가 없어 0으로 가정.",
+      "reverse": {
+        "attack": 11906,
+        "gear": 0,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인 · 장비 괄호 표기 없음, 0으로 가정"
+      }
+    },
+    {
+      "speciesId": "d192",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다. 장비 표기가 없어 0으로 가정.",
+      "reverse": {
+        "attack": 11906,
+        "gear": 0,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인 · 장비 괄호 표기 없음, 0으로 가정"
+      }
+    },
+    {
+      "speciesId": "d270",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 21809,
+        "gear": 184,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d114",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "pending",
+      "note": "태초 9레벨 표시값 직접 기록. 다른 표본보다 큰 값이므로 재확인 대상.",
+      "direct": {
+        "origin": 4312,
+        "status": "pending"
+      }
+    },
+    {
+      "speciesId": "d258",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 16050,
+        "gear": 175,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d259",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 16024,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d021",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 16414,
+        "gear": 149,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d097",
+      "role": "딜러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 16020,
+        "gear": 145,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d117",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다. 장비 표기가 없어 0으로 가정.",
+      "reverse": {
+        "attack": 7937,
+        "gear": 0,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인 · 장비 괄호 표기 없음, 0으로 가정"
+      }
+    },
+    {
+      "speciesId": "d094",
+      "role": "탱커",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다.",
+      "reverse": {
+        "attack": 9651,
+        "gear": 136,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인"
+      }
+    },
+    {
+      "speciesId": "d236",
+      "role": "힐러",
+      "source": "태초 공격력 추정을 위한 현재 디지몬 육성 상태 (사용자 제공)",
+      "patch": "2026-12-07 자료 취합 · 10/29 성장 모델",
+      "status": "estimated",
+      "note": "육성 자료 분류 바이러스 / 공용 종류 DB 프리. 기존 DB 속성을 사용합니다. 장비 표기가 없어 0으로 가정.",
+      "reverse": {
+        "attack": 7937,
+        "gear": 0,
+        "stars": 0,
+        "transcend": 0,
+        "level": 20,
+        "account": "다른 계정 보정 포함 여부 미확인 · 장비 괄호 표기 없음, 0으로 가정"
+      }
+    }
+  ]
+}

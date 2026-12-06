@@ -1,4 +1,4 @@
-import {evaluateRules,setMultiplier} from './engine.js';
+import {attackCounts,evaluateRules,setMultiplier} from './engine.js';
 
 export const roles=['딜러','탱커','힐러'];
 const positive=x=>typeof x==='number' && Number.isFinite(x) && x>0;
@@ -98,15 +98,32 @@ export function candidate(species,row,model,stage,id=species.id){
     difference:base?.difference??null};
 }
 
+export const bossAdvantage={'백신':'데이터','바이러스':'백신','데이터':'바이러스'};
+
+export function publicCandidates(species,standards,model,stage,combat,boss){
+  const rows=[];
+  for(const mon of species){
+    if(mon.attribute!==bossAdvantage[boss] || mon.name.includes('(전회)'))continue;
+    const entry=candidate(mon,standards.get(mon.id),model,stage);
+    const counts=attackCounts(mon,combat);
+    const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);
+    if(entry.attack!==null && entry.role && counts.stageKnown && raidWeight>0){
+      rows.push({...entry,raidWeight,attacks:counts.normal+counts.special,timing:counts.status});
+    }
+  }
+  return rows;
+}
+
 export function scoreFuture(team,effects,species,settings){
   const active=evaluateRules(team,effects,settings,species).filter(effect=>effect.active);
   const rows=team.map(member=>{
     const applies=active.filter(effect=>effect.targets===null||effect.targets.includes(member.speciesId));
     const multiplier=setMultiplier(applies.filter(effect=>effect.kind==='percent'),settings.stacking);
     const flat=applies.filter(effect=>effect.kind==='flat').reduce((sum,effect)=>sum+effect.value,0);
-    return {...member,multiplier,flat,final:member.attack===null?null:member.attack*multiplier};
+    const final=member.attack===null?null:member.attack*multiplier;
+    return {...member,multiplier,flat,final,raidIndex:final===null?null:final*(member.raidWeight??1)};
   });
-  const total=rows.some(row=>row.final===null)?null:rows.reduce((sum,row)=>sum+row.final,0);
+  const total=rows.some(row=>row.final===null)?null:rows.reduce((sum,row)=>sum+row.raidIndex,0);
   if(total!==null&&!Number.isFinite(total)) fail('덱 공격력 범위를 초과했습니다.');
   return {rows,active,total,estimated:rows.some(row=>row.estimated)};
 }
