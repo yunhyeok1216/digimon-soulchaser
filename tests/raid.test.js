@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {validateData} from '../public/js/data.js';
-import {attackCounts,calculate,calculateRange,compare,scenarios,simulate} from '../public/js/engine.js';
+import {attackCounts,calculate,calculateRange,compare,effectContributions,scenarios,simulate} from '../public/js/engine.js';
 import {backup,defaults,importBackup,loadState,newMon,normalizeSlots,preservePreviousDeck,persist,restore} from '../public/js/storage.js';
 
 const data=Object.fromEntries(['species','effects','combat'].map(key=>[
@@ -163,6 +163,27 @@ test('원본 효과를 기본 적용하고 기존 덱 B를 덱 보관함으로 �
   assert.deepEqual(state.decks.presets[0].slots,oldB);
   assert.equal(state.decks.presets[0].name,'이전 편성');
   assert.ok(state.decks.b.every(id=>id===null));
+});
+
+test('최종 크리티컬 직접 입력과 칭호·테이머 검증 배율',()=>{
+  const state=team(['아구몬'],{crit:100,critDmg:176});
+  const original=structuredClone(state.inventory[0]);
+  assert.equal(result(state).rows[0].critical,3.06);
+  assert.deepEqual(importBackup(backup(state),data).inventory[0],original);
+  state.inventory[0].critFinal=176;
+  assert.equal(result(state).rows[0].critical,1.76);
+  assert.equal(state.inventory[0].critDmg,176);
+  state.inventory[0].crit=47;
+  close(result(state).rows[0].critical,1.3572);
+  Object.assign(state.account,{titleMultiplier:4.6,tamerMultiplier:2.755});
+  const applied=result(state,{...scenarios[3],title:true,tamer:true});
+  const excluded=result(state,{...scenarios[3],title:false,tamer:false});
+  close(applied.total/excluded.total,12.673);
+  const details=effectContributions(applied.rows[0]);
+  assert.equal(details.find(x=>x.name==='칭호').factor,4.6);
+  assert.equal(details.find(x=>x.name==='테이머 레벨').factor,2.755);
+  close(details.find(x=>x.name==='칭호').change,applied.total-result(state,{...scenarios[3],title:false,tamer:true}).total);
+  assert.equal(state.account.titleOn,false);
 });
 
 test('크리티컬 실측 비율, 기대값, 속성 강화 및 패시브',()=>{

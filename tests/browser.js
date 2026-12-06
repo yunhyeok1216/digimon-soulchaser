@@ -48,6 +48,9 @@ try {
     await dialog.getByLabel('종류').fill(species);
     await dialog.getByLabel('개체 별칭').fill(alias);
     await dialog.getByLabel('공격력',{exact:true}).fill(atk);
+    const finalCritical=dialog.getByLabel('최종 크리티컬 데미지 (%)');
+    assert.equal(await finalCritical.inputValue(),'130');
+    await finalCritical.fill('176');
     const trigger=dialog.getByLabel('패시브 발동 조건');
     const duration=dialog.getByLabel('패시브 지속 시간 (초)');
     assert.equal(await trigger.inputValue(),'start');
@@ -75,7 +78,8 @@ try {
   assert.equal(await page.getByLabel('덱 슬롯 1',{exact:true}).count(),1);
   await page.locator('summary').getByText('전체 효과 적용',{exact:true}).waitFor();
   await page.locator('.result-grid').getByRole('heading',{name:'디지몬·장비 보유효과 모두 제외'}).waitFor();
-  assert.equal(await page.locator('#view table').count(),1);
+  await page.getByLabel('칭호·테이머 레벨 적용 비교').getByRole('rowheader',{name:'둘 다 미적용'}).waitFor();
+  await page.getByRole('heading',{name:'디지몬별 배율 내역'}).waitFor();
   await page.getByLabel('배치효과 % 합산 방식').waitFor();
   assert.equal(await page.getByLabel('고정 추가 피해').count(),0);
   assert.equal(await page.getByLabel(/덱 [AB] 슬롯/).count(),0);

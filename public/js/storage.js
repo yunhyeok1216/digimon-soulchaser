@@ -47,6 +47,7 @@ export function validateState(state, data) {
       && (typeof mon.speciesId === 'string' || (mon.speciesId===null && typeof mon.legacyName==='string'))
       && typeof mon.alias === 'string' && (mon.legacyName===null || typeof mon.legacyName==='string')
       && (mon.legacyCritical===null || numeric(mon.legacyCritical))
+      && (mon.critFinal===undefined || (numeric(mon.critFinal) && mon.critFinal>=100))
       && ['atk','crit','critDmg','passiveDamage','passiveChance'].every(key=>numeric(mon[key]))
       && (mon.passiveTrigger===undefined || ['start','afterAttack'].includes(mon.passiveTrigger))
       && (mon.passiveSeconds===undefined || (numeric(mon.passiveSeconds) && mon.passiveSeconds>0 && mon.passiveSeconds<=120))
