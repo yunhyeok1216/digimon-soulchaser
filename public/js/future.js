@@ -1,5 +1,5 @@
 import {el,hero,section,field,select,n,row,button,number} from './dom.js';
-import {bossAdvantage,candidate,loadFuture,measure,platinumEnhancement,publicCandidates,roles,stages} from './future-engine.js';
+import {bossAdvantage,candidate,easyGrowthLoss,loadFuture,measure,platinumEnhancement,publicCandidates,roles,stages} from './future-engine.js';
 import {loadFutureState,saveFutureState} from './future-storage.js';
 
 const formats=[['clan','클랜 레이드','딜러 3 · 탱커 1 · 힐러 1'],['raid','일반 레이드','딜러 5'],['free','자유 편성','역할 무관']];
@@ -184,12 +184,12 @@ export function futurePage(data,getRaid,render){
     const seen=new Set();
     const alternatives=[
       {team:platinum},
-      {team:easy,ordinary:true},
+      {team:easy},
       {team:exchange},
       ...exchangeTies.map(team=>({team})),
       ...next.map(team=>({team}))
     ].filter(({team})=>{
-      if(!team)return false;
+      if(!best||!team||team.total<best.total*(1-easyGrowthLoss))return false;
       const key=team.rows.map(mon=>mon.id).sort().join(',');
       if(seen.has(key))return false;
       seen.add(key);
@@ -205,8 +205,8 @@ export function futurePage(data,getRaid,render){
     }
     const equalNames=equalGroups.filter(group=>group.length>1);
     const namesOnly=group=>group.map(mon=>mon.name).join(' = ');
-    const card=({team,ordinary},index)=>el('div',{className:'boss-alternative'},
-      el('strong',{},'대체 '+(index+1)+' · '+percentChange(team.total,best.total)),publicTeam(team,ordinary));
+    const card=({team},index)=>el('div',{className:'boss-alternative'},
+      el('strong',{},'대체 '+(index+1)+' · '+percentChange(team.total,best.total)),publicTeam(team,true));
     return section(el('h4',{},boss+' '+(basic?'기본 레이드':'클랜 레이드')),
       el('small',{},basic?'딜러 5':'딜러 3 · 탱커 1 · 힐러 1'),
       entry.approximate?el('p',{},'근사 탐색 결과'):null,
@@ -215,7 +215,7 @@ export function futurePage(data,getRaid,render){
       equalNames.length?el('div',{},el('strong',{},'공격 기여도가 같은 디지몬'),
         equalNames.map(group=>el('p',{},namesOnly(group)))):null,
       best&&alternatives.length?el('div',{className:'stack'},el('strong',{},'대안 덱 · 공격력순'),
-        alternatives.map(card)):el('p',{},'대체 덱 없음'),
+        alternatives.map(card)):el('p',{},'3% 이내 대체 덱 없음'),
       threshold==null?null:el('small',{},'플래티나워매몬 현재 '+n(platinumPercent[boss])+'% · 교체 기준 약 '+n(threshold*100)+'%'));
   }
   function diversitySection(){

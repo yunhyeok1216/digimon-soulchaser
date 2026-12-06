@@ -266,9 +266,15 @@ try {
   await vaccineRaid.getByText(/^(?=.*샤우트몬X7슈페리올모드)(?=.*파피몬-우정의유대-).*=/).waitFor();
   assert.equal(await vaccineRaid.getByText(/한 자리 교체|제외 .*추가/).count(),0);
   for(const card of await actual.locator('.boss-comparison > section').all()){
-    await card.getByText('대안 덱 · 공격력순',{exact:true}).waitFor();
-    await card.getByText(/^대체 1 · /).waitFor();
+    const alternatives=await card.locator('.boss-alternative > strong').allTextContents();
+    if(!alternatives.length)await card.getByText('3% 이내 대체 덱 없음',{exact:true}).waitFor();
+    assert.ok(alternatives.every(text=>!text.includes('%')||Number(text.match(/([\d.]+)%/)[1])<=3));
   }
+  const vaccineClan=actual.locator('.boss-comparison > section').filter({
+    has:actual.getByRole('heading',{name:'백신 클랜 레이드',exact:true})
+  });
+  const ordinaryRose=vaccineClan.locator('.boss-alternative li').filter({hasText:/^로제몬일반체$/});
+  await ordinaryRose.first().waitFor();
   assert.equal(await actual.getByText(/오메가몬 조합|알파몬 조합|벨페몬 대신/).count(),0);
   await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
   await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
