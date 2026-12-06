@@ -11,6 +11,8 @@ export function futurePage(data,getRaid,render){
   let model, standards, candidates, stageList, ready, problem, message='', worker, progress, result;
   const comparisonStage='s0';
   const platinumPercent={...platinumEnhancement[20]};
+  let diversityResult;
+  const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:'',exclude:''};
   let gearCrit=false,format='clan',stacking,publicResults,runType;
   const refresh=()=>{if(location.hash==='#future')render();};
   function cancel(){
@@ -109,8 +111,9 @@ export function futurePage(data,getRaid,render){
   }
   function begin(isPublic=false){
     cancel();
-    runType=isPublic?'public':'personal';
-    if(isPublic)publicResults=null;
+    runType=isPublic==='diversity'?'diversity':isPublic?'public':'personal';
+    if(runType==='diversity')diversityResult=null;
+    else if(isPublic)publicResults=null;
     else result=null;
     const candidates=isPublic?[]:entries().filter(m=>m&&!unknownReason(m));
     if(!isPublic&&candidates.length<5){message='공격력과 역할이 등록된 후보를 5마리 이상 추가하세요.';refresh();return;}
@@ -125,6 +128,7 @@ export function futurePage(data,getRaid,render){
         cancel();
         if(event.type==='done')result=event.result;
         else if(event.type==='publicDone')publicResults=event.results;
+        else if(event.type==='diversityDone')diversityResult=event.result;
         else message=event.message;
         refresh();
       };
@@ -134,7 +138,20 @@ export function futurePage(data,getRaid,render){
       };
       const settings={...getRaid().settings,stacking};
       const request={candidates,effects:data.effects,species:kinds,settings,format,limit:10};
-      if(isPublic)request.bosses=Object.keys(bossAdvantage).map(boss=>({boss,
+      if(runType==='diversity'){
+        const {boss,mixed,minOrdinary,maxOrdinary}=diversity;
+        if(minOrdinary>maxOrdinary)throw Error('일반체 최소 수량은 최대 수량 이하여야 합니다.');
+        const ids=value=>[...new Set(value.split(/[,，]/).map(name=>name.trim()).filter(Boolean).map(name=>{
+          const mon=pick(name);
+          if(!mon)throw Error('디지몬 이름을 확인하세요 · '+name);
+          return mon.id;
+        }))];
+        request.format=diversity.format;
+        const include=ids(diversity.include),exclude=ids(diversity.exclude);
+        if(include.some(id=>exclude.includes(id)))throw Error('같은 디지몬을 필수와 제외에 동시에 지정했습니다.');
+        request.diversity={...diversity,include,exclude};
+        request.candidates=publicCandidates(catalog,standards,model,comparisonStage,data.combat,boss,platinumPercent[boss],gearCrit,mixed);
+      }else if(isPublic)request.bosses=Object.keys(bossAdvantage).map(boss=>({boss,
         candidates:publicCandidates(catalog,standards,model,comparisonStage,data.combat,boss,platinumPercent[boss],gearCrit)}));
       instance.postMessage(request);
     }catch(error){cancel();message=error.message;}
@@ -189,6 +206,55 @@ export function futurePage(data,getRaid,render){
       best?exchange?summary('겹치는 디지몬 없는 대체 덱',exchange):
         el('p',{},'역할 조건을 충족하는 비중복 대체 덱이 없습니다.'):null);
   }
+  function diversitySection(){
+    const set=(key,value)=>{diversity[key]=value;diversityResult=null;};
+    const range=(key,min,max)=>number(diversity[key],{min,max,step:1,onchange:event=>{
+      const input=event.target;
+      if(input.validity.valid&&Number.isFinite(input.valueAsNumber))set(key,input.valueAsNumber);
+      else input.value=diversity[key];
+    }});
+    const names=key=>el('input',{list:'future-species',value:diversity[key],placeholder:'이름을 쉼표로 구분',
+      onchange:event=>set(key,event.target.value)});
+    const baseline=diversityResult?.baseline;
+    const reference=new Set(baseline?.rows.map(mon=>mon.speciesId));
+    const card=(team,label)=>el('details',{},
+      el('summary',{},label+' · '+n(team.total/baseline.total*100)+'% 유지 · '+n(team.total)),
+      publicTeam(team),
+      el('p',{},'일반체 '+team.rows.filter(mon=>mon.easyGrowth).length+' · 단일체 '+team.rows.filter(mon=>!mon.easyGrowth).length),
+      el('p',{},'최강 덱에서 빠짐 · '+(baseline.rows.filter(mon=>!team.rows.some(other=>other.speciesId===mon.speciesId)).map(mon=>mon.name).join(', ')||'없음')),
+      el('p',{},'새로 편성 · '+(team.rows.filter(mon=>!reference.has(mon.speciesId)).map(mon=>mon.name).join(', ')||'없음')),
+      el('details',{},el('summary',{},'발동 배치효과'),team.active.length?
+        el('ul',{},team.active.map(effect=>el('li',{},effect.name))):el('p',{},'발동 효과 없음')));
+    return section(el('h2',{},'다양한 대안 덱 순위'),
+      el('div',{className:'fields'},
+        field('대안 탐색 보스',select(Object.keys(bossAdvantage).map(boss=>[boss,boss]),diversity.boss,value=>set('boss',value))),
+        field('대안 레이드 유형',select(formats.map(([id,label])=>[id,label]),diversity.format,value=>set('format',value))),
+        field('최소 공격력 유지율 (%)',range('retain',0,100)),
+        field('표시할 대안 수',select(['30','100','300'].map(count=>[count,count+'개']),String(diversity.limit),
+          value=>set('limit',Number(value)))),
+        field('덱 간 최대 중복',select([['4','제한 없음'],...['3','2','1','0'].map(count=>[count,count+'마리'])],
+          String(diversity.overlap),value=>set('overlap',Number(value)))),
+        field('일반체 최소 수',range('minOrdinary',0,5)),
+        field('일반체 최대 수',range('maxOrdinary',0,5)),
+        field('필수 디지몬',names('include')),field('제외 디지몬',names('exclude'))),
+      el('label',{className:'check'},el('input',{type:'checkbox',checked:diversity.mixed,onchange:event=>set('mixed',event.target.checked)}),'속성 혼합 편성'),
+      el('small',{},'속성 혼합 시 비우세 후보는 100%로 가정합니다. 단일체 수는 기존 일반체 목록 외의 편성 수입니다.'),
+      row(button('대안 덱 순위 찾기',()=>begin('diversity'),{className:'primary',disabled:Boolean(worker)}),
+        runType==='diversity'&&worker?button('대안 탐색 취소',()=>{cancel();message='탐색을 취소했습니다.';refresh();}):null),
+      runType==='diversity'&&worker?el('p',{role:'status'},n(progress?.scanned??0)+'조합 확인 중'):null,
+      runType==='diversity'&&message?el('p',{role:'status'},message):null,
+      diversityResult?(baseline?[
+        el('p',{},'비교 기준 최강 덱 · '+n(baseline.total)+' · '+n(diversityResult.scanned)+'조합 검사'),
+        publicTeam(baseline),
+        diversityResult.ranked.length?diversityResult.ranked.map((team,index)=>card(team,(index+1)+'위 대안')):
+          el('p',{},'조건을 만족하는 대안 덱이 없습니다.'),
+        el('details',{},el('summary',{},'단일체 수량별 최강 덱'),diversityResult.byCount.map((team,count)=>
+          team?card(team,count===5?'일반체 전용':'단일체 '+(5-count)+'마리'):null)),
+        el('details',{},el('summary',{},'디지몬별 포함 최강 덱'),
+          diversityResult.bySpecies.slice().sort(([a],[b])=>kinds.get(a).name.localeCompare(kinds.get(b).name,'ko'))
+            .map(([id,team])=>card(team,kinds.get(id).name)))
+      ]:el('p',{},'비교 기준을 충족하는 덱이 없습니다.')):null);
+  }
   function publicSection(){
     return section(el('h2',{},'공용 후보 · 보스별 추천 덱'),
       el('p',{},'유리 속성 배율은 245%로 가정합니다. 공용 추천에서 프리종과 전회체는 제외합니다. 120초 지표는 추정 공격 횟수를 사용합니다.'),
@@ -198,11 +264,11 @@ export function futurePage(data,getRaid,render){
         number(platinumPercent[boss],{min:0,max:10000,step:'any',onchange:event=>{
           const value=event.target.valueAsNumber;
           if(!event.target.validity.valid||!Number.isFinite(value)){event.target.value=platinumPercent[boss];return;}
-          cancel();platinumPercent[boss]=value;publicResults=null;refresh();
+          cancel();platinumPercent[boss]=value;diversityResult=null;publicResults=null;refresh();
         }})))),
       el('small',{},'강화 참고치 (백신 / 바이러스 / 데이터 보스 순) · 10강 70 / 120 / 170%, 15강 80 / 135 / 195%, 20강 95 / 160 / 245%'),
       el('label',{className:'check'},el('input',{type:'checkbox',checked:gearCrit,onchange:event=>{
-        cancel();gearCrit=event.target.checked;publicResults=null;refresh();
+        cancel();gearCrit=event.target.checked;diversityResult=null;publicResults=null;refresh();
       }}),'크리티컬 장비 6세트 반영 (49% → 54%)'),
       el('small',{},'크리티컬 데미지 176%를 가정해 장비 세트의 추가 기대값만 반영합니다.'),
       row(button('보스별 추천 덱 찾기',()=>begin(true),{className:'primary',disabled:Boolean(worker)})),
@@ -230,11 +296,11 @@ export function futurePage(data,getRaid,render){
             el('input',{type:'radio',name:'future-format',value,checked:format===value,
               onchange:()=>{format=value;if(runType==='personal')cancel();result=null;refresh();}}),
             el('span',{},el('strong',{},label),el('small',{},description)))))),
-          field('배치효과 중첩',select([['add','합연산'],['multiply','곱연산']],stacking,value=>{stacking=value;cancel();result=null;publicResults=null;refresh();})),
+          field('배치효과 중첩',select([['add','합연산'],['multiply','곱연산']],stacking,value=>{stacking=value;cancel();result=null;diversityResult=null;publicResults=null;refresh();})),
           row(button('탐색 시작',()=>begin(),{className:'primary',disabled:Boolean(worker)}),
             worker&&runType==='personal'?button('취소',()=>{cancel();message='탐색을 취소했습니다.';refresh();}):null),
           progress&&runType==='personal'?el('p',{role:'status'},n(progress.scanned)+'조합 확인 중'):null,
-          message&&runType!=='public'?el('p',{role:'status'},message):null),
-        output(),publicSection())];
+          message&&runType==='personal'?el('p',{role:'status'},message):null),
+        output(),publicSection(),diversitySection())];
   };
 }

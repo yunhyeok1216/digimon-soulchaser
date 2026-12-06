@@ -128,16 +128,16 @@ export function gearCritMultiplier(eligible,enabled){
   return enabled?(1+(eligible?0.54:0.49)*0.76)/(1+0.49*0.76):1;
 }
 
-export function publicCandidates(species,standards,model,stage,combat,boss,platinumPercent=platinumEnhancement[20][boss],gearCrit=false){
+export function publicCandidates(species,standards,model,stage,combat,boss,platinumPercent=platinumEnhancement[20][boss],gearCrit=false,mixed=false){
   const rows=[];
   for(const mon of species){
     const platinum=mon.name==='플래티나워매몬';
-    if((!platinum&&mon.attribute!==bossAdvantage[boss]) || mon.name.includes('(전회)'))continue;
+    if((!mixed&&!platinum&&mon.attribute!==bossAdvantage[boss]) || mon.attribute==='프리' || mon.name.includes('(전회)'))continue;
     const entry=candidate(mon,standards.get(mon.id),model,stage);
     const counts=attackCounts(mon,combat);
     const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);
     if(entry.attack!==null && entry.role && counts.stageKnown && raidWeight>0){
-      rows.push({...entry,platinum,easyGrowth:easyGrowthIds.has(mon.id),attributeFactor:platinum?platinumPercent/100:2.45,raidWeight,critFactor:gearCritMultiplier(critGearIds.has(mon.id),gearCrit),attacks:counts.normal+counts.special,timing:counts.status});
+      rows.push({...entry,platinum,easyGrowth:easyGrowthIds.has(mon.id),attributeFactor:platinum?platinumPercent/100:mon.attribute===bossAdvantage[boss]?2.45:1,raidWeight,critFactor:gearCritMultiplier(critGearIds.has(mon.id),gearCrit),attacks:counts.normal+counts.special,timing:counts.status});
     }
   }
   return rows;

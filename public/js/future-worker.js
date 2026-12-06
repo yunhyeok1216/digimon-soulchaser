@@ -1,5 +1,5 @@
 import {scoreFuture} from './future-engine.js';
-import {easyGrowthAlternative,searchFuture} from './future-search.js';
+import {easyGrowthAlternative,rankAlternatives,searchFuture} from './future-search.js';
 
 const highlights={
   바이러스:[['오메가몬 조합','d171','d172'],['알파몬 조합','d155','d156']],
@@ -53,7 +53,13 @@ function compareBoss(data,boss,candidates){
 
 self.onmessage=({data})=>{
   try{
-    if(data.bosses){
+    if(data.diversity){
+      const candidates=data.candidates.filter(mon=>data.format!=='raid'||!mon.platinum);
+      const result=rankAlternatives({...data,candidates},data.diversity,p=>{
+        if(p.scanned%5000===0)self.postMessage({type:'progress',...p});
+      });
+      self.postMessage({type:'diversityDone',result});
+    }else if(data.bosses){
       const results=data.bosses.map(({boss,candidates})=>({boss,formats:compareBoss(data,boss,candidates)}));
       self.postMessage({type:'publicDone',results});
     }else{

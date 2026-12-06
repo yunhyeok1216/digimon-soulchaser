@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {bossAdvantage,candidate,gearCritMultiplier,measure,publicCandidates,scoreFuture,stages,standard,validateGrowth,validateStandards} from '../public/js/future-engine.js';
-import {easyGrowthAlternative,searchFuture} from '../public/js/future-search.js';
+import {easyGrowthAlternative,rankAlternatives,searchFuture} from '../public/js/future-search.js';
 import {draftToDocument,exportCSV,importCSV,draftsFromRaid} from '../public/js/future-import.js';
 import {loadFutureState,saveFutureState} from '../public/js/future-storage.js';
 const read=key=>JSON.parse(readFileSync(new URL('../public/data/'+key+'.json',import.meta.url)));
@@ -147,4 +147,22 @@ test('크리티컬 장비 6세트는 해당 종류의 확률 5%p만 반영한다
   close(gearCritMultiplier(true,true),1.4104/1.3724);
   assert.equal(gearCritMultiplier(true,false),1);
   assert.equal(gearCritMultiplier(false,true),1);
+});
+
+test('다양성 추천은 상위 10개 밖까지 검사하고 추천끼리 중복 한도를 지킨다',()=>{
+  const candidates=Array.from({length:10},(_,i)=>({
+    id:String(i),speciesId:String(i),attack:100-i,role:'딜러',easyGrowth:i>=5
+  }));
+  const request={candidates,effects:[],species:kinds,settings,format:'raid'};
+  const standard=rankAlternatives(request,{});
+  assert.equal(standard.scanned,252);
+  assert.equal(standard.ranked.length,30);
+  assert.equal(standard.ranked[0].total,489);
+  const diverse=rankAlternatives(request,{retain:90,overlap:0});
+  assert.deepEqual(diverse.ranked[0].rows.map(mon=>mon.id),['5','6','7','8','9']);
+  assert.equal(diverse.ranked.length,1);
+  const filtered=rankAlternatives(request,{include:['9'],exclude:['0'],minOrdinary:4,retain:0});
+  assert.ok(filtered.bySpecies.find(([id])=>id==='9'));
+  assert.ok(filtered.ranked.every(team=>team.rows.some(mon=>mon.id==='9')&&!team.rows.some(mon=>mon.id==='0')));
+  assert.equal(rankAlternatives(request,{retain:100,overlap:0}).ranked.length,0);
 });

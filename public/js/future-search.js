@@ -1,7 +1,7 @@
 import {easyGrowthLoss,scoreFuture} from './future-engine.js';
 const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5}};
 const mix=id=>Array.from(id).reduce((hash,ch)=>Math.imul(hash^ch.charCodeAt(0),16777619),2166136261)>>>0;
-export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false,groups=[],minChanges=2}, progress=()=>{}){
+export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false,groups=[],minChanges=2,onTeam}, progress=()=>{}){
   const ranked=[], selected=[], roleCounts={};
   const roleLimit=quotas[format];
   if(roleLimit)candidates=candidates.filter(entry=>entry.role in roleLimit);
@@ -34,6 +34,7 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
       valid++;
       const result=scoreFuture(selected,effects,species,settings);
       if(result.total===null)return;
+      onTeam?.(result);
       if(required&&baseline!==undefined){
         const row=result.rows.find(entry=>entry.id===required.id);
         const slope=row.final*row.raidWeight*(row.critFactor??1);
@@ -78,4 +79,45 @@ export function easyGrowthAlternative(best,searches){
     if(alternatives.length)return alternatives.reduce((a,b)=>a.total>=b.total?a:b);
   }
   return null;
+}
+
+export function rankAlternatives(request, options, progress){
+  const {retain=90, overlap=4, minOrdinary=0, maxOrdinary=5, include=[], exclude=[], limit=30}=options;
+  const candidates=request.candidates.filter(mon=>!exclude.includes(mon.speciesId));
+  const scan={...request,limit:1,budget:Infinity};
+  const baseline=searchFuture(scan,progress).ranked[0];
+  if(!baseline)return {baseline,ranked:[],byCount:[],bySpecies:[]};
+  const strongest=new Set(baseline.rows.map(mon=>mon.speciesId));
+  const floor=baseline.total*retain/100;
+  const byCount=[], bySpecies=new Map(), ranked=[], pool=[];
+  const common=(a,b)=>a.filter(id=>b.has(id)).length;
+  const lookup=new Map(candidates.map(mon=>[mon.speciesId,mon]));
+  const result=searchFuture({...scan,candidates,onTeam(team){
+    const ids=team.rows.map(mon=>mon.speciesId);
+    const ordinary=easyCount(team.rows);
+    if(ordinary<minOrdinary||ordinary>maxOrdinary||!include.every(id=>ids.includes(id)))return;
+    if(team.total<floor)return;
+    if(team.total>(byCount[ordinary]?.total??-1))byCount[ordinary]=team;
+    for(const id of ids)if(team.total>(bySpecies.get(id)?.total??-1))bySpecies.set(id,team);
+    const shared=common(ids,strongest);
+    if(shared>overlap)return;
+    if(overlap<4){
+      pool.push({ids,total:team.total});
+    }else if(ranked.length<limit||team.total>ranked.at(-1).total){
+      ranked.push(team);
+      ranked.sort((a,b)=>b.total-a.total);
+      if(ranked.length>limit)ranked.pop();
+    }
+  }},progress);
+  if(overlap<4){
+    const accepted=[];
+    pool.sort((a,b)=>b.total-a.total);
+    for(const team of pool){
+      if(accepted.some(ids=>common(team.ids,ids)>overlap))continue;
+      accepted.push(new Set(team.ids));
+      ranked.push(scoreFuture(team.ids.map(id=>lookup.get(id)),request.effects,request.species,request.settings));
+      if(ranked.length===limit)break;
+    }
+  }
+  return {baseline,ranked,byCount,bySpecies:[...bySpecies],scanned:result.scanned};
 }

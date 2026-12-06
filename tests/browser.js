@@ -263,6 +263,11 @@ try {
       cards.map(card=>({x:card.offsetLeft,y:card.offsetTop})));
     assert.ok(width===390?clan.y>basic.y:clan.x>basic.x&&clan.y===basic.y);
   }
+  await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
+  await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
+  assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);
+  await actual.getByText('디지몬별 포함 최강 덱',{exact:true}).click();
+  await actual.getByText(/오메가몬alter-S · .*유지/).waitFor();
   const personal=actual.getByLabel('디지몬 후보 1',{exact:true});
   await personal.fill('아구몬(전회)');
   await personal.press('Tab');
