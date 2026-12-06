@@ -248,15 +248,14 @@ try {
     await actual.getByRole('heading',{name:boss+' 기본 레이드'}).waitFor({timeout:60000});
     await actual.getByRole('heading',{name:boss+' 클랜 레이드'}).waitFor();
   }
-  assert.equal(await actual.getByText('플래티나워매몬 교체 기준',{exact:true}).count(),3);
+  assert.equal(await actual.getByText(/플래티나워매몬 현재 .*교체 기준/).count(),3);
   assert.equal(await actual.getByText(/알파몬 조합/).count(),2);
   for(const card of await actual.locator('.boss-comparison > section:first-child').all()){
     assert.equal(await card.getByText('플래티나워매몬',{exact:true}).count(),0);
   }
   assert.equal(await actual.getByText(/오메가몬 alter-S 포함/).count(),1);
-  assert.equal(await actual.getByText(/벨페몬만 교체/).count(),1);
-  assert.equal(await actual.getByText('일반체를 더 넣은 대안',{exact:true}).count(),6);
-  assert.equal(await actual.getByText(/현재 속성 배율 70%/).count(),1);
+  assert.ok(await actual.getByText(/벨페몬 대신/).count()>0);
+  assert.equal(await actual.getByText(/플래티나워매몬 현재 70%/).count(),1);
   for(const width of [390,1440]){
     await actual.setViewportSize({width,height:844});
     const [basic,clan]=await actual.locator('.boss-comparison').first().locator(':scope > section').evaluateAll(cards=>
@@ -266,11 +265,10 @@ try {
   const vaccineRaid=actual.locator('.boss-comparison > section').filter({
     has:actual.getByRole('heading',{name:'백신 기본 레이드',exact:true})
   });
-  await vaccineRaid.locator('summary').getByText(/^최고 점수 동점 덱/).waitFor();
-  const swaps=vaccineRaid.locator('details').filter({has:actual.locator('summary').getByText(/^한 자리 교체/)});
-  await swaps.locator('summary').click();
-  await swaps.getByText(/교체 멤버 기여도/).first().waitFor();
-  await swaps.getByText(/120초 공격 지표 .* → .*0%/).first().waitFor();
+  await vaccineRaid.getByText('공격 기여도가 같은 디지몬',{exact:true}).waitFor();
+  await vaccineRaid.getByText(/^(?=.*샤우트몬X7슈페리올모드)(?=.*파피몬-우정의유대-).*=/).waitFor();
+  assert.equal(await vaccineRaid.getByText(/한 자리 교체|제외 .*추가/).count(),0);
+  await vaccineRaid.locator('summary').getByText(/겹치는 디지몬 없는 대체 덱 · .*% 낮음/).waitFor();
   await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
   await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
   assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);
@@ -282,7 +280,7 @@ try {
   await deckSearch.fill('');
   assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);
   await actual.getByText('디지몬별 포함 최강 덱',{exact:true}).click();
-  await actual.locator('summary').getByText(/^오메가몬alter-S · .*유지/).waitFor();
+  await actual.locator('summary').getByText(/^오메가몬alter-S · /).waitFor();
   const personal=actual.getByLabel('디지몬 후보 1',{exact:true});
   await personal.fill('아구몬(전회)');
   await personal.press('Tab');

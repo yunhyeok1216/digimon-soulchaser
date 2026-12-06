@@ -1,5 +1,5 @@
 import {el,hero,section,field,select,n,row,button,number} from './dom.js';
-import {bossAdvantage,candidate,easyGrowthLoss,loadFuture,measure,platinumEnhancement,publicCandidates,roles,stages} from './future-engine.js';
+import {bossAdvantage,candidate,loadFuture,measure,platinumEnhancement,publicCandidates,roles,stages} from './future-engine.js';
 import {loadFutureState,saveFutureState} from './future-storage.js';
 
 const formats=[['clan','클랜 레이드','딜러 3 · 탱커 1 · 힐러 1'],['raid','일반 레이드','딜러 5'],['free','자유 편성','역할 무관']];
@@ -170,59 +170,50 @@ export function futurePage(data,getRaid,render){
         item.active.some(effect=>effect.kind==='percent')?el('ul',{},item.active.filter(effect=>effect.kind==='percent').map(effect=>el('li',{},effect.name)))
           :el('p',{},'발동한 퍼센트 배치효과가 없습니다.'))));
   }
+  function percentChange(current,reference){
+    const diff=(current/reference-1)*100;
+    return Math.abs(diff)<1e-9?'같음':n(Math.abs(diff))+'% '+(diff>0?'높음':'낮음');
+  }
   function publicTeam(team,markOrdinary=false){
-    return el('ul',{className:'boss-team'},team.rows.map(mon=>el('li',{},mon.name,
+    return el('ul',{className:'boss-team'},team.rows.slice().sort((a,b)=>b.raidIndex-a.raidIndex).map(mon=>el('li',{},mon.name,
       markOrdinary&&mon.easyGrowth?el('small',{className:'ordinary-label'},'일반체'):null)));
   }
   function publicFormat(boss,entry){
     const basic=entry.format==='raid';
-    const {best,ties,platinum,threshold,exchange,exchangeTies,easy,featured,swap,rageSwap}=entry;
-    const difference=team=>{
-      const delta=(team.total/best.total-1)*100;
-      return '최고 덱 대비 '+n(Math.abs(delta))+'% '+(delta<-1e-9?'낮음':delta>1e-9?'높음':'차이');
-    };
-    function scoreChange(team,from=best){
-      const delta=team.total-from.total;
-      return el('p',{},'120초 공격 지표 '+n(from.total)+' → '+n(team.total)+
-        ' · '+(delta>1e-7?'+':delta<-1e-7?'−':'')+n(Math.abs(delta))+
-        ' ('+(delta>1e-7?'+':delta<-1e-7?'−':'')+n(Math.abs(delta/from.total*100))+'%)');
-    }
-    function rosterChange(team){
-      const removed=best.rows.filter(mon=>!team.rows.some(member=>member.id===mon.id));
-      const added=team.rows.filter(mon=>!best.rows.some(member=>member.id===mon.id));
-      return removed.length?el('p',{},'제외 '+removed.map(mon=>mon.name).join(', ')+' / 추가 '+added.map(mon=>mon.name).join(', ')):null;
-    }
-    const summary=(label,team,open=false)=>team?el('details',{open},el('summary',{},label+' · '+difference(team)),
-      scoreChange(team),rosterChange(team),publicTeam(team)):
-      el('p',{},label+' · 역할 조건을 충족하는 덱이 없습니다.');
-    const swapLine=(change,from)=>el('li',{},el('strong',{},change.outgoing.name+' → '+change.incoming.name),
-      scoreChange(change,from),
-      el('small',{},'교체 멤버 기여도 '+n(change.outgoing.raidIndex)+' → '+n(change.rows.find(mon=>mon.id===change.incoming.id).raidIndex)));
-    const first=featured.find(item=>item.label==='오메가몬 alter-S 포함');
+    const {best,ties,platinum,threshold,exchange,exchangeTies,easy,featured,rageSwap}=entry;
     const rage=featured.find(item=>item.label==='벨페몬:레이지모드 포함')?.team;
+    const alternatives=[
+      ...featured,
+      ...rageSwap.map(team=>({label:'벨페몬 대신 '+team.incoming.name,team,reference:rage})),
+      {label:'플래티나워매몬 편성',team:platinum},
+      {label:'일반체를 더 넣은 대안',team:easy,ordinary:true},
+      {label:'겹치는 디지몬 없는 대체 덱',team:exchange},
+      ...exchangeTies.map(team=>({label:'비중복 대체 덱 동점',team}))
+    ].filter(item=>item.team).sort((a,b)=>b.team.total-a.team.total);
+    const relatedRows=[...new Map([best,...ties].filter(Boolean).flatMap(team=>team.rows)
+      .map(mon=>[mon.id,mon])).values()].sort((a,b)=>b.raidIndex-a.raidIndex);
+    const equalGroups=[];
+    for(const mon of relatedRows){
+      const group=equalGroups.at(-1);
+      if(group&&Math.abs(group[0].raidIndex-mon.raidIndex)<1e-7)group.push(mon);
+      else equalGroups.push([mon]);
+    }
+    const equalNames=equalGroups.filter(group=>group.length>1);
+    const namesOnly=group=>group.map(mon=>mon.name).join(' = ');
+    const card=({label,team,ordinary,reference})=>el('details',{open:true},
+      el('summary',{},label+' · '+percentChange(team.total,(reference??best).total)),
+      publicTeam(team,ordinary));
     return section(el('h4',{},boss+' '+(basic?'기본 레이드':'클랜 레이드')),
       el('small',{},basic?'딜러 5':'딜러 3 · 탱커 1 · 힐러 1'),
       entry.approximate?el('p',{},'근사 탐색 결과'):null,
-      first?.team?summary(first.label,first.team,true):null,
       best?el('div',{className:'boss-best'},el('strong',{},'최고 점수 덱'),
         el('p',{},'120초 공격 지표 '+n(best.total)),publicTeam(best)):el('p',{},'역할 조건을 충족하는 덱이 없습니다.'),
-      ties.length?el('details',{},el('summary',{},'최고 점수 동점 덱 '+ties.length+'개'),ties.map(team=>
-        el('div',{},scoreChange(team),rosterChange(team),publicTeam(team)))):null,
-      best?featured.filter(item=>item!==first).map(item=>summary(item.label,item.team)):null,
-      rageSwap.length?el('details',{open:true},el('summary',{},'지드밀레니엄몬·밀레니엄몬 유지 · 벨페몬만 교체'),
-        el('ul',{},rageSwap.map(change=>swapLine(change,rage)))):null,
-      platinum?el('details',{open:true},el('summary',{},'플래티나워매몬 교체 기준'),
-        el('p',{},'현재 속성 배율 '+n(platinumPercent[boss])+'%'+(best?' · '+difference(platinum):'')),
-        threshold==null?null:el('p',{},'미편성 최고 덱과 같아지는 배율 약 '+n(threshold*100)+'%. 이보다 높으면 편성 덱이 앞섭니다.'),
-        scoreChange(platinum),rosterChange(platinum),publicTeam(platinum)):null,
-      best?el('details',{open:Boolean(easy)},el('summary',{},'일반체를 더 넣은 대안'),
-        easy?[el('p',{},'일반체 '+best.rows.filter(mon=>mon.easyGrowth).length+' → '+easy.rows.filter(mon=>mon.easyGrowth).length+
-          '마리 · '+difference(easy)),scoreChange(easy),rosterChange(easy),publicTeam(easy,true)]
-        :el('p',{},'최고 덱과 '+n(easyGrowthLoss*100)+'% 이내에서 일반체 수를 늘릴 수 있는 편성이 없습니다.')):null,
-      swap.length?el('details',{},el('summary',{},'한 자리 교체 · '+swap.length+'개'),el('ul',{},swap.map(change=>swapLine(change,best)))):null,
-      best?exchange?[summary('겹치는 디지몬 없는 대체 덱',exchange),
-        ...exchangeTies.map(team=>summary('비중복 대체 덱 동점',team))]:
-        el('p',{},'역할 조건을 충족하는 비중복 대체 덱이 없습니다.'):null);
+      equalNames.length?el('div',{},el('strong',{},'공격 기여도가 같은 디지몬'),
+        equalNames.map(group=>el('p',{},namesOnly(group)))):null,
+      best&&alternatives.length?el('div',{className:'stack'},el('strong',{},'대안 덱 · 공격력순'),
+        alternatives.map(card)):null,
+      threshold==null?null:el('small',{},'플래티나워매몬 현재 '+n(platinumPercent[boss])+'% · 교체 기준 약 '+n(threshold*100)+'%'),
+      best&&!easy?el('small',{},'3% 이내에서 일반체 수를 늘릴 수 있는 편성이 없습니다.'):null);
   }
   function diversitySection(){
     const set=(key,value)=>{diversity[key]=value;diversityResult=null;};
@@ -234,13 +225,10 @@ export function futurePage(data,getRaid,render){
     const names=key=>el('input',{list:'future-species',value:diversity[key],placeholder:'이름을 쉼표로 구분',
       onchange:event=>set(key,event.target.value)});
     const baseline=diversityResult?.baseline;
-    const reference=new Set(baseline?.rows.map(mon=>mon.speciesId));
     const card=(team,label)=>el('details',{},
-      el('summary',{},label+' · '+n(team.total/baseline.total*100)+'% 유지 · '+n(team.total)),
+      el('summary',{},label+' · '+percentChange(team.total,baseline.total)),
       publicTeam(team),
       el('p',{},'일반체 '+team.rows.filter(mon=>mon.easyGrowth).length+' · 단일체 '+team.rows.filter(mon=>!mon.easyGrowth).length),
-      el('p',{},'최강 덱에서 빠짐 · '+(baseline.rows.filter(mon=>!team.rows.some(other=>other.speciesId===mon.speciesId)).map(mon=>mon.name).join(', ')||'없음')),
-      el('p',{},'새로 편성 · '+(team.rows.filter(mon=>!reference.has(mon.speciesId)).map(mon=>mon.name).join(', ')||'없음')),
       el('details',{},el('summary',{},'발동 배치효과'),team.active.length?
         el('ul',{},team.active.map(effect=>el('li',{},effect.name))):el('p',{},'발동 효과 없음')));
     function findDecks(){
@@ -298,7 +286,7 @@ export function futurePage(data,getRaid,render){
   function publicSection(){
     return section(el('h2',{},'공용 후보 · 보스별 추천 덱'),
       el('p',{},'유리 속성 배율은 245%로 가정합니다. 공용 추천에서 프리종과 전회체는 제외합니다. 120초 지표는 추정 공격 횟수를 사용합니다.'),
-      el('small',{},'최고 덱보다 '+n(easyGrowthLoss*100)+'% 이내로 낮다면 일반체를 더 많이 넣을 수 있는 덱을 추천합니다.'),
+      el('small',{},'최고 덱보다 3% 이내로 낮다면 일반체를 더 많이 넣을 수 있는 덱을 추천합니다.'),
       el('div',{className:'fields'},Object.keys(bossAdvantage).map(boss=>field(
         boss+' 보스 · 플래티나워매몬 속성 배율 (%)',
         number(platinumPercent[boss],{min:0,max:10000,step:'any',onchange:event=>{

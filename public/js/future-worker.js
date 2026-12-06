@@ -51,7 +51,7 @@ function compareBoss(data,boss,candidates){
     const featured=labels.map(([label],i)=>({label,team:higher(base.grouped[i],comparison?.grouped[i])}));
     const rage=featured.find(item=>item.label==='벨페몬:레이지모드 포함')?.team;
     return {format,best,ties,easy,base:base.ranked[0],platinum:comparison?.ranked[0],threshold:comparison?.threshold,
-      featured,swap:singleSwap(best,pool,data),rageSwap:singleSwap(rage,pool,data,'d105'),
+      featured,rageSwap:singleSwap(rage,pool,data,'d105'),
       exchange:exchange?.ranked[0],exchangeTies:exchange?.ties.filter(team=>team!==exchange.ranked[0]&&
         Math.abs(team.total-exchange.ranked[0].total)<=1e-7)??[],approximate:[base,comparison,exchange].some(result=>result?.approximate)};
   });
