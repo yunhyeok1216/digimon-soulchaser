@@ -51,7 +51,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.06.8'
+database_version = '2026.12.06.9'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -93,13 +93,14 @@ for wrong, correct in fixes.items():
 
 effects = []
 for raw in seed['rules']:
-    if raw['id'] == 26:
-        continue  # Retired r026.
     label = clean(raw['label']).split('  (이하', 1)[0]
     required = [clean(name) for name in raw['required']]
     targets = []
     issue = None
     status = 'source'
+    if raw['id'] == 26:
+        label = label.replace('스타몬(전회)', '스카몬(전회)')
+        required = ['스카몬(전회)']
     if raw['id'] == 130:
         required = [*required[:-1], '래피드몬(전회)', '메탈시드라몬']
         label = label.replace('래피드몬(전회) 메탈시드라몬','래피드몬(전회), 메탈시드라몬')
@@ -119,7 +120,7 @@ for raw in seed['rules']:
         targets = [required[0], f'{required[0]}(전회)']
     if raw['id'] == 149:
         label = label.replace('아구몬 계열', '파피몬 계열')
-    if raw['id'] in (27, 46, 117):
+    if raw['id'] in (26, 27, 46, 117):
         status = 'verified'
     if issue is None and raw['target'] == 'party' and raw['kind'] == 'percent' and '파티' not in label:
         issue = '원문 공통 주석에 따라 파티 데미지로 해석'
@@ -139,11 +140,11 @@ for raw in seed['rules']:
         required={species[name]['id']: count for name,count in needs.items()},
         targets=[species[name]['id'] for name in targets] if targets else None,
         kind=raw['kind'], value=10 if raw['id']==100 else raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
-        status=status, patch={27:correction_patch,130:database_version,100:'2026.12.06.7'}.get(raw['id'],database_version if issue and issue.startswith('프리셋의 계열') else version), issue=issue, defaultEnabled=True,
+        status=status, patch={26:database_version,27:correction_patch,130:'2026.12.06.8',100:'2026.12.06.7'}.get(raw['id'],'2026.12.06.8' if issue and issue.startswith('프리셋의 계열') else version), issue=issue, defaultEnabled=True,
         source='사용자 제공 세트효과 프리셋' if raw['id']==100 else ('사용자 정정 / HWPX' if status=='verified' else 'HWPX / v0.5')))
 
 def effect(name, required, kind, value, targets=None):
-    effects.append(dict(id=f'r{len(effects)+2:03}',name=name,
+    effects.append(dict(id=f'r{len(effects)+1:03}',name=name,
         required={species[key]['id']:value for key,value in required.items()},
         kind=kind,value=value,targets=[species[key]['id'] for key in targets] if targets else None,
         stacking='settings' if kind=='percent' else 'add',status='verified',patch=version,

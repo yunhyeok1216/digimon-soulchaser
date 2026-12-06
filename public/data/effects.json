@@ -495,6 +495,22 @@
     "source": "HWPX / v0.5"
   },
   {
+    "id": "r026",
+    "name": "스카몬(전회) 1마리 배치시 파티 내 디지몬 추가 데미지 100 증가",
+    "required": {
+      "d132": 1
+    },
+    "targets": null,
+    "kind": "flat",
+    "value": 100,
+    "stacking": "add",
+    "status": "verified",
+    "patch": "2026.12.06.9",
+    "issue": null,
+    "defaultEnabled": true,
+    "source": "사용자 정정 / 세트효과 프리셋"
+  },
+  {
     "id": "r168",
     "name": "라라몬 3마리 배치 시 라라몬, 라라몬(전회) 추가 데미지 15 증가",
     "required": {

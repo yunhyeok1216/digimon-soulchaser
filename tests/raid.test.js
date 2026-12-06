@@ -27,7 +27,7 @@ const memory=()=>{
 test('참조 무결성과 초기 데이터 수량',()=>{
   validateData(data);
   assert.equal(data.species.length,277);
-  assert.equal(data.effects.length,207);
+  assert.equal(data.effects.length,208);
   assert.equal(data.effects.filter(r=>r.required[species('플래티나워매몬').id]&&r.value===10).length,1);
   assert.throws(()=>validateData({...data,effects:[{...rule('r046'),required:{bad:1}}]}),/참조/);
 });
@@ -47,7 +47,10 @@ test('가지몬 계열 속성, 츄몬 효과 정정, 래피드몬과 메탈시�
     for (const form of [name,name+'(전회)']) assert.equal(species(form).attribute,attribute);
   }
   assert.equal(species('스타몬(전회)'),undefined);
-  assert.equal(rule('r026'),undefined);
+  assert.deepEqual(rule('r026').required,{[species('스카몬(전회)').id]:1});
+  assert.equal(rule('r026').value,100);
+  assert.equal(rule('r026').targets,null);
+  assert.deepEqual(result(team(['스카몬(전회)'])).active.map(effect=>effect.id),['r026']);
   assert.deepEqual(rule('r027').required,{[species('츄몬(전회)').id]:1});
   assert.ok(result(team(['츄몬(전회)'])).active.some(effect=>effect.id==='r027'));
   assert.equal(rule('r130').required[species('래피드몬(전회)').id],1);
@@ -62,7 +65,7 @@ test('가지몬 계열 속성, 츄몬 효과 정정, 래피드몬과 메탈시�
   assert.deepEqual(saved.decks,state.decks);
 });
 
-test('등록된 배치효과 207개는 조건을 채운 편성에서 모두 발동한다',()=>{
+test('등록된 배치효과 208개는 조건을 채운 편성에서 모두 발동한다',()=>{
   const names=new Map(data.species.map(record=>[record.id,record.name]));
   for (const effect of data.effects) {
     const required=Object.entries(effect.required).flatMap(([id,count])=>Array(count).fill(names.get(id)));
