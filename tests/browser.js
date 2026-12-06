@@ -248,6 +248,7 @@ try {
   }
   assert.equal(await actual.getByText('교환 가능한 덱 · 2자리 이상',{exact:true}).count(),6);
   assert.equal(await actual.getByText(/교체 기준 약/).count(),6);
+  assert.equal(await actual.getByText('육성 쉬운 일반체 추천',{exact:true}).count(),6);
   assert.equal(await actual.getByText(/현재 배율 70%/).count(),2);
   for(const width of [390,1440]){
     await actual.setViewportSize({width,height:844});

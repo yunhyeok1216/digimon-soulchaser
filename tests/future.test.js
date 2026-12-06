@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {bossAdvantage,candidate,measure,publicCandidates,scoreFuture,stages,standard,validateGrowth,validateStandards} from '../public/js/future-engine.js';
-import {searchFuture} from '../public/js/future-search.js';
+import {easyGrowthAlternative,searchFuture} from '../public/js/future-search.js';
 import {draftToDocument,exportCSV,importCSV,draftsFromRaid} from '../public/js/future-import.js';
 import {loadFutureState,saveFutureState} from '../public/js/future-storage.js';
 const read=key=>JSON.parse(readFileSync(new URL('../public/data/'+key+'.json',import.meta.url)));
@@ -128,4 +128,16 @@ test('공용 실측 우선과 메기드라몬 영원20 역산, 보스별 추정 
     const forced=searchFuture({...options,required:platinum,baseline:top.total});
     assert.ok(forced.ranked[0].rows.some(x=>x.platinum) && forced.threshold>=0);
   }
+});
+
+test('육성 추천은 3% 이내에서 여러 자리를 바꾸고 일반체 수를 우선한다',()=>{
+  const dealers=[110,109,108,107,106,105,104,80].map((attack,i)=>({
+    id:String(i),speciesId:String(i),attack,role:'딜러',easyGrowth:i>=5
+  }));
+  const result=searchFuture({candidates:dealers,effects:[],species:kinds,settings,format:'raid',trackEasy:true});
+  const best=result.ranked[0];
+  const easy=easyGrowthAlternative(best,[result]);
+  assert.deepEqual(easy.rows.filter(mon=>mon.easyGrowth).map(mon=>mon.id),['5','6']);
+  assert.equal(easy.total,536);
+  assert.equal(best.total,540);
 });

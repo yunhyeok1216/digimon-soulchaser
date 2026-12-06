@@ -1,5 +1,5 @@
 import {el,hero,section,field,select,n,row,button,number} from './dom.js';
-import {bossAdvantage,candidate,loadFuture,measure,platinumEnhancement,publicCandidates,roles,stages} from './future-engine.js';
+import {bossAdvantage,candidate,easyGrowthLoss,loadFuture,measure,platinumEnhancement,publicCandidates,roles,stages} from './future-engine.js';
 import {loadFutureState,saveFutureState} from './future-storage.js';
 
 const formats=[['clan','클랜 레이드','딜러 3 · 탱커 1 · 힐러 1'],['raid','일반 레이드','딜러 5'],['free','자유 편성','역할 무관']];
@@ -153,11 +153,11 @@ export function futurePage(data,getRaid,render){
           :el('p',{},'발동한 퍼센트 배치효과가 없습니다.'))));
   }
   function publicTeam(team){
-    return el('ul',{},team.rows.map(mon=>el('li',{},mon.name+' · '+mon.role+' · '+n(mon.raidIndex))));
+    return el('ul',{},team.rows.map(mon=>el('li',{},mon.name+' · '+mon.role+(mon.easyGrowth?' · 일반체':'')+' · '+n(mon.raidIndex))));
   }
   function publicFormat(boss,entry){
     const basic=entry.format==='raid';
-    const {best,base,platinum,threshold,exchange}=entry;
+    const {best,base,platinum,threshold,exchange,easy}=entry;
     const current=platinumEnhancement[enhancement][boss];
     const matchingStage=threshold==null?null:Object.keys(platinumEnhancement).find(stage=>
       platinumEnhancement[stage][boss]/100>threshold);
@@ -175,6 +175,14 @@ export function futurePage(data,getRaid,render){
         threshold==null?null:el('p',{},'교체 기준 약 '+n(threshold*100)+'% · '+
           (matchingStage==null?'제공된 강화 단계로는 역전 불가':'앞서는 첫 확인 단계 '+matchingStage+'강')),
         publicTeam(platinum)):null,
+      best?el('details',{open:Boolean(easy)},el('summary',{},'육성 쉬운 일반체 추천'),
+        easy?[
+          el('p',{},'일반체 '+best.rows.filter(mon=>mon.easyGrowth).length+' → '+easy.rows.filter(mon=>mon.easyGrowth).length+
+            '마리 · 최고 덱보다 '+n((1-easy.total/best.total)*100)+'% 낮음 · 120초 공격 지표 '+n(easy.total)),
+          el('p',{},'새로 편성 · '+easy.rows.filter(mon=>!bestIds.has(mon.id)).map(mon=>mon.name).join(', ')),
+          publicTeam(easy),
+          easy.active.length?el('ul',{},easy.active.map(effect=>el('li',{},effect.name))):null
+        ]:el('p',{},'최고 덱과 '+n(easyGrowthLoss*100)+'% 이내에서 일반체 수를 늘릴 수 있는 편성이 없습니다.')):null,
       exchange?el('details',{},el('summary',{},'교환 가능한 덱 · 2자리 이상'),
         el('p',{},'제외 '+best.rows.filter(mon=>!exchangeIds.has(mon.id)).map(mon=>mon.name).join(', ')),
         el('p',{},'편성 '+exchange.rows.filter(mon=>!bestIds.has(mon.id)).map(mon=>mon.name).join(', ')),
@@ -184,6 +192,7 @@ export function futurePage(data,getRaid,render){
   function publicSection(){
     return section(el('h2',{},'공용 후보 · 보스별 추천 덱'),
       el('p',{},'유리 속성 배율은 245%로 가정합니다. 공용 추천에서 프리종과 전회체는 제외합니다. 120초 지표는 추정 공격 횟수를 사용합니다.'),
+      el('small',{},'최고 덱보다 '+n(easyGrowthLoss*100)+'% 이내로 낮다면 일반체를 더 많이 넣을 수 있는 덱을 추천합니다.'),
       row(field('플래티나워매몬 속성 강화',select(Object.keys(platinumEnhancement).map(stage=>[stage,stage+'강']),
         String(enhancement),value=>{cancel();enhancement=Number(value);publicResults=null;refresh();})),
         button('보스별 추천 덱 찾기',()=>begin(true),{className:'primary',disabled:Boolean(worker)})),

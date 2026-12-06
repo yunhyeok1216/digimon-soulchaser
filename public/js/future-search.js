@@ -1,7 +1,7 @@
-import {scoreFuture} from './future-engine.js';
+import {easyGrowthLoss,scoreFuture} from './future-engine.js';
 const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5},mixed:{딜러:4,탱커:1}};
 const mix=id=>Array.from(id).reduce((hash,ch)=>Math.imul(hash^ch.charCodeAt(0),16777619),2166136261)>>>0;
-export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline}, progress=()=>{}){
+export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false}, progress=()=>{}){
   const ranked=[], selected=[], roleCounts={};
   const roleLimit=quotas[format];
   if(roleLimit)candidates=candidates.filter(entry=>entry.role in roleLimit);
@@ -11,6 +11,7 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
     candidates=candidates.filter(entry=>entry.id!==required.id);
   }
   let threshold=Infinity;
+  const easyByCount=[];
   const poolTypes=new Set([...selected,...candidates].map(entry=>entry.speciesId));
   effects=effects.filter(effect=>effect.kind==='percent'&&Object.keys(effect.required).every(id=>poolTypes.has(id)));
   let scanned=0, valid=0, visited=0, approximate=false;
@@ -37,6 +38,10 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
         const slope=row.final*row.raidWeight;
         if(slope>0)threshold=Math.min(threshold,Math.max(0,(baseline-(result.total-row.raidIndex))/slope));
       }
+      if(trackEasy){
+        const count=easyCount(selected);
+        if(result.total>(easyByCount[count]?.total??-1))easyByCount[count]=result;
+      }
       if(ranked.length<limit || result.total>ranked.at(-1).total){
         ranked.push(result);
         ranked.sort((a,b)=>b.total-a.total);
@@ -55,5 +60,18 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
     }
   }
   visit(0);
-  return {ranked,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
+  return {ranked,easyByCount,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
+}
+
+
+const easyCount=team=>team.filter(entry=>entry.easyGrowth).length;
+
+export function easyGrowthAlternative(best,searches){
+  if(!best)return null;
+  const floor=best.total*(1-easyGrowthLoss);
+  for(let count=5;count>easyCount(best.rows);count--){
+    const alternatives=searches.map(result=>result?.easyByCount[count]).filter(team=>team&&team.total>=floor);
+    if(alternatives.length)return alternatives.reduce((a,b)=>a.total>=b.total?a:b);
+  }
+  return null;
 }

@@ -100,6 +100,14 @@ export function candidate(species,row,model,stage,id=species.id){
 
 export const bossAdvantage={'백신':'데이터','바이러스':'백신','데이터':'바이러스'};
 
+// 일반체 육성 후보로 사용자가 지정한 종류 ID.
+const easyGrowthIds=new Set([
+  'd181','d083','d235','d279','d058','d094','d126','d174','d250',
+  'd258','d259','d039','d080','d125','d127','d202','d203','d021',
+  'd090','d055','d097','d093','d119','d087','d101','d112','d277'
+]);
+export const easyGrowthLoss=0.03;
+
 export const platinumEnhancement={
   0:{백신:60,데이터:140,바이러스:100},
   10:{백신:70,데이터:170,바이러스:120},
@@ -116,7 +124,7 @@ export function publicCandidates(species,standards,model,stage,combat,boss,enhan
     const counts=attackCounts(mon,combat);
     const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);
     if(entry.attack!==null && entry.role && counts.stageKnown && raidWeight>0){
-      rows.push({...entry,platinum,attributeFactor:platinum?platinumEnhancement[enhancement][boss]/100:2.45,raidWeight,attacks:counts.normal+counts.special,timing:counts.status});
+      rows.push({...entry,platinum,easyGrowth:easyGrowthIds.has(mon.id),attributeFactor:platinum?platinumEnhancement[enhancement][boss]/100:2.45,raidWeight,attacks:counts.normal+counts.special,timing:counts.status});
     }
   }
   return rows;
