@@ -1,14 +1,22 @@
 import {scoreFuture} from './future-engine.js';
-const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5}};
+const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5},mixed:{딜러:4,탱커:1}};
 const mix=id=>Array.from(id).reduce((hash,ch)=>Math.imul(hash^ch.charCodeAt(0),16777619),2166136261)>>>0;
-export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,replacements=false}, progress=()=>{}){
+export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline}, progress=()=>{}){
   const ranked=[], selected=[], roleCounts={};
   const roleLimit=quotas[format];
-  const poolTypes=new Set(candidates.map(entry=>entry.speciesId));
+  if(roleLimit)candidates=candidates.filter(entry=>entry.role in roleLimit);
+  if(required){
+    selected.push(required);
+    roleCounts[required.role]=1;
+    candidates=candidates.filter(entry=>entry.id!==required.id);
+  }
+  let threshold=Infinity;
+  const poolTypes=new Set([...selected,...candidates].map(entry=>entry.speciesId));
   effects=effects.filter(effect=>effect.kind==='percent'&&Object.keys(effect.required).every(id=>poolTypes.has(id)));
   let scanned=0, valid=0, visited=0, approximate=false;
-  const possible=n=>n<5?0:n*(n-1)*(n-2)*(n-3)*(n-4)/120;
-  const upper=possible(candidates.length);
+  const remaining=5-selected.length;
+  const upper=candidates.length<remaining?0:Array.from({length:remaining},(_,i)=>i)
+    .reduce((count,i)=>count*(candidates.length-i)/(i+1),1);
   // Keep every eligible candidate. Reorder large sets to spread the bounded enumeration across species.
   if(upper>budget){
     candidates=candidates.slice().sort((a,b)=>mix(a.speciesId)-mix(b.speciesId));
@@ -20,9 +28,15 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
       if(scanned>=budget){approximate=true;return;}
       scanned++;
       if(scanned%500===0)progress({scanned,valid,upper});
+      if(reference&&selected.filter(entry=>!reference.has(entry.id)).length<2)return;
       valid++;
       const result=scoreFuture(selected,effects,species,settings);
       if(result.total===null)return;
+      if(required&&baseline!==undefined){
+        const row=result.rows.find(entry=>entry.id===required.id);
+        const slope=row.final*row.raidWeight;
+        if(slope>0)threshold=Math.min(threshold,Math.max(0,(baseline-(result.total-row.raidIndex))/slope));
+      }
       if(ranked.length<limit || result.total>ranked.at(-1).total){
         ranked.push(result);
         ranked.sort((a,b)=>b.total-a.total);
@@ -41,22 +55,5 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
     }
   }
   visit(0);
-  const alternatives=[];
-  if(replacements&&ranked.length){
-    const best=ranked[0];
-    const used=new Set(best.rows.map(entry=>entry.id));
-    for(const incoming of candidates){
-      if(used.has(incoming.id))continue;
-      let swap=null;
-      for(const [i,outgoing] of best.rows.entries()){
-        if(roleLimit&&incoming.role!==outgoing.role)continue;
-        const team=best.rows.map((entry,j)=>j===i?incoming:entry);
-        const {total}=scoreFuture(team,effects,species,settings);
-        if(swap===null||total>swap.total)swap={incoming,outgoing,total};
-      }
-      if(swap)alternatives.push(swap);
-    }
-    alternatives.sort((a,b)=>b.total-a.total);
-  }
-  return {ranked,alternatives,scanned,valid,upper,approximate};
+  return {ranked,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
 }

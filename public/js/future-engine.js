@@ -100,15 +100,23 @@ export function candidate(species,row,model,stage,id=species.id){
 
 export const bossAdvantage={'백신':'데이터','바이러스':'백신','데이터':'바이러스'};
 
-export function publicCandidates(species,standards,model,stage,combat,boss){
+export const platinumEnhancement={
+  0:{백신:60,데이터:140,바이러스:100},
+  10:{백신:70,데이터:170,바이러스:120},
+  15:{백신:80,데이터:195,바이러스:135},
+  20:{백신:95,데이터:245,바이러스:160}
+};
+
+export function publicCandidates(species,standards,model,stage,combat,boss,enhancement=20){
   const rows=[];
   for(const mon of species){
-    if(mon.attribute!==bossAdvantage[boss] || mon.name.includes('(전회)'))continue;
+    const platinum=mon.name==='플래티나워매몬';
+    if((!platinum&&mon.attribute!==bossAdvantage[boss]) || mon.name.includes('(전회)'))continue;
     const entry=candidate(mon,standards.get(mon.id),model,stage);
     const counts=attackCounts(mon,combat);
     const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);
     if(entry.attack!==null && entry.role && counts.stageKnown && raidWeight>0){
-      rows.push({...entry,raidWeight,attacks:counts.normal+counts.special,timing:counts.status});
+      rows.push({...entry,platinum,attributeFactor:platinum?platinumEnhancement[enhancement][boss]/100:2.45,raidWeight,attacks:counts.normal+counts.special,timing:counts.status});
     }
   }
   return rows;
@@ -121,7 +129,7 @@ export function scoreFuture(team,effects,species,settings){
     const multiplier=setMultiplier(applies.filter(effect=>effect.kind==='percent'),settings.stacking);
     const flat=applies.filter(effect=>effect.kind==='flat').reduce((sum,effect)=>sum+effect.value,0);
     const final=member.attack===null?null:member.attack*multiplier;
-    return {...member,multiplier,flat,final,raidIndex:final===null?null:final*(member.raidWeight??1)};
+    return {...member,multiplier,flat,final,raidIndex:final===null?null:final*(member.raidWeight??1)*(member.attributeFactor??1)};
   });
   const total=rows.some(row=>row.final===null)?null:rows.reduce((sum,row)=>sum+row.raidIndex,0);
   if(total!==null&&!Number.isFinite(total)) fail('덱 공격력 범위를 초과했습니다.');

@@ -88,12 +88,8 @@ code {color:#b1f4df; overflow-wrap:anywhere}
 .verification-note {padding:14px 16px; border:1px solid #685733; border-inline-start:4px solid #f0c77b; border-radius:8px; background:#29251e; color:#f5e8ce; line-height:1.55}
 
 .future-candidates {list-style:none; padding:0; margin:0}
-.future-candidate {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto; gap:8px 12px; align-items:end; padding:10px 0; border-bottom:1px solid var(--edge)}
+.future-candidate {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:end; padding:10px 0; border-bottom:1px solid var(--edge)}
 .future-candidate-info {grid-column:1/-1}
-@media (max-width:500px) {
-  .future-candidate {grid-template-columns:minmax(0,1fr) auto}
-  .future-candidate > label:first-child {grid-column:1/-1}
-}
 
 .future-formats {min-inline-size:0; margin:0; padding:0; border:0}
 .future-formats legend {padding:0; margin-bottom:10px; font-weight:700}
@@ -105,3 +101,10 @@ code {color:#b1f4df; overflow-wrap:anywhere}
 .future-format-choice strong,.future-format-choice small {display:block}
 .future-format-choice small {margin-top:2px}
 @media (max-width:700px) {.future-format-grid {grid-template-columns:1fr}}
+
+.boss-comparison {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.boss-comparison > * {min-width:0; overflow-wrap:anywhere}
+.boss-comparison h4 {margin:0 0 4px}
+@media (max-width:600px) {
+  .boss-comparison {grid-template-columns:minmax(0,1fr)}
+}

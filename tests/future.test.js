@@ -113,11 +113,19 @@ test('공용 실측 우선과 메기드라몬 영원20 역산, 보스별 추정 
   close(megidra.origin,15468/39.2);
   for(const [boss,attribute] of Object.entries(bossAdvantage)){
     const candidates=publicCandidates(species,rows,model,'t6',read('combat'),boss);
-    assert.ok(candidates.length>=5 && candidates.every(x=>x.attribute===attribute&&x.attacks>0&&!x.name.includes('(전회)')));
-    const result=searchFuture({candidates,effects:rules,species:kinds,settings,format:'clan',limit:1,replacements:true,budget:1000000});
+    assert.ok(candidates.length>=5 && candidates.every(x=>(x.attribute===attribute||x.platinum)&&x.attacks>0&&!x.name.includes('(전회)')));
+    const result=searchFuture({candidates,effects:rules,species:kinds,settings,format:'clan',limit:1,budget:1000000});
     assert.equal(result.approximate,false);
     const top=result.ranked[0];
-    close(top.total,top.rows.reduce((sum,row)=>sum+row.final*row.raidWeight,0));
-    assert.ok(result.alternatives.length>0 && result.alternatives.every(x=>x.outgoing.role===x.incoming.role&&x.total<=top.total));
+    close(top.total,top.rows.reduce((sum,row)=>sum+row.final*row.raidWeight*row.attributeFactor,0));
+    const platinum=candidates.find(x=>x.platinum);
+    assert.equal(publicCandidates(species,rows,model,'t6',read('combat'),boss,10).find(x=>x.platinum).attributeFactor,
+      {백신:0.7,데이터:1.7,바이러스:1.2}[boss]);
+    const reference=new Set(top.rows.map(x=>x.id));
+    const options={candidates,effects:rules,species:kinds,settings,format:'clan',limit:1,budget:1000000};
+    const exchange=searchFuture({...options,reference}).ranked[0];
+    assert.ok(exchange.rows.filter(x=>!reference.has(x.id)).length>=2 && exchange.total<=top.total);
+    const forced=searchFuture({...options,required:platinum,baseline:top.total});
+    assert.ok(forced.ranked[0].rows.some(x=>x.platinum) && forced.threshold>=0);
   }
 });

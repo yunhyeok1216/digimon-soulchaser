@@ -201,11 +201,9 @@ try {
     await input.fill(mon.name);
     await input.press('Tab');
   }
-  await page.getByLabel('일괄 목표 육성').selectOption('t4');
-  await page.getByRole('button',{name:'전체 적용',exact:true}).click();
-  assert.equal(await page.getByLabel('목표 육성 6',{exact:true}).inputValue(),'t4');
+  assert.equal(await page.getByLabel(/목표 육성/).count(),0);
   await page.reload();
-  assert.equal(await page.getByLabel('목표 육성 6',{exact:true}).inputValue(),'t4');
+  assert.equal(await page.getByLabel('디지몬 후보 6',{exact:true}).inputValue(),records[5].name);
   await page.getByRole('radio',{name:'일반 레이드 딜러 5',exact:true}).check();
   const raidChoices=page.getByRole('group',{name:'레이드 유형'});
   for(const width of [390,1440]){
@@ -242,11 +240,21 @@ try {
   useFixture=false;
   const actual=await browser.newPage({viewport:{width:390,height:844}});
   await actual.goto(origin+'/raid/#future');
+  await actual.getByLabel('플래티나워매몬 속성 강화').selectOption('10');
   await actual.getByRole('button',{name:'보스별 추천 덱 찾기'}).click();
-  await actual.getByRole('heading',{name:'백신 보스 · 데이터종'}).waitFor();
-  await actual.getByRole('heading',{name:'바이러스 보스 · 백신종'}).waitFor();
-  await actual.getByRole('heading',{name:'데이터 보스 · 바이러스종'}).waitFor();
-  assert.equal(await actual.getByText(/교환 가능한 디지몬/).count(),3);
+  for(const boss of ['백신','바이러스','데이터']){
+    await actual.getByRole('heading',{name:boss+' 기본 레이드'}).waitFor({timeout:60000});
+    await actual.getByRole('heading',{name:boss+' 클랜 레이드'}).waitFor();
+  }
+  assert.equal(await actual.getByText('교환 가능한 덱 · 2자리 이상',{exact:true}).count(),6);
+  assert.equal(await actual.getByText(/교체 기준 약/).count(),6);
+  assert.equal(await actual.getByText(/현재 배율 70%/).count(),2);
+  for(const width of [390,1440]){
+    await actual.setViewportSize({width,height:844});
+    const [basic,clan]=await actual.locator('.boss-comparison').first().locator(':scope > section').evaluateAll(cards=>
+      cards.map(card=>({x:card.offsetLeft,y:card.offsetTop})));
+    assert.ok(width===390?clan.y>basic.y:clan.x>basic.x&&clan.y===basic.y);
+  }
   const personal=actual.getByLabel('디지몬 후보 1',{exact:true});
   await personal.fill('아구몬(전회)');
   await personal.press('Tab');
