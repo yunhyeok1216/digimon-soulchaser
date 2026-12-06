@@ -82,14 +82,19 @@ test('등록된 배치효과 207개는 조건을 채운 편성에서 모두 발�
   }
 });
 
-test('알파몬 조합 효과 15%는 두 알파몬에게 적용된다',()=>{
+test('알파몬 동시 편성 효과 10%는 파티 전체에 적용된다',()=>{
   const state=team(['알파몬','알파몬:왕룡검','아구몬']);
   const pair=rule('r100');
-  assert.equal(pair.value,15);
+  assert.equal(pair.value,10)
+  assert.equal(pair.targets,null);
   const isolated={...data,effects:[pair]};
   const active=result(state,scenarios[0],isolated);
   assert.equal(active.active[0].id,'r100');
-  assert.deepEqual(active.rows.map(row=>row.set),[1.15,1.15,1]);
+  assert.deepEqual(active.rows.map(row=>row.set),[1.1,1.1,1.1]);
+  for(const name of ['알파몬','알파몬:왕룡검']){
+    const standalone=data.effects.find(effect=>Object.keys(effect.required).length===1&&effect.required[species(name).id]);
+    assert.equal(standalone.value,15);
+  }
   state.decks.a[1]=null;
   assert.ok(!result(state).active.some(effect=>effect.id==='r100'));
 });

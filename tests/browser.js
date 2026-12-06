@@ -173,15 +173,15 @@ try {
   await page.getByLabel('덱 슬롯 1',{exact:true}).selectOption({label:'알파몬 · 공격 100'});
   await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption({label:'알파몬:왕룡검 · 공격 100'});
   await page.getByLabel('덱 슬롯 3',{exact:true}).selectOption(values[0]);
-  const alphaEffect='알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가';
+  const alphaEffect='알파몬, 알파몬:왕룡검 10%';
   const alphaEntry=effectList.getByRole('listitem').filter({hasText:alphaEffect});
-  await alphaEntry.getByText('적용 대상 · 알파몬, 알파몬:왕룡검',{exact:true}).waitFor();
+  await alphaEntry.getByText('적용 대상 · 파티 전체',{exact:true}).waitFor();
   assert.equal(await alphaEntry.count(),1);
   await effectList.getByText('적용 대상 · 파티 전체',{exact:true}).first().waitFor();
   assert.equal(await attackTable.getByText(alphaEffect,{exact:true}).count(),0);
   for (const name of ['알파몬','알파몬:왕룡검']) {
     const row=attackTable.getByRole('row').filter({has:page.getByRole('rowheader',{name,exact:true})});
-    assert.equal(await row.locator('td .expected-value').first().innerText(),'870,000,000,000,435');
+    assert.equal(await row.locator('td .expected-value').first().innerText(),'840,000,000,000,420');
   }
   await page.getByLabel('덱 슬롯 2',{exact:true}).selectOption('');
   await alphaEntry.waitFor({state:'detached'});

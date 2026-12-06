@@ -2065,23 +2065,20 @@
   },
   {
     "id": "r100",
-    "name": "알파몬 · 알파몬:왕룡검 함께 배치 시 두 디지몬 데미지 15% 증가",
+    "name": "알파몬, 알파몬:왕룡검 10%",
     "required": {
       "d155": 1,
       "d156": 1
     },
-    "targets": [
-      "d155",
-      "d156"
-    ],
+    "targets": null,
     "kind": "percent",
-    "value": 15,
+    "value": 10,
     "stacking": "settings",
     "status": "verified",
-    "patch": "2026.12.06.6",
-    "issue": null,
+    "patch": "2026.12.06.7",
+    "issue": "프리셋 공통 주석에 따라 파티 전체 적용",
     "defaultEnabled": true,
-    "source": "사용자 정정 / HWPX"
+    "source": "사용자 제공 세트효과 프리셋"
   },
   {
     "id": "r084",
