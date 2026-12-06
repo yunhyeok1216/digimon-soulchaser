@@ -266,6 +266,13 @@ try {
   await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
   await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
   assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);
+  const deckSearch=actual.getByRole('searchbox',{name:'대안 결과에서 디지몬 찾기'});
+  await deckSearch.fill('오메가몬 alter-s');
+  await actual.locator('summary').getByText(/^오메가몬alter-S 포함 최강 덱/).waitFor();
+  await deckSearch.fill('없는 디지몬');
+  await actual.getByText('순위 덱 0개 · 디지몬별 최강 덱 0개',{exact:true}).waitFor();
+  await deckSearch.fill('');
+  assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);
   await actual.getByText('디지몬별 포함 최강 덱',{exact:true}).click();
   await actual.locator('summary').getByText(/^오메가몬alter-S · .*유지/).waitFor();
   const personal=actual.getByLabel('디지몬 후보 1',{exact:true});

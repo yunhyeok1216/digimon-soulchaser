@@ -11,7 +11,7 @@ export function futurePage(data,getRaid,render){
   let model, standards, candidates, stageList, ready, problem, message='', worker, progress, result;
   const comparisonStage='s0';
   const platinumPercent={...platinumEnhancement[20]};
-  let diversityResult;
+  let diversityResult,deckQuery='';
   const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:'',exclude:''};
   let gearCrit=false,format='clan',stacking,publicResults,runType;
   const refresh=()=>{if(location.hash==='#future')render();};
@@ -225,6 +225,29 @@ export function futurePage(data,getRaid,render){
       el('p',{},'새로 편성 · '+(team.rows.filter(mon=>!reference.has(mon.speciesId)).map(mon=>mon.name).join(', ')||'없음')),
       el('details',{},el('summary',{},'발동 배치효과'),team.active.length?
         el('ul',{},team.active.map(effect=>el('li',{},effect.name))):el('p',{},'발동 효과 없음')));
+    function findDecks(){
+      const results=el('div',{className:'stack'});
+      const normalized=value=>value.normalize('NFKC').toLowerCase().replace(/[\s:·_-]/g,'');
+      const speciesDecks=diversityResult.bySpecies.slice().sort(([a],[b])=>kinds.get(a).name.localeCompare(kinds.get(b).name,'ko'));
+      function show(){
+        const query=normalized(deckQuery.trim());
+        const matching=new Set(query?catalog.filter(mon=>[mon.name,...mon.aliases]
+          .some(name=>normalized(name).includes(query))).map(mon=>mon.id):[]);
+        const ranked=diversityResult.ranked.map((team,index)=>({team,index}))
+          .filter(({team})=>!query||team.rows.some(mon=>matching.has(mon.speciesId)));
+        const bestMatches=query?speciesDecks.filter(([id])=>matching.has(id)):[];
+        results.replaceChildren(
+          ...(query?[el('p',{role:'status'},'순위 덱 '+n(ranked.length)+'개 · 디지몬별 최강 덱 '+n(bestMatches.length)+'개')]:[]),
+          ...bestMatches.map(([id,team])=>card(team,kinds.get(id).name+' 포함 최강 덱')),
+          ...(ranked.length?ranked.map(({team,index})=>card(team,(index+1)+'위 대안')):
+            [el('p',{},query?'순위 목록에 일치하는 덱이 없습니다.':'조건을 만족하는 대안 덱이 없습니다.')]));
+      }
+      show();
+      return el('div',{className:'stack'},
+        field('대안 결과에서 디지몬 찾기',el('input',{type:'search',value:deckQuery,placeholder:'예: 알파몬',
+          oninput:event=>{deckQuery=event.target.value;show();}})),
+        results);
+    }
     return section(el('h2',{},'다양한 대안 덱 순위'),
       el('div',{className:'fields'},
         field('대안 탐색 보스',select(Object.keys(bossAdvantage).map(boss=>[boss,boss]),diversity.boss,value=>set('boss',value))),
@@ -246,8 +269,7 @@ export function futurePage(data,getRaid,render){
       diversityResult?(baseline?[
         el('p',{},'비교 기준 최강 덱 · '+n(baseline.total)+' · '+n(diversityResult.scanned)+'조합 검사'),
         publicTeam(baseline),
-        diversityResult.ranked.length?diversityResult.ranked.map((team,index)=>card(team,(index+1)+'위 대안')):
-          el('p',{},'조건을 만족하는 대안 덱이 없습니다.'),
+        findDecks(),
         el('details',{},el('summary',{},'단일체 수량별 최강 덱'),diversityResult.byCount.map((team,count)=>
           team?card(team,count===5?'일반체 전용':'단일체 '+(5-count)+'마리'):null)),
         el('details',{},el('summary',{},'디지몬별 포함 최강 덱'),
