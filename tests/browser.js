@@ -249,12 +249,9 @@ try {
     await actual.getByRole('heading',{name:boss+' 클랜 레이드'}).waitFor();
   }
   assert.equal(await actual.getByText(/플래티나워매몬 현재 .*교체 기준/).count(),3);
-  assert.equal(await actual.getByText(/알파몬 조합/).count(),2);
   for(const card of await actual.locator('.boss-comparison > section:first-child').all()){
     assert.equal(await card.getByText('플래티나워매몬',{exact:true}).count(),0);
   }
-  assert.equal(await actual.getByText(/오메가몬 alter-S 포함/).count(),1);
-  assert.ok(await actual.getByText(/벨페몬 대신/).count()>0);
   assert.equal(await actual.getByText(/플래티나워매몬 현재 70%/).count(),1);
   for(const width of [390,1440]){
     await actual.setViewportSize({width,height:844});
@@ -268,7 +265,11 @@ try {
   await vaccineRaid.getByText('공격 기여도가 같은 디지몬',{exact:true}).waitFor();
   await vaccineRaid.getByText(/^(?=.*샤우트몬X7슈페리올모드)(?=.*파피몬-우정의유대-).*=/).waitFor();
   assert.equal(await vaccineRaid.getByText(/한 자리 교체|제외 .*추가/).count(),0);
-  await vaccineRaid.locator('summary').getByText(/겹치는 디지몬 없는 대체 덱 · .*% 낮음/).waitFor();
+  for(const card of await actual.locator('.boss-comparison > section').all()){
+    await card.getByText('대안 덱 · 공격력순',{exact:true}).waitFor();
+    await card.getByText(/^대체 1 · /).waitFor();
+  }
+  assert.equal(await actual.getByText(/오메가몬 조합|알파몬 조합|벨페몬 대신/).count(),0);
   await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
   await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
   assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);

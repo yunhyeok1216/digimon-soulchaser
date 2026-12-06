@@ -180,16 +180,21 @@ export function futurePage(data,getRaid,render){
   }
   function publicFormat(boss,entry){
     const basic=entry.format==='raid';
-    const {best,ties,platinum,threshold,exchange,exchangeTies,easy,featured,rageSwap}=entry;
-    const rage=featured.find(item=>item.label==='벨페몬:레이지모드 포함')?.team;
+    const {best,ties,next,platinum,threshold,exchange,exchangeTies,easy}=entry;
+    const seen=new Set();
     const alternatives=[
-      ...featured,
-      ...rageSwap.map(team=>({label:'벨페몬 대신 '+team.incoming.name,team,reference:rage})),
-      {label:'플래티나워매몬 편성',team:platinum},
-      {label:'일반체를 더 넣은 대안',team:easy,ordinary:true},
-      {label:'겹치는 디지몬 없는 대체 덱',team:exchange},
-      ...exchangeTies.map(team=>({label:'비중복 대체 덱 동점',team}))
-    ].filter(item=>item.team).sort((a,b)=>b.team.total-a.team.total);
+      {team:platinum},
+      {team:easy,ordinary:true},
+      {team:exchange},
+      ...exchangeTies.map(team=>({team})),
+      ...next.map(team=>({team}))
+    ].filter(({team})=>{
+      if(!team)return false;
+      const key=team.rows.map(mon=>mon.id).sort().join(',');
+      if(seen.has(key))return false;
+      seen.add(key);
+      return true;
+    }).sort((a,b)=>b.team.total-a.team.total);
     const relatedRows=[...new Map([best,...ties].filter(Boolean).flatMap(team=>team.rows)
       .map(mon=>[mon.id,mon])).values()].sort((a,b)=>b.raidIndex-a.raidIndex);
     const equalGroups=[];
@@ -200,9 +205,8 @@ export function futurePage(data,getRaid,render){
     }
     const equalNames=equalGroups.filter(group=>group.length>1);
     const namesOnly=group=>group.map(mon=>mon.name).join(' = ');
-    const card=({label,team,ordinary,reference})=>el('details',{open:true},
-      el('summary',{},label+' · '+percentChange(team.total,(reference??best).total)),
-      publicTeam(team,ordinary));
+    const card=({team,ordinary},index)=>el('div',{className:'boss-alternative'},
+      el('strong',{},'대체 '+(index+1)+' · '+percentChange(team.total,best.total)),publicTeam(team,ordinary));
     return section(el('h4',{},boss+' '+(basic?'기본 레이드':'클랜 레이드')),
       el('small',{},basic?'딜러 5':'딜러 3 · 탱커 1 · 힐러 1'),
       entry.approximate?el('p',{},'근사 탐색 결과'):null,
@@ -211,9 +215,8 @@ export function futurePage(data,getRaid,render){
       equalNames.length?el('div',{},el('strong',{},'공격 기여도가 같은 디지몬'),
         equalNames.map(group=>el('p',{},namesOnly(group)))):null,
       best&&alternatives.length?el('div',{className:'stack'},el('strong',{},'대안 덱 · 공격력순'),
-        alternatives.map(card)):null,
-      threshold==null?null:el('small',{},'플래티나워매몬 현재 '+n(platinumPercent[boss])+'% · 교체 기준 약 '+n(threshold*100)+'%'),
-      best&&!easy?el('small',{},'3% 이내에서 일반체 수를 늘릴 수 있는 편성이 없습니다.'):null);
+        alternatives.map(card)):el('p',{},'대체 덱 없음'),
+      threshold==null?null:el('small',{},'플래티나워매몬 현재 '+n(platinumPercent[boss])+'% · 교체 기준 약 '+n(threshold*100)+'%'));
   }
   function diversitySection(){
     const set=(key,value)=>{diversity[key]=value;diversityResult=null;};
@@ -227,10 +230,7 @@ export function futurePage(data,getRaid,render){
     const baseline=diversityResult?.baseline;
     const card=(team,label)=>el('details',{},
       el('summary',{},label+' · '+percentChange(team.total,baseline.total)),
-      publicTeam(team),
-      el('p',{},'일반체 '+team.rows.filter(mon=>mon.easyGrowth).length+' · 단일체 '+team.rows.filter(mon=>!mon.easyGrowth).length),
-      el('details',{},el('summary',{},'발동 배치효과'),team.active.length?
-        el('ul',{},team.active.map(effect=>el('li',{},effect.name))):el('p',{},'발동 효과 없음')));
+      publicTeam(team,true));
     function findDecks(){
       const results=el('div',{className:'stack'});
       const normalized=value=>value.normalize('NFKC').toLowerCase().replace(/[\s:·_-]/g,'');
