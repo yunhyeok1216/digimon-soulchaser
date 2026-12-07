@@ -211,10 +211,13 @@ test('황금무사몬·쿼츠몬·아폴로몬 다크니스 모드는 장비 6�
   const mixed=publicCandidates(species,standards,model,'s0',combat,'데이터',245,true,true);
   assert.equal(normal.some(mon=>mon.speciesId==='d270'),false);
   assert.equal(mixed.some(mon=>mon.speciesId==='d114'),false);
-  for(const id of ['d270','d277','d278']){
+  for(const id of ['d027','d082','d270','d277','d278']){
     const entry=mixed.find(mon=>mon.speciesId===id);
     close(entry.critFactor,gearCritMultiplier(true,true));
   }
   assert.equal(mixed.find(mon=>mon.speciesId==='d270').attributeFactor,1);
-  assert.equal(mixed.find(mon=>mon.speciesId==='d238').critFactor,1);
+  for(const id of ['d238','d269','d064','d067','d051','d108','d117','d143','d192','d236']){
+    assert.equal(mixed.find(mon=>mon.speciesId===id).critFactor,1);
+  }
+  assert.equal(species.find(mon=>mon.id==='d114').gearSet,'none');
 });

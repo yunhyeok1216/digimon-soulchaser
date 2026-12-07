@@ -137,7 +137,7 @@ export function publicCandidates(species,standards,model,stage,combat,boss,plati
     const counts=attackCounts(mon,combat);
     const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);
     if(entry.attack!==null && entry.base.status!=='pending' && entry.role && counts.stageKnown && raidWeight>0){
-      rows.push({...entry,platinum,easyGrowth:easyGrowthIds.has(mon.id),attributeFactor:platinum?platinumPercent/100:mon.attribute===bossAdvantage[boss]?2.45:1,raidWeight,critFactor:gearCritMultiplier(critGearIds.has(mon.id),gearCrit),attacks:counts.normal+counts.special,timing:counts.status});
+      rows.push({...entry,platinum,easyGrowth:easyGrowthIds.has(mon.id),attributeFactor:platinum?platinumPercent/100:mon.attribute===bossAdvantage[boss]?2.45:1,raidWeight,critFactor:gearCritMultiplier(mon.gearSet ? mon.gearSet==='critical' : critGearIds.has(mon.id),gearCrit),attacks:counts.normal+counts.special,timing:counts.status});
     }
   }
   return rows;

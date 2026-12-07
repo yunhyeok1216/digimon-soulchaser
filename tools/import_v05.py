@@ -51,7 +51,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.07.3'
+database_version = '2026.12.07.4'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -100,7 +100,15 @@ for name, attribute, stage in [
 ]:
     for form in (name, f'{name}(전회)'):
         species[form].update(attribute=attribute, stage=stage, status='verified',
-                             patch=database_version, source='사용자 확인 · 기본형과 전회형 동일 적용')
+                             patch='2026.12.07.3', source='사용자 확인 · 기본형과 전회형 동일 적용')
+for gear_set, names in {
+    'critical': ('메르크리몬', '네오묘티스몬:다크네스 모드1'),
+    'damageReduction': ('에이션트볼케몬', '플래티나워매몬'),
+    'none': ('루체몬', '루체몬:폴다운모드', '레베몬', '볼프몬', '블리자몬',
+             '블리츠몬', '아그니몬', '챠크몬', '페어리몬'),
+}.items():
+    for name in names:
+        species[name]['gearSet'] = gear_set
 for wrong, correct in fixes.items():
     for name, record in species.items():
         if correct in name:

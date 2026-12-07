@@ -379,7 +379,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "critical"
   },
   {
     "id": "d028",
@@ -715,7 +716,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d052",
@@ -897,7 +899,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d065",
@@ -943,7 +946,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d068",
@@ -1157,7 +1161,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "critical"
   },
   {
     "id": "d083",
@@ -1521,7 +1526,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d109",
@@ -1605,7 +1611,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d115",
@@ -1647,7 +1654,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d118",
@@ -2011,7 +2019,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d144",
@@ -2701,7 +2710,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d193",
@@ -3319,7 +3329,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "none"
   },
   {
     "id": "d237",
@@ -3347,7 +3358,8 @@
     "special": null,
     "patch": "2026.12.06.1",
     "status": "source",
-    "source": "HWPX / v0.5"
+    "source": "HWPX / v0.5",
+    "gearSet": "damageReduction"
   },
   {
     "id": "d239",
@@ -3757,7 +3769,8 @@
     "special": null,
     "patch": "2026.12.06.2",
     "status": "pending",
-    "source": "사용자 요청"
+    "source": "사용자 요청",
+    "gearSet": "damageReduction"
   },
   {
     "id": "d270",
