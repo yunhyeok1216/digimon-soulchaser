@@ -3880,14 +3880,14 @@
       "아폴로몬:다크니스모드"
     ],
     "attribute": "바이러스",
-    "stage": null,
+    "stage": "초궁극체",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.2",
-    "status": "pending",
-    "source": "사용자 요청. 성장단계 확인 대기"
+    "patch": "2026.12.07.1",
+    "status": "verified",
+    "source": "사용자 확인 · 바이러스종 초궁극체"
   },
   {
     "id": "d279",

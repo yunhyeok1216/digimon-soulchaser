@@ -51,7 +51,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.06.9'
+database_version = '2026.12.07.1'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -81,11 +81,12 @@ provided_attributes = {
 user_patch = '2026.12.06.2'
 dark_apollo = '아폴로몬:다크니스 모드'
 if dark_apollo not in species:
-    add(dark_apollo, source='사용자 요청. 성장단계 확인 대기')
+    add(dark_apollo, stage='초궁극체', status='verified', source='사용자 확인 · 바이러스종 초궁극체')
 species[dark_apollo]['aliases'].append('아폴로몬:다크니스모드')
 for name, attribute in provided_attributes.items():
     if species[name]['attribute'] != attribute:
         species[name].update(attribute=attribute, patch=user_patch)
+species[dark_apollo]['patch'] = database_version
 for wrong, correct in fixes.items():
     for name, record in species.items():
         if correct in name:
@@ -140,7 +141,7 @@ for raw in seed['rules']:
         required={species[name]['id']: count for name,count in needs.items()},
         targets=[species[name]['id'] for name in targets] if targets else None,
         kind=raw['kind'], value=10 if raw['id']==100 else raw['value'], stacking='settings' if raw['kind']=='percent' else 'add',
-        status=status, patch={26:database_version,27:correction_patch,130:'2026.12.06.8',100:'2026.12.06.7'}.get(raw['id'],'2026.12.06.8' if issue and issue.startswith('프리셋의 계열') else version), issue=issue, defaultEnabled=True,
+        status=status, patch={26:'2026.12.06.9',27:correction_patch,130:'2026.12.06.8',100:'2026.12.06.7'}.get(raw['id'],'2026.12.06.8' if issue and issue.startswith('프리셋의 계열') else version), issue=issue, defaultEnabled=True,
         source='사용자 제공 세트효과 프리셋' if raw['id']==100 else ('사용자 정정 / HWPX' if status=='verified' else 'HWPX / v0.5')))
 
 def effect(name, required, kind, value, targets=None):

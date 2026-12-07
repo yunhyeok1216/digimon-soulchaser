@@ -176,3 +176,16 @@ test('최강 덱 탐색은 같은 점수의 서로 다른 편성을 모두 기�
   assert.equal(result.ties.length,6);
   assert.ok(result.ties.every(team=>team.total===500));
 });
+
+test('태초 공격력 501로 제공된 17종 모두 해당 보스의 공용 후보에 들어간다',()=>{
+  const standards=new Map(read('standard-attack').records.map(row=>[row.speciesId,row]));
+  const combat=read('combat');
+  const supplied=new Set(['d027','d066','d092','d096','d103','d121','d142','d156','d172',
+    'd173','d176','d191','d205','d228','d257','d260','d278']);
+  const eligible=Object.keys(bossAdvantage).flatMap(boss=>publicCandidates(species,standards,model,'s0',combat,boss));
+  assert.deepEqual(new Set(eligible.filter(row=>row.base.origin===501&&row.base.method==='direct')
+    .map(row=>row.speciesId)),supplied);
+  const apollo=eligible.find(row=>row.speciesId==='d278');
+  assert.equal(apollo.role,'딜러');
+  assert.equal(apollo.attacks,combat.stages.초궁극체.maxActions);
+});

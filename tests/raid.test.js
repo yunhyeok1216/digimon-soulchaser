@@ -38,7 +38,8 @@ test('추가 디지몬의 속성과 다크니스 모드의 별도 배치 효과'
   for (const [name,attribute] of Object.entries(attributes)) assert.equal(species(name).attribute,attribute);
   const state=team(['아폴로몬:다크니스 모드','아구몬']);
   assert.equal(result(state).rows[1].set,1.15);
-  assert.equal(result(state).total,null);
+  assert.equal(species('아폴로몬:다크니스 모드').stage,'초궁극체');
+  assert.ok(Number.isFinite(result(state).total));
   assert.ok(!result(team(['아폴로몬','아구몬'])).active.some(effect=>effect.id==='r208'));
 });
 
