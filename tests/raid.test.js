@@ -27,6 +27,7 @@ const memory=()=>{
 test('참조 무결성과 초기 데이터 수량',()=>{
   validateData(data);
   assert.equal(data.species.length,277);
+  assert.ok(data.species.every(mon=>mon.stage&&mon.attribute));
   assert.equal(data.effects.length,208);
   assert.equal(data.effects.filter(r=>r.required[species('플래티나워매몬').id]&&r.value===10).length,1);
   assert.throws(()=>validateData({...data,effects:[{...rule('r046'),required:{bad:1}}]}),/참조/);
@@ -44,8 +45,14 @@ test('추가 디지몬의 속성과 다크니스 모드의 별도 배치 효과'
 });
 
 test('가지몬 계열 속성, 츄몬 효과 정정, 래피드몬과 메탈시드라몬의 별도 조건',()=>{
-  for (const [name,attribute] of Object.entries({'가지몬':'바이러스','머슈몬':'바이러스','호크몬':'프리'})) {
-    for (const form of [name,name+'(전회)']) assert.equal(species(form).attribute,attribute);
+  for (const [name,attribute,stage] of [
+    ['가지몬','바이러스','성장기'],['머슈몬','바이러스','성장기'],['호크몬','프리','성장기'],
+    ['코테몬','데이터','성장기'],['무사몬','바이러스','성숙기'],['아수라몬','백신','완전체']
+  ]) {
+    for(const form of [name,name+'(전회)']){
+      assert.equal(species(form).attribute,attribute);
+      assert.equal(species(form).stage,stage);
+    }
   }
   assert.equal(species('스타몬(전회)'),undefined);
   assert.deepEqual(rule('r026').required,{[species('스카몬(전회)').id]:1});
@@ -296,8 +303,9 @@ test('A/B 차이, 효과 변화, 계정 설정과 개체 업데이트',()=>{
 test('성장단계 정보를 모르면 불완전한 덱 합계와 증감률을 보류한다',()=>{
   const state=team(['아구몬','가지몬']);
   state.decks.b=normalizeSlots([state.decks.a[0]]);
+  const incomplete={...data,species:data.species.map(mon=>mon.name==='가지몬'?{...mon,stage:null}:mon)};
   for (const mode of scenarios) {
-    const a=result(state,mode), b=result(state,mode,data,'b');
+    const a=result(state,mode,incomplete), b=result(state,mode,incomplete,'b');
     assert.ok(a.rows[0].index>0);
     assert.ok(a.rows[1].attack>0);
     assert.equal(a.rows[1].index,null);

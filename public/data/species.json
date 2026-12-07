@@ -3666,84 +3666,84 @@
     "name": "가지몬",
     "aliases": [],
     "attribute": "바이러스",
-    "stage": null,
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.3",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d262",
     "name": "가지몬(전회)",
     "aliases": [],
     "attribute": "바이러스",
-    "stage": null,
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.3",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d263",
     "name": "머슈몬",
     "aliases": [],
     "attribute": "바이러스",
-    "stage": null,
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.3",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d264",
     "name": "머슈몬(전회)",
     "aliases": [],
     "attribute": "바이러스",
-    "stage": null,
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.3",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d265",
     "name": "호크몬",
     "aliases": [],
     "attribute": "프리",
-    "stage": null,
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.3",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d266",
     "name": "호크몬(전회)",
     "aliases": [],
     "attribute": "프리",
-    "stage": null,
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.3",
-    "status": "pending",
-    "source": "HWPX 세트효과 목록 / 사용자 속성 확인. 성장단계 확인 대기"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d269",
@@ -3778,84 +3778,84 @@
     "name": "코테몬",
     "aliases": [],
     "attribute": "데이터",
-    "stage": null,
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.2",
-    "status": "pending",
-    "source": "사용자 요청"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d272",
     "name": "코테몬(전회)",
     "aliases": [],
-    "attribute": null,
-    "stage": null,
+    "attribute": "데이터",
+    "stage": "성장기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
-    "status": "pending",
-    "source": "사용자 요청"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d273",
     "name": "무사몬(전회)",
     "aliases": [],
-    "attribute": null,
-    "stage": null,
+    "attribute": "바이러스",
+    "stage": "성숙기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
-    "status": "pending",
-    "source": "사용자 요청"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d274",
     "name": "아수라몬(전회)",
     "aliases": [],
-    "attribute": null,
-    "stage": null,
+    "attribute": "백신",
+    "stage": "완전체",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.1",
-    "status": "pending",
-    "source": "사용자 요청"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d275",
     "name": "무사몬",
     "aliases": [],
     "attribute": "바이러스",
-    "stage": null,
+    "stage": "성숙기",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.2",
-    "status": "pending",
-    "source": "사용자 요청"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d276",
     "name": "아수라몬",
     "aliases": [],
     "attribute": "백신",
-    "stage": null,
+    "stage": "완전체",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.2",
-    "status": "pending",
-    "source": "사용자 요청"
+    "patch": "2026.12.07.3",
+    "status": "verified",
+    "source": "사용자 확인 · 기본형과 전회형 동일 적용"
   },
   {
     "id": "d277",

@@ -51,7 +51,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.07.2'
+database_version = '2026.12.07.3'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -91,8 +91,16 @@ if '헤라클레스캅테리몬' not in species:
     add('헤라클레스캅테리몬', attribute='백신', source='사용자 제공 육성 상태 HWPX')
 for name in ('황금무사몬', '헤라클레스캅테리몬'):
     record = species[name]
-    record.update(stage='궁극체', status='verified', patch=database_version,
+    record.update(stage='궁극체', status='verified', patch='2026.12.07.2',
                   source=record['source'] + ' · 성장단계 사용자 확인')
+for name, attribute, stage in [
+    ('가지몬','바이러스','성장기'), ('머슈몬','바이러스','성장기'),
+    ('코테몬','데이터','성장기'), ('호크몬','프리','성장기'),
+    ('무사몬','바이러스','성숙기'), ('아수라몬','백신','완전체'),
+]:
+    for form in (name, f'{name}(전회)'):
+        species[form].update(attribute=attribute, stage=stage, status='verified',
+                             patch=database_version, source='사용자 확인 · 기본형과 전회형 동일 적용')
 for wrong, correct in fixes.items():
     for name, record in species.items():
         if correct in name:
