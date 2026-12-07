@@ -51,7 +51,7 @@ print('HWPX only species:', sorted(source_species.keys() - {clean(row['name']) f
 
 version = '2026.12.06.1'
 correction_patch = '2026.12.06.3'
-database_version = '2026.12.07.1'
+database_version = '2026.12.07.2'
 species = {}
 def add(name, attribute=None, stage=None, status='pending', source='사용자 요청'):
     number = len(species) + 1
@@ -86,7 +86,13 @@ species[dark_apollo]['aliases'].append('아폴로몬:다크니스모드')
 for name, attribute in provided_attributes.items():
     if species[name]['attribute'] != attribute:
         species[name].update(attribute=attribute, patch=user_patch)
-species[dark_apollo]['patch'] = database_version
+species[dark_apollo]['patch'] = '2026.12.07.1'
+if '헤라클레스캅테리몬' not in species:
+    add('헤라클레스캅테리몬', attribute='백신', source='사용자 제공 육성 상태 HWPX')
+for name in ('황금무사몬', '헤라클레스캅테리몬'):
+    record = species[name]
+    record.update(stage='궁극체', status='verified', patch=database_version,
+                  source=record['source'] + ' · 성장단계 사용자 확인')
 for wrong, correct in fixes.items():
     for name, record in species.items():
         if correct in name:

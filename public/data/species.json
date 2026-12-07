@@ -3864,14 +3864,14 @@
       "황금무사면"
     ],
     "attribute": "바이러스",
-    "stage": null,
+    "stage": "궁극체",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.2",
-    "status": "pending",
-    "source": "사용자 요청"
+    "patch": "2026.12.07.2",
+    "status": "verified",
+    "source": "사용자 요청 · 성장단계 사용자 확인"
   },
   {
     "id": "d278",
@@ -3894,13 +3894,13 @@
     "name": "헤라클레스캅테리몬",
     "aliases": [],
     "attribute": "백신",
-    "stage": null,
+    "stage": "궁극체",
     "hits": [
       1
     ],
     "special": null,
-    "patch": "2026.12.06.6",
-    "status": "pending",
-    "source": "사용자 제공 육성 상태 HWPX. 성장단계·공격시간 미확인"
+    "patch": "2026.12.07.2",
+    "status": "verified",
+    "source": "사용자 제공 육성 상태 HWPX · 성장단계 사용자 확인"
   }
 ]

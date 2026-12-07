@@ -189,3 +189,17 @@ test('태초 공격력 501로 제공된 17종 모두 해당 보스의 공용 후
   assert.equal(apollo.role,'딜러');
   assert.equal(apollo.attacks,combat.stages.초궁극체.maxActions);
 });
+
+test('궁극체로 확인된 황금무사몬과 헤라클레스캅테리몬이 해당 보스 후보에 들어간다',()=>{
+  const standards=new Map(read('standard-attack').records.map(row=>[row.speciesId,row]));
+  const combat=read('combat');
+  for(const [name,boss,role] of [
+    ['황금무사몬','데이터','딜러'],
+    ['헤라클레스캅테리몬','바이러스','탱커']
+  ]){
+    assert.equal(species.find(mon=>mon.name===name).stage,'궁극체');
+    const entry=publicCandidates(species,standards,model,'s0',combat,boss).find(mon=>mon.name===name);
+    assert.equal(entry.role,role);
+    assert.equal(entry.attacks,combat.stages.궁극체.maxActions);
+  }
+});
