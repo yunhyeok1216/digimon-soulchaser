@@ -115,13 +115,13 @@ export const platinumEnhancement={
   20:{백신:95,데이터:245,바이러스:160}
 };
 
-// 장비 세트 자료(2026-09-24)에서 크리티컬 유형으로 식별한 종류 ID.
+// 장비 세트 자료(2026-09-24)와 사용자 확인으로 식별한 크리티컬 유형.
 const critGearIds=new Set([
   'd142','d260','d096','d156','d123','d014','d136','d249','d210','d135',
   'd257','d165','d046','d038','d098','d086','d120','d185',
   'd116','d241','d026','d057','d191','d102','d151','d031','d041','d170','d104','d113',
   'd199','d235','d181','d250','d055','d127','d203','d083','d119','d093','d090',
-  'd125','d080','d087','d259','d021'
+  'd125','d080','d087','d259','d021','d270','d277','d278'
 ]);
 
 export function gearCritMultiplier(eligible,enabled){
@@ -132,7 +132,7 @@ export function publicCandidates(species,standards,model,stage,combat,boss,plati
   const rows=[];
   for(const mon of species){
     const platinum=mon.name==='플래티나워매몬';
-    if((!mixed&&!platinum&&mon.attribute!==bossAdvantage[boss]) || mon.attribute==='프리' || mon.name.includes('(전회)'))continue;
+    if((!mixed&&!platinum&&mon.attribute!==bossAdvantage[boss]) || mon.name.includes('(전회)'))continue;
     const entry=candidate(mon,standards.get(mon.id),model,stage);
     const counts=attackCounts(mon,combat);
     const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);

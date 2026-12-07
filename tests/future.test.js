@@ -203,3 +203,17 @@ test('궁극체로 확인된 황금무사몬과 헤라클레스캅테리몬이 �
     assert.equal(entry.attacks,combat.stages.궁극체.maxActions);
   }
 });
+
+test('황금무사몬·쿼츠몬·아폴로몬 다크니스 모드는 장비 6세트 크리티컬 54%를 적용한다',()=>{
+  const standards=new Map(read('standard-attack').records.map(row=>[row.speciesId,row]));
+  const combat=read('combat');
+  const normal=publicCandidates(species,standards,model,'s0',combat,'데이터',245,true);
+  const mixed=publicCandidates(species,standards,model,'s0',combat,'데이터',245,true,true);
+  assert.equal(normal.some(mon=>mon.speciesId==='d270'),false);
+  for(const id of ['d270','d277','d278']){
+    const entry=mixed.find(mon=>mon.speciesId===id);
+    close(entry.critFactor,gearCritMultiplier(true,true));
+  }
+  assert.equal(mixed.find(mon=>mon.speciesId==='d270').attributeFactor,1);
+  assert.equal(mixed.find(mon=>mon.speciesId==='d238').critFactor,1);
+});

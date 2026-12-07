@@ -13,7 +13,7 @@ export function futurePage(data,getRaid,render){
   const platinumPercent={...platinumEnhancement[20]};
   let diversityResult,deckQuery='';
   const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:'',exclude:''};
-  let gearCrit=false,format='clan',stacking,publicResults,runType;
+  let gearCrit=true,format='clan',stacking,publicResults,runType;
   const refresh=()=>{if(location.hash==='#future')render();};
   function cancel(){
     worker?.terminate();
@@ -267,7 +267,7 @@ export function futurePage(data,getRaid,render){
         field('일반체 최대 수',range('maxOrdinary',0,5)),
         field('필수 디지몬',names('include')),field('제외 디지몬',names('exclude'))),
       el('label',{className:'check'},el('input',{type:'checkbox',checked:diversity.mixed,onchange:event=>set('mixed',event.target.checked)}),'속성 혼합 편성'),
-      el('small',{},'속성 혼합 시 비우세 후보는 100%로 가정합니다. 단일체 수는 기존 일반체 목록 외의 편성 수입니다.'),
+      el('small',{},'속성 혼합 시 프리종을 포함하며 비우세 후보의 속성 배율은 100%로 가정합니다. 단일체 수는 기존 일반체 목록 외의 편성 수입니다.'),
       row(button('대안 덱 순위 찾기',()=>begin('diversity'),{className:'primary',disabled:Boolean(worker)}),
         runType==='diversity'&&worker?button('대안 탐색 취소',()=>{cancel();message='탐색을 취소했습니다.';refresh();}):null),
       runType==='diversity'&&worker?el('p',{role:'status'},n(progress?.scanned??0)+'조합 확인 중'):null,
