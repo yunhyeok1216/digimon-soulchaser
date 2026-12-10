@@ -121,3 +121,7 @@ code {color:#b1f4df; overflow-wrap:anywhere}
   .recommend-candidate {grid-template-columns:minmax(0,1fr) auto auto}
   .recommend-candidate > :first-child {grid-column:1/-1}
 }
+
+.fill-recommendation {min-inline-size:0;display:grid;gap:10px;padding:10px 14px 14px;border:1px solid var(--edge);border-radius:10px;background:#131c2b}
+.fill-recommendation > legend {padding-inline:6px;font-weight:700}
+.fill-recommendation > .check {min-height:32px}

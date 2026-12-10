@@ -189,7 +189,9 @@ try {
   const records=JSON.parse(await readFile('dist/data/species.json','utf8')).slice(0,6);
   await page.getByRole('link',{name:'미래 육성 덱',exact:true}).click();
   await page.getByRole('group',{name:'편성 후보',exact:true}).waitFor();
-  const fillStage=page.getByLabel('빈자리에 넣을 디지몬의 육성 단계',{exact:true});
+  const fillGroup=page.getByRole('group',{name:'빈자리 채우기',exact:true});
+  const fillStage=fillGroup.getByLabel('빈자리에 넣을 디지몬의 육성 단계',{exact:true});
+  assert.equal(await fillGroup.getByRole('button',{name:'빈자리 추천',exact:true}).count(),1);
   assert.equal(await fillStage.inputValue(),'s0');
   assert.equal(await page.getByLabel('배치효과 중첩',{exact:true}).count(),0);
   assert.equal(await page.getByRole('link',{name:'추천',exact:true}).count(),0);
