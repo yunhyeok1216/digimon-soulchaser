@@ -243,6 +243,7 @@ try {
   await actual.getByLabel('백신 보스 · 플래티나워매몬 속성 배율 (%)').fill('70');
   await actual.getByLabel('백신 보스 · 플래티나워매몬 속성 배율 (%)').press('Tab');
   await actual.getByRole('checkbox',{name:/크리티컬 장비 6세트/}).check();
+  await actual.getByLabel('동일 디지몬 최대 편성 수',{exact:true}).selectOption('1');
   await actual.getByRole('button',{name:'보스별 추천 덱 찾기'}).click();
   for(const boss of ['백신','바이러스','데이터']){
     await actual.getByRole('heading',{name:boss+' 기본 레이드'}).waitFor({timeout:60000});
@@ -298,6 +299,16 @@ try {
   await actual.getByLabel('역할',{exact:true}).selectOption('딜러');
   await actual.getByRole('button',{name:'개인 역산 저장'}).click();
   await actual.getByText(/태초 9레벨 299\.923/).waitFor();
+  await actual.getByRole('link',{name:'추천',exact:true}).click();
+  await actual.getByLabel('동일 디지몬 최대 편성 수',{exact:true}).selectOption('2');
+  await actual.getByLabel('고정 디지몬 1',{exact:true}).fill('황제드라몬:팔라딘모드');
+  await actual.getByLabel('고정 육성 단계 1',{exact:true}).selectOption('t6');
+  await actual.getByLabel('고정 디지몬 2',{exact:true}).fill('황제드라몬:팔라딘모드');
+  await actual.getByRole('button',{name:'빈자리 추천'}).click();
+  const firstRecommended=actual.locator('details[open]').filter({hasText:/1위 · 120초 공격 지표/});
+  await firstRecommended.getByText(/황제드라몬:팔라딘모드 · 딜러 · 6초월 완료.*고정/).waitFor();
+  assert.equal(await firstRecommended.locator('li').count(),5);
+  assert.equal(await firstRecommended.locator('li').filter({hasText:/황제드라몬:팔라딘모드.*고정/}).count(),2);
   await actual.close();
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');

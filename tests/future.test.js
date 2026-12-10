@@ -221,3 +221,24 @@ test('황금무사몬·쿼츠몬·아폴로몬 다크니스 모드는 장비 6�
   }
   assert.equal(species.find(mon=>mon.id==='d114').gearSet,'none');
 });
+
+test('동일 종은 허용 수까지 각 슬롯을 계산하고 배치효과는 한 번만 적용한다',()=>{
+  const ids=['d191','d092','d173','d066','d278'];
+  const pool=ids.map(speciesId=>({id:speciesId,speciesId,attack:100,role:'딜러'}));
+  const locked=[{...pool[0],id:'fixed-1',attack:200},{...pool[0],id:'fixed-2',attack:150},
+    {...pool[1],id:'fixed-3'},{...pool[1],id:'fixed-4'}];
+  const request={candidates:pool,effects:rules,species:kinds,settings,format:'raid',locked};
+  assert.equal(searchFuture({...request,maxCopies:1}).ranked.length,0);
+  const result=searchFuture({...request,maxCopies:2});
+  assert.equal(result.scanned,3);
+  for(const team of result.ranked){
+    const relevant=team.active.filter(effect=>effect.required.d191||effect.required.d092);
+    assert.deepEqual(relevant.map(effect=>effect.value).sort(),[10,15,15]);
+    assert.equal(team.rows.filter(row=>row.speciesId==='d191').length,2);
+    assert.deepEqual(team.rows.slice(0,2).map(row=>row.attack),[200,150]);
+  }
+  const allLocked=searchFuture({...request,locked:[...locked,pool[2]],candidates:[],maxCopies:2});
+  assert.equal(allLocked.ranked.length,1);
+  const oneSpecies=searchFuture({...request,locked:[],candidates:[pool[0]],maxCopies:5});
+  assert.equal(oneSpecies.ranked[0].rows.length,5);
+});

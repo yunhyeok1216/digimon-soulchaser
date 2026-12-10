@@ -1,15 +1,23 @@
 import {easyGrowthLoss,scoreFuture} from './future-engine.js';
 const quotas={clan:{딜러:3,탱커:1,힐러:1},raid:{딜러:5}};
 const mix=id=>Array.from(id).reduce((hash,ch)=>Math.imul(hash^ch.charCodeAt(0),16777619),2166136261)>>>0;
-export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false,groups=[],minChanges=2,onTeam,trackTies=false}, progress=()=>{}){
+export function searchFuture({candidates,effects,species,settings,format,limit=10,budget=75000,required,reference,baseline,trackEasy=false,groups=[],minChanges=2,onTeam,trackTies=false,maxCopies=1,locked=[]}, progress=()=>{}){
   const ranked=[], selected=[], roleCounts={};
   const roleLimit=quotas[format];
+  const copies=new Map();
   if(roleLimit)candidates=candidates.filter(entry=>entry.role in roleLimit);
   if(required){
     selected.push(required);
     roleCounts[required.role]=1;
     candidates=candidates.filter(entry=>entry.id!==required.id);
   }
+  for(const entry of [...selected,...locked])copies.set(entry.speciesId,(copies.get(entry.speciesId)??0)+1);
+  for(const entry of locked){
+    selected.push(entry);
+    roleCounts[entry.role]=(roleCounts[entry.role]??0)+1;
+  }
+  const invalid=selected.length>5||[...copies.values()].some(count=>count>maxCopies)||
+    (roleLimit&&Object.entries(roleCounts).some(([role,count])=>count>(roleLimit[role]??0)));
   let threshold=Infinity;
   const easyByCount=[];
   const grouped=[], ties=[];
@@ -17,8 +25,9 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
   effects=effects.filter(effect=>effect.kind==='percent'&&Object.keys(effect.required).every(id=>poolTypes.has(id)));
   let scanned=0, valid=0, visited=0, approximate=false;
   const remaining=5-selected.length;
-  const upper=candidates.length<remaining?0:Array.from({length:remaining},(_,i)=>i)
-    .reduce((count,i)=>count*(candidates.length-i)/(i+1),1);
+  const poolSize=candidates.length+(maxCopies>1?remaining-1:0);
+  const upper=candidates.length===0||poolSize<remaining?0:Array.from({length:remaining},(_,i)=>i)
+    .reduce((count,i)=>count*(poolSize-i)/(i+1),1);
   // Keep every eligible candidate. Reorder large sets to spread the bounded enumeration across species.
   if(upper>budget){
     candidates=candidates.slice().sort((a,b)=>mix(a.speciesId)-mix(b.speciesId));
@@ -59,17 +68,22 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
       }
       return;
     }
-    for(let i=start;i<=candidates.length-(5-selected.length)&&!approximate;i++){
+    const last=candidates.length-(maxCopies>1?1:5-selected.length);
+    for(let i=start;i<=last&&!approximate;i++){
       const entry=candidates[i];
       if(roleLimit && (!(entry.role in roleLimit)||(roleCounts[entry.role]??0)>=roleLimit[entry.role]))continue;
+      const copiesUsed=copies.get(entry.speciesId)??0;
+      if(copiesUsed>=maxCopies&&maxCopies>1)continue;
+      copies.set(entry.speciesId,copiesUsed+1);
       selected.push(entry);
       roleCounts[entry.role]=(roleCounts[entry.role]??0)+1;
-      visit(i+1);
+      visit(maxCopies>1?i:i+1);
+      copies.set(entry.speciesId,copiesUsed);
       roleCounts[entry.role]--;
       selected.pop();
     }
   }
-  visit(0);
+  if(!invalid)visit(0);
   return {ranked,grouped,ties,easyByCount,threshold:Number.isFinite(threshold)?threshold:null,scanned,valid,upper,approximate};
 }
 
@@ -92,10 +106,20 @@ export function rankAlternatives(request, options, progress){
   const scan={...request,limit:1,budget:Infinity};
   const baseline=searchFuture(scan,progress).ranked[0];
   if(!baseline)return {baseline,ranked:[],byCount:[],bySpecies:[]};
-  const strongest=new Set(baseline.rows.map(mon=>mon.speciesId));
+  const strongest=baseline.rows.map(mon=>mon.speciesId);
   const floor=baseline.total*retain/100;
   const byCount=[], bySpecies=new Map(), ranked=[], pool=[];
-  const common=(a,b)=>a.filter(id=>b.has(id)).length;
+  const common=(a,b)=>{
+    const remaining=b.slice();
+    let count=0;
+    for(const id of a){
+      const index=remaining.indexOf(id);
+      if(index<0)continue;
+      remaining.splice(index,1);
+      count++;
+    }
+    return count;
+  };
   const lookup=new Map(candidates.map(mon=>[mon.speciesId,mon]));
   const result=searchFuture({...scan,candidates,onTeam(team){
     const ids=team.rows.map(mon=>mon.speciesId);
@@ -119,7 +143,7 @@ export function rankAlternatives(request, options, progress){
     pool.sort((a,b)=>b.total-a.total);
     for(const team of pool){
       if(accepted.some(ids=>common(team.ids,ids)>overlap))continue;
-      accepted.push(new Set(team.ids));
+      accepted.push(team.ids);
       ranked.push(scoreFuture(team.ids.map(id=>lookup.get(id)),request.effects,request.species,request.settings));
       if(ranked.length===limit)break;
     }
