@@ -189,7 +189,8 @@ try {
   const records=JSON.parse(await readFile('dist/data/species.json','utf8')).slice(0,6);
   await page.getByRole('link',{name:'미래 육성 덱',exact:true}).click();
   await page.getByRole('group',{name:'편성 후보',exact:true}).waitFor();
-  assert.equal(await page.getByLabel('추천 멤버 육성 단계',{exact:true}).count(),0);
+  const fillStage=page.getByLabel('빈자리에 넣을 디지몬의 육성 단계',{exact:true});
+  assert.equal(await fillStage.inputValue(),'s0');
   assert.equal(await page.getByLabel('배치효과 중첩',{exact:true}).count(),0);
   assert.equal(await page.getByRole('link',{name:'추천',exact:true}).count(),0);
   await page.getByRole('button',{name:'후보 1 삭제',exact:true}).click();
@@ -205,6 +206,7 @@ try {
   assert.ok(await page.getByLabel('후보 6 고정',{exact:true}).isChecked());
   assert.equal(await page.getByRole('checkbox',{name:/^후보 \d+ 고정$/}).count(),6);
   await page.getByRole('checkbox',{name:'등록한 편성 후보에서만 빈자리 채우기',exact:true}).check();
+  assert.equal(await fillStage.count(),0);
   await page.getByRole('button',{name:'빈자리 추천',exact:true}).click();
   const ownTeam=page.locator('details[open]').filter({hasText:/1위 · 120초 공격 지표/});
   await ownTeam.getByText(new RegExp(records[5].name.replace('(전회)','\\(전회\\)')+'.*고정')).waitFor();
@@ -324,11 +326,12 @@ try {
   await recommendationPanel.getByLabel('제외 디지몬 1',{exact:true}).fill('샤인그레이몬:루인모드');
   await recommendationPanel.getByRole('button',{name:'+ 제외 디지몬 추가',exact:true}).click();
   await recommendationPanel.getByLabel('제외 디지몬 2',{exact:true}).fill('샤인그레이몬:버스트모드');
+  await recommendationPanel.getByLabel('빈자리에 넣을 디지몬의 육성 단계',{exact:true}).selectOption('s1');
   await actual.getByRole('button',{name:'빈자리 추천'}).click();
   const firstRecommended=actual.locator('details[open]').filter({hasText:/1위 · 120초 공격 지표/});
   await firstRecommended.getByText(/황제드라몬:팔라딘모드 · 딜러 · 6초월 완료.*고정/).waitFor();
   assert.equal(await firstRecommended.locator('li').count(),5);
-  assert.equal(await firstRecommended.locator('li').filter({hasText:/영원 20레벨 0성 · 추천$/}).count(),3);
+  assert.equal(await firstRecommended.locator('li').filter({hasText:/영원 20레벨 1성 · 추천$/}).count(),3);
   assert.equal(await firstRecommended.locator('li').filter({hasText:/황제드라몬:팔라딘모드.*고정/}).count(),2);
   assert.equal(await firstRecommended.getByText(/샤인그레이몬:(루인모드|버스트모드)/).count(),0);
   const nextTarget=actual.getByLabel('다음에 키울 디지몬',{exact:true});

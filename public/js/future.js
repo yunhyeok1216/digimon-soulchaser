@@ -14,7 +14,7 @@ export function futurePage(data,getRaid,render){
   let diversityResult,deckQuery='';
   const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:[{name:''}],exclude:[{name:''}]};
   let maxCopies=2,gearCrit=true,publicResults,runType;
-  const recommendation={boss:'바이러스',format:'raid',mixed:false,ownedOnly:false,exclude:[{name:''}]};
+  const recommendation={boss:'바이러스',format:'raid',fillStage:comparisonStage,mixed:false,ownedOnly:false,exclude:[{name:''}]};
   let recommended,growthTarget='';
   const refresh=()=>{if(['#future','#recommend'].includes(location.hash))render();};
   function cancel(){
@@ -171,7 +171,7 @@ export function futurePage(data,getRaid,render){
         if(request.locked.some(mon=>excluded.has(mon.speciesId)))throw Error('같은 디지몬을 고정과 제외에 동시에 지정했습니다.');
         request.candidates=recommendation.ownedOnly
           ?prepared.filter(mon=>!mon.locked&&!excluded.has(mon.speciesId))
-          :pool(catalog.filter(mon=>!excluded.has(mon.id)),comparisonStage);
+          :pool(catalog.filter(mon=>!excluded.has(mon.id)),recommendation.fillStage);
         if(recommendation.ownedOnly&&request.locked.length+request.candidates.length<5){
           throw Error('계산할 수 있는 편성 후보를 5마리 이상 등록하세요.');
         }
@@ -346,6 +346,10 @@ export function futurePage(data,getRaid,render){
         el('label',{className:'check'},el('input',{type:'checkbox',checked:recommendation.ownedOnly,
           onchange:event=>set('ownedOnly',event.target.checked)}),'등록한 편성 후보에서만 빈자리 채우기'),
         monsterFields('제외 디지몬',recommendation.exclude,entries=>set('exclude',entries)),
+        recommendation.ownedOnly?null:field('빈자리에 넣을 디지몬의 육성 단계',
+          select(options(),recommendation.fillStage,value=>set('fillStage',value),
+            {'aria-label':'빈자리에 넣을 디지몬의 육성 단계'}),
+          '자동으로 추천할 멤버에만 적용합니다. 고정한 디지몬은 각 후보에서 지정한 단계를 사용합니다.'),
         row(button('빈자리 추천',()=>begin('recommend'),{className:'primary',disabled:Boolean(worker)}),
           runType==='recommend'&&worker?button('추천 취소',()=>{cancel();refresh();}):null),
         runType==='recommend'&&worker?el('p',{role:'status'},n(progress?.scanned??0)+'조합 확인 중'):null,
