@@ -100,7 +100,7 @@ export function futurePage(data,getRaid,render){
     const fixedCount=candidates.filter(item=>item.fixed&&item.speciesId).length;
     const change=(index,patch)=>update(candidates.map((item,i)=>i===index?{...item,...patch}:item));
     return el('fieldset',{className:'stack',disabled:Boolean(worker)},el('legend',{},'편성 후보'),
-      el('small',{},'후보는 필요한 만큼 추가할 수 있습니다. 이번 덱에 꼭 넣을 디지몬만 고정하세요. '+fixedCount+'/5 고정'),
+      el('small',{},'후보는 필요한 만큼 추가할 수 있습니다. 고정은 선택 사항입니다. '+fixedCount+'/5 고정'),
       el('ol',{className:'future-candidates'},candidates.map((item,i)=>{
         const mon=kinds.get(item.speciesId);
         const entry=mon?candidate(mon,item.privateRecord??standards.get(mon.id),model,item.stage):null;
@@ -176,7 +176,6 @@ export function futurePage(data,getRaid,render){
         if(recommendation.ownedOnly&&request.locked.length+request.candidates.length<5){
           throw Error('계산할 수 있는 편성 후보를 5마리 이상 등록하세요.');
         }
-        if(!recommendation.ownedOnly&&!request.locked.length)throw Error('고정할 디지몬을 1마리 이상 선택하세요.');
       }else if(runType==='diversity'){
         const {boss,mixed,minOrdinary,maxOrdinary}=diversity;
         if(minOrdinary>maxOrdinary)throw Error('일반체 최소 수량은 최대 수량 이하여야 합니다.');

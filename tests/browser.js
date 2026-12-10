@@ -210,6 +210,10 @@ try {
   for(const line of await ownTeam.locator('li').allTextContents()){
     assert.ok(records.some(mon=>line.startsWith(mon.name+' · ')));
   }
+  await page.getByLabel('후보 6 고정',{exact:true}).uncheck();
+  await page.getByRole('button',{name:'빈자리 추천',exact:true}).click();
+  await ownTeam.locator('li').first().waitFor();
+  assert.equal(await ownTeam.getByText(/ · 고정$/).count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('soulchaser.raid.v2.inventory')),savedRaid);
   await page.goto(origin+'/tools/future-admin.html');
   await page.getByRole('button',{name:'개별 행 추가'}).click();
