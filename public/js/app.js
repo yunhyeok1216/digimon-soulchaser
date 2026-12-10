@@ -368,7 +368,7 @@ try {
   pages.recommend=pages.future;
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.2.11 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.2.12 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

@@ -277,6 +277,15 @@ try {
   const ordinaryRose=vaccineClan.locator('.boss-alternative li').filter({hasText:/^로제몬일반체$/});
   await ordinaryRose.first().waitFor();
   assert.equal(await actual.getByText(/오메가몬 조합|알파몬 조합|벨페몬 대신/).count(),0);
+  for(const label of ['필수 디지몬','제외 디지몬']){
+    await actual.getByLabel(label+' 1',{exact:true}).fill('오메가몬alter-S');
+    await actual.getByRole('button',{name:'+ '+label+' 추가',exact:true}).click();
+    assert.equal(await actual.getByLabel(label+' 1',{exact:true}).inputValue(),'오메가몬alter-S');
+    await actual.getByLabel(label+' 2',{exact:true}).fill('밀레니엄몬');
+    await actual.getByRole('button',{name:label+' 1 삭제',exact:true}).click();
+    assert.equal(await actual.getByLabel(label+' 1',{exact:true}).inputValue(),'밀레니엄몬');
+    await actual.getByLabel(label+' 1',{exact:true}).fill('');
+  }
   await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
   await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
   assert.equal(await actual.getByText(/^30위 대안 · /).count(),1);
@@ -303,12 +312,17 @@ try {
   await actual.getByLabel('동일 디지몬 최대 편성 수',{exact:true}).selectOption('2');
   await actual.getByLabel('고정 디지몬 1',{exact:true}).fill('황제드라몬:팔라딘모드');
   await actual.getByLabel('고정 육성 단계 1',{exact:true}).selectOption('t6');
+  await actual.getByRole('button',{name:'+ 고정 디지몬 추가',exact:true}).click();
   await actual.getByLabel('고정 디지몬 2',{exact:true}).fill('황제드라몬:팔라딘모드');
+  await actual.getByLabel('제외 디지몬 1',{exact:true}).fill('샤인그레이몬:루인모드');
+  await actual.getByRole('button',{name:'+ 제외 디지몬 추가',exact:true}).click();
+  await actual.getByLabel('제외 디지몬 2',{exact:true}).fill('샤인그레이몬:버스트모드');
   await actual.getByRole('button',{name:'빈자리 추천'}).click();
   const firstRecommended=actual.locator('details[open]').filter({hasText:/1위 · 120초 공격 지표/});
   await firstRecommended.getByText(/황제드라몬:팔라딘모드 · 딜러 · 6초월 완료.*고정/).waitFor();
   assert.equal(await firstRecommended.locator('li').count(),5);
   assert.equal(await firstRecommended.locator('li').filter({hasText:/황제드라몬:팔라딘모드.*고정/}).count(),2);
+  assert.equal(await firstRecommended.getByText(/샤인그레이몬:(루인모드|버스트모드)/).count(),0);
   await actual.close();
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');

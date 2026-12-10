@@ -12,9 +12,9 @@ export function futurePage(data,getRaid,render){
   const comparisonStage='s0';
   const platinumPercent={...platinumEnhancement[20]};
   let diversityResult,deckQuery='';
-  const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:'',exclude:''};
+  const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:[{name:''}],exclude:[{name:''}]};
   let maxCopies=2,gearCrit=true,format='clan',stacking,publicResults,runType;
-  const recommendation={boss:'바이러스',format:'raid',stage:'s0',mixed:false,slots:Array.from({length:5},()=>({name:'',stage:'s0'}))};
+  const recommendation={boss:'바이러스',format:'raid',stage:'s0',mixed:false,slots:[{name:'',stage:'s0'}],exclude:[{name:''}]};
   let recommended;
   const refresh=()=>{if(['#future','#recommend'].includes(location.hash))render();};
   function cancel(){
@@ -47,6 +47,26 @@ export function futurePage(data,getRaid,render){
     const exact=kinds.get(name)??catalog.find(s=>s.name===name);
     const aliases=catalog.filter(s=>s.aliases.includes(name));
     return exact??(aliases.length===1?aliases[0]:null);
+  }
+  function namedMonsters(rows){
+    return rows.flatMap(({name})=>{
+      const label=name.trim();
+      if(!label)return [];
+      const mon=pick(label);
+      if(!mon)throw Error('디지몬 이름을 확인하세요 · '+label);
+      return [mon];
+    });
+  }
+  function monsterFields(label,entries,change,{max=Infinity,growth=false}={}){
+    return el('fieldset',{className:'stack',disabled:Boolean(worker)},el('legend',{},label),
+      entries.map((entry,index)=>el('div',{className:'fields'},
+        field(label+' '+(index+1),el('input',{list:'future-species',value:entry.name,placeholder:'이름 검색',
+          oninput:event=>{entry.name=event.target.value;}})),
+        growth?field('고정 육성 단계 '+(index+1),select(options(),entry.stage,value=>{entry.stage=value;},
+          {'aria-label':'고정 육성 단계 '+(index+1)})):null,
+        button('삭제',()=>change(entries.filter((_,i)=>i!==index)),{'aria-label':label+' '+(index+1)+' 삭제'}))),
+      button('+ '+label+' 추가',()=>change([...entries,growth?{name:'',stage:'s0'}:{name:''}]),
+        {disabled:entries.length>=max}));
   }
   const namesList=()=>el('datalist',{id:'future-species'},catalog.flatMap(s=>[s.name,...s.aliases].map(value=>el('option',{value}))));
   function entries(){
@@ -160,17 +180,15 @@ export function futurePage(data,getRaid,render){
           return [{...entry,id:'locked-'+index,locked:true}];
         });
         if(!request.locked.length)throw Error('고정할 디지몬을 1마리 이상 입력하세요.');
-        request.candidates=pool(catalog,stage);
+        const excluded=new Set(namedMonsters(recommendation.exclude).map(mon=>mon.id));
+        if(request.locked.some(mon=>excluded.has(mon.speciesId)))throw Error('같은 디지몬을 고정과 제외에 동시에 지정했습니다.');
+        request.candidates=pool(catalog.filter(mon=>!excluded.has(mon.id)),stage);
       }else if(runType==='diversity'){
         const {boss,mixed,minOrdinary,maxOrdinary}=diversity;
         if(minOrdinary>maxOrdinary)throw Error('일반체 최소 수량은 최대 수량 이하여야 합니다.');
-        const ids=value=>[...new Set(value.split(/[,，]/).map(name=>name.trim()).filter(Boolean).map(name=>{
-          const mon=pick(name);
-          if(!mon)throw Error('디지몬 이름을 확인하세요 · '+name);
-          return mon.id;
-        }))];
         request.format=diversity.format;
-        const include=ids(diversity.include),exclude=ids(diversity.exclude);
+        const include=namedMonsters(diversity.include).map(mon=>mon.id);
+        const exclude=namedMonsters(diversity.exclude).map(mon=>mon.id);
         if(include.some(id=>exclude.includes(id)))throw Error('같은 디지몬을 필수와 제외에 동시에 지정했습니다.');
         request.diversity={...diversity,include,exclude};
         request.candidates=publicCandidates(catalog,standards,model,comparisonStage,data.combat,boss,platinumPercent[boss],gearCrit,mixed);
@@ -248,8 +266,6 @@ export function futurePage(data,getRaid,render){
       if(input.validity.valid&&Number.isFinite(input.valueAsNumber))set(key,input.valueAsNumber);
       else input.value=diversity[key];
     }});
-    const names=key=>el('input',{list:'future-species',value:diversity[key],placeholder:'이름을 쉼표로 구분',
-      onchange:event=>set(key,event.target.value)});
     const baseline=diversityResult?.baseline;
     const card=(team,label)=>el('details',{},
       el('summary',{},label+' · '+percentChange(team.total,baseline.total)),
@@ -287,8 +303,9 @@ export function futurePage(data,getRaid,render){
         field('덱 간 최대 중복',select([['4','제한 없음'],...['3','2','1','0'].map(count=>[count,count+'마리'])],
           String(diversity.overlap),value=>set('overlap',Number(value)))),
         field('일반체 최소 수',range('minOrdinary',0,5)),
-        field('일반체 최대 수',range('maxOrdinary',0,5)),
-        field('필수 디지몬',names('include')),field('제외 디지몬',names('exclude'))),
+        field('일반체 최대 수',range('maxOrdinary',0,5))),
+      monsterFields('필수 디지몬',diversity.include,entries=>{set('include',entries);refresh();},{max:5}),
+      monsterFields('제외 디지몬',diversity.exclude,entries=>{set('exclude',entries);refresh();}),
       el('label',{className:'check'},el('input',{type:'checkbox',checked:diversity.mixed,onchange:event=>set('mixed',event.target.checked)}),'속성 혼합 편성'),
       el('small',{},'속성 혼합 시 프리종을 포함하며 비우세 후보의 속성 배율은 100%로 가정합니다. 단일체 수는 기존 일반체 목록 외의 편성 수입니다.'),
       row(button('대안 덱 순위 찾기',()=>begin('diversity'),{className:'primary',disabled:Boolean(worker)}),
@@ -345,11 +362,8 @@ export function futurePage(data,getRaid,render){
           value=>{maxCopies=Number(value);publicResults=null;diversityResult=null;set('stage',recommendation.stage);},{'aria-label':'동일 디지몬 최대 편성 수'}))),
         el('label',{className:'check'},el('input',{type:'checkbox',checked:recommendation.mixed,
           onchange:event=>set('mixed',event.target.checked)}),'속성 혼합 편성'),
-        el('fieldset',{className:'stack',disabled:Boolean(worker)},el('legend',{},'고정할 디지몬'),
-          recommendation.slots.map((slot,index)=>el('div',{className:'fields'},
-            field('고정 디지몬 '+(index+1),el('input',{list:'future-species',value:slot.name,placeholder:'이름 검색',
-              oninput:event=>{slot.name=event.target.value;}})),
-            field('고정 육성 단계 '+(index+1),select(options(),slot.stage,value=>{slot.stage=value;},{'aria-label':'고정 육성 단계 '+(index+1)}))))),
+        monsterFields('고정 디지몬',recommendation.slots,entries=>set('slots',entries),{max:5,growth:true}),
+        monsterFields('제외 디지몬',recommendation.exclude,entries=>set('exclude',entries)),
         row(button('빈자리 추천',()=>begin('recommend'),{className:'primary',disabled:Boolean(worker)}),
           runType==='recommend'&&worker?button('추천 취소',()=>{cancel();refresh();}):null),
         runType==='recommend'&&worker?el('p',{role:'status'},n(progress?.scanned??0)+'조합 확인 중'):null,

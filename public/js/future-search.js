@@ -124,7 +124,7 @@ export function rankAlternatives(request, options, progress){
   const result=searchFuture({...scan,candidates,onTeam(team){
     const ids=team.rows.map(mon=>mon.speciesId);
     const ordinary=easyCount(team.rows);
-    if(ordinary<minOrdinary||ordinary>maxOrdinary||!include.every(id=>ids.includes(id)))return;
+    if(ordinary<minOrdinary||ordinary>maxOrdinary||common(include,ids)!==include.length)return;
     if(team.total<floor)return;
     if(team.total>(byCount[ordinary]?.total??-1))byCount[ordinary]=team;
     for(const id of ids)if(team.total>(bySpecies.get(id)?.total??-1))bySpecies.set(id,team);
