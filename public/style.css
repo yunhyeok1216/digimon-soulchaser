@@ -115,3 +115,9 @@ code {color:#b1f4df; overflow-wrap:anywhere}
 .boss-best > p {margin:4px 0}
 
 .ordinary-label {display:inline-block; margin-inline-start:6px; color:var(--accent)}
+
+.recommend-candidate {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) auto auto;gap:8px;align-items:end;margin-block:8px}
+@media (max-width:640px){
+  .recommend-candidate {grid-template-columns:minmax(0,1fr) auto auto}
+  .recommend-candidate > :first-child {grid-column:1/-1}
+}

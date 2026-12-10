@@ -8,6 +8,7 @@ export function loadFutureState(stageIds,speciesIds,storage=localStorage){
     return parsed.map(row=>({
       speciesId:speciesIds.has(row.speciesId)?row.speciesId:null,
       stage:stageIds.has(row.stage)?row.stage:'t6',
+      ...(row.fixed===true?{fixed:true}:{}),
       ...(row.privateRecord && typeof row.privateRecord==='object'?{privateRecord:row.privateRecord}:{}),
     }));
   }
@@ -21,5 +22,5 @@ export function loadFutureState(stageIds,speciesIds,storage=localStorage){
 }
 
 export function saveFutureState(candidates,storage=localStorage){
-  storage.setItem(key,JSON.stringify(candidates.map(({speciesId,stage,privateRecord})=>({speciesId,stage,...(privateRecord?{privateRecord}:{})}))));
+  storage.setItem(key,JSON.stringify(candidates.map(({speciesId,stage,privateRecord,fixed})=>({speciesId,stage,...(fixed?{fixed:true}:{}),...(privateRecord?{privateRecord}:{})}))));
 }

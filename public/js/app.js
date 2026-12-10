@@ -352,7 +352,7 @@ function backups() {
 
 const pages={raid,decks:deckLibrary,box,account,effects:effectsPage,growth,backup:backups};
 function render() {
-  const key=location.hash.slice(1);
+  const key=location.hash==='#recommend'?'future':location.hash.slice(1);
   const page=Object.hasOwn(pages,key)?key:'raid';
   for (const link of document.querySelectorAll('#nav a')) {
     if (link.hash==='#'+page) link.setAttribute('aria-current','page');
@@ -365,10 +365,9 @@ function render() {
 try {
   data=await loadData();
   pages.future=futurePage(data,()=>state,render);
-  pages.recommend=pages.future;
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.2.13 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.2.14 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

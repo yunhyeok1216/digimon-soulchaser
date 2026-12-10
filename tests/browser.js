@@ -188,39 +188,28 @@ try {
   const savedRaid=await page.evaluate(()=>localStorage.getItem('soulchaser.raid.v2.inventory'));
   const records=JSON.parse(await readFile('dist/data/species.json','utf8')).slice(0,6);
   await page.getByRole('link',{name:'미래 육성 덱',exact:true}).click();
-  await page.getByRole('heading',{name:'내 디지몬 후보'}).waitFor();
-  assert.equal(await page.getByText(/공격력 직접 입력|공격력 역산|미래 덱 JSON 백업/).count(),0);
-  const first=page.getByLabel('디지몬 후보 1',{exact:true});
-  await first.fill('아구몬');
-  await first.press('Tab');
-  await page.getByText(/공격력 미등록 · 역할 미등록/).waitFor();
-  await page.getByRole('button',{name:'후보 1 삭제'}).click();
+  await page.getByRole('group',{name:'편성 후보',exact:true}).waitFor();
+  assert.equal(await page.getByRole('link',{name:'추천',exact:true}).count(),0);
+  await page.getByRole('button',{name:'후보 1 삭제',exact:true}).click();
   for(const [i,mon] of records.entries()){
     await page.getByRole('button',{name:'+ 디지몬 추가',exact:true}).click();
     const input=page.getByLabel('디지몬 후보 '+(i+1),{exact:true});
     await input.fill(mon.name);
     await input.press('Tab');
   }
-  assert.equal(await page.getByLabel(/목표 육성/).count(),0);
+  await page.getByLabel('후보 6 고정',{exact:true}).check();
   await page.reload();
   assert.equal(await page.getByLabel('디지몬 후보 6',{exact:true}).inputValue(),records[5].name);
-  await page.getByRole('radio',{name:'일반 레이드 딜러 5',exact:true}).check();
-  const raidChoices=page.getByRole('group',{name:'레이드 유형'});
-  for(const width of [390,1440]){
-    await page.setViewportSize({width,height:844});
-    const labels=await raidChoices.locator('label').evaluateAll(rows=>rows.map(row=>{
-      const box=row.getBoundingClientRect(),radio=row.querySelector('input').getBoundingClientRect(),
-        text=row.querySelector('span').getBoundingClientRect();
-      return {top:box.top,left:box.left,radio:radio.width,gap:text.left-radio.right};
-    }));
-    assert.equal(labels.length,3);
-    assert.ok(labels.every(row=>row.radio===16&&row.gap>=8));
-    assert.ok(width===390?labels[1].top>labels[0].top:labels[1].left>labels[0].left&&labels[1].top===labels[0].top);
+  assert.ok(await page.getByLabel('후보 6 고정',{exact:true}).isChecked());
+  assert.equal(await page.getByRole('checkbox',{name:/^후보 \d+ 고정$/}).count(),6);
+  await page.getByRole('checkbox',{name:'등록한 편성 후보에서만 빈자리 채우기',exact:true}).check();
+  await page.getByRole('button',{name:'빈자리 추천',exact:true}).click();
+  const ownTeam=page.locator('details[open]').filter({hasText:/1위 · 120초 공격 지표/});
+  await ownTeam.getByText(new RegExp(records[5].name.replace('(전회)','\\(전회\\)')+'.*고정')).waitFor();
+  assert.equal(await ownTeam.locator('li').count(),5);
+  for(const line of await ownTeam.locator('li').allTextContents()){
+    assert.ok(records.some(mon=>line.startsWith(mon.name+' · ')));
   }
-
-  await page.getByRole('button',{name:'탐색 시작'}).click();
-  await page.getByText(/완전 탐색 · .*등록된 선택 후보 기준/).waitFor();
-  await page.locator('summary').getByText(/^1위 · /).waitFor();
   assert.equal(await page.evaluate(()=>localStorage.getItem('soulchaser.raid.v2.inventory')),savedRaid);
   await page.goto(origin+'/tools/future-admin.html');
   await page.getByRole('button',{name:'개별 행 추가'}).click();
@@ -308,20 +297,22 @@ try {
   await actual.getByLabel('역할',{exact:true}).selectOption('딜러');
   await actual.getByRole('button',{name:'개인 역산 저장'}).click();
   await actual.getByText(/태초 9레벨 299\.923/).waitFor();
-  await actual.getByRole('link',{name:'추천 탭에서 빈자리 채우기',exact:true}).click();
   const bossNav=actual.getByRole('navigation',{name:'추천 보스'});
   for(const boss of ['백신','데이터','바이러스']){
     const button=bossNav.getByRole('button',{name:boss+' 보스',exact:true});
     await button.click();
     assert.equal(await button.getAttribute('aria-pressed'),'true');
   }
-  await actual.getByLabel('내 디지몬 후보에서 추가',{exact:true}).selectOption('0');
-  assert.equal(await actual.getByLabel('고정 디지몬 1',{exact:true}).inputValue(),'아구몬(전회)');
   await actual.getByLabel('동일 디지몬 최대 편성 수',{exact:true}).selectOption('2');
-  await actual.getByLabel('고정 디지몬 1',{exact:true}).fill('황제드라몬:팔라딘모드');
-  await actual.getByLabel('고정 육성 단계 1',{exact:true}).selectOption('t6');
-  await actual.getByRole('button',{name:'+ 고정 디지몬 추가',exact:true}).click();
-  await actual.getByLabel('고정 디지몬 2',{exact:true}).fill('황제드라몬:팔라딘모드');
+  await actual.getByRole('button',{name:'+ 디지몬 추가',exact:true}).click();
+  await actual.getByLabel('디지몬 후보 2',{exact:true}).fill('황제드라몬:팔라딘모드');
+  await actual.getByLabel('디지몬 후보 2',{exact:true}).press('Tab');
+  await actual.getByLabel('육성 단계 2',{exact:true}).selectOption('t6');
+  await actual.getByLabel('후보 2 고정',{exact:true}).check();
+  await actual.getByRole('button',{name:'+ 디지몬 추가',exact:true}).click();
+  await actual.getByLabel('디지몬 후보 3',{exact:true}).fill('황제드라몬:팔라딘모드');
+  await actual.getByLabel('디지몬 후보 3',{exact:true}).press('Tab');
+  await actual.getByLabel('후보 3 고정',{exact:true}).check();
   await actual.getByLabel('제외 디지몬 1',{exact:true}).fill('샤인그레이몬:루인모드');
   await actual.getByRole('button',{name:'+ 제외 디지몬 추가',exact:true}).click();
   await actual.getByLabel('제외 디지몬 2',{exact:true}).fill('샤인그레이몬:버스트모드');

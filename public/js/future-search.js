@@ -77,7 +77,7 @@ export function searchFuture({candidates,effects,species,settings,format,limit=1
       copies.set(entry.speciesId,copiesUsed+1);
       selected.push(entry);
       roleCounts[entry.role]=(roleCounts[entry.role]??0)+1;
-      visit(maxCopies>1?i:i+1);
+      visit(maxCopies>1&&!entry.unique?i:i+1);
       copies.set(entry.speciesId,copiesUsed);
       roleCounts[entry.role]--;
       selected.pop();
