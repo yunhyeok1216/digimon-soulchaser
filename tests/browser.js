@@ -189,6 +189,8 @@ try {
   const records=JSON.parse(await readFile('dist/data/species.json','utf8')).slice(0,6);
   await page.getByRole('link',{name:'미래 육성 덱',exact:true}).click();
   await page.getByRole('group',{name:'편성 후보',exact:true}).waitFor();
+  assert.equal(await page.getByLabel('추천 멤버 육성 단계',{exact:true}).count(),0);
+  assert.equal(await page.getByLabel('배치효과 중첩',{exact:true}).count(),0);
   assert.equal(await page.getByRole('link',{name:'추천',exact:true}).count(),0);
   await page.getByRole('button',{name:'후보 1 삭제',exact:true}).click();
   for(const [i,mon] of records.entries()){
@@ -326,6 +328,7 @@ try {
   const firstRecommended=actual.locator('details[open]').filter({hasText:/1위 · 120초 공격 지표/});
   await firstRecommended.getByText(/황제드라몬:팔라딘모드 · 딜러 · 6초월 완료.*고정/).waitFor();
   assert.equal(await firstRecommended.locator('li').count(),5);
+  assert.equal(await firstRecommended.locator('li').filter({hasText:/영원 20레벨 0성 · 추천$/}).count(),3);
   assert.equal(await firstRecommended.locator('li').filter({hasText:/황제드라몬:팔라딘모드.*고정/}).count(),2);
   assert.equal(await firstRecommended.getByText(/샤인그레이몬:(루인모드|버스트모드)/).count(),0);
   const nextTarget=actual.getByLabel('다음에 키울 디지몬',{exact:true});

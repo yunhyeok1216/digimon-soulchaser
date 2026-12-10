@@ -13,8 +13,8 @@ export function futurePage(data,getRaid,render){
   const platinumPercent={...platinumEnhancement[20]};
   let diversityResult,deckQuery='';
   const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:[{name:''}],exclude:[{name:''}]};
-  let maxCopies=2,gearCrit=true,stacking,publicResults,runType;
-  const recommendation={boss:'바이러스',format:'raid',stage:'s0',mixed:false,ownedOnly:false,exclude:[{name:''}]};
+  let maxCopies=2,gearCrit=true,publicResults,runType;
+  const recommendation={boss:'바이러스',format:'raid',mixed:false,ownedOnly:false,exclude:[{name:''}]};
   let recommended,growthTarget='';
   const refresh=()=>{if(['#future','#recommend'].includes(location.hash))render();};
   function cancel(){
@@ -39,7 +39,6 @@ export function futurePage(data,getRaid,render){
       standards=new Map(value.document.records.map(r=>[r.speciesId,r]));
       stageList=stages(model);
       candidates=loadFutureState(new Set(stageList.map(s=>s.id)),new Set(kinds.keys()));
-      stacking=getRaid().settings.stacking;
     }).catch(error=>{problem=error.message;}).finally(refresh);
   }
   const options=()=>stageList.map(s=>[s.id,s.label]);
@@ -150,10 +149,10 @@ export function futurePage(data,getRaid,render){
         if(worker!==instance)return;
         cancel();message='탐색기를 실행할 수 없습니다.';refresh();
       };
-      const settings={...getRaid().settings,stacking};
+      const settings={...getRaid().settings,stacking:'add'};
       const request={effects:data.effects,species:kinds,settings,limit:10,maxCopies};
       if(runType==='recommend'){
-        const {boss,mixed,stage}=recommendation;
+        const {boss,mixed}=recommendation;
         const pool=(types,level)=>publicCandidates(types,standards,model,level,data.combat,boss,platinumPercent[boss],gearCrit,mixed);
         request.recommend=true;
         request.format=recommendation.format;
@@ -172,7 +171,7 @@ export function futurePage(data,getRaid,render){
         if(request.locked.some(mon=>excluded.has(mon.speciesId)))throw Error('같은 디지몬을 고정과 제외에 동시에 지정했습니다.');
         request.candidates=recommendation.ownedOnly
           ?prepared.filter(mon=>!mon.locked&&!excluded.has(mon.speciesId))
-          :pool(catalog.filter(mon=>!excluded.has(mon.id)),stage);
+          :pool(catalog.filter(mon=>!excluded.has(mon.id)),comparisonStage);
         if(recommendation.ownedOnly&&request.locked.length+request.candidates.length<5){
           throw Error('계산할 수 있는 편성 후보를 5마리 이상 등록하세요.');
         }
@@ -339,14 +338,10 @@ export function futurePage(data,getRaid,render){
           {'aria-pressed':recommendation.boss===boss?'true':'false',className:recommendation.boss===boss?'primary':''}))),
         el('div',{className:'fields'},
         field('레이드 유형',select(formats.map(([id,label])=>[id,label]),recommendation.format,value=>set('format',value))),
-        field('추천 멤버 육성 단계',select(options(),recommendation.stage,value=>set('stage',value))),
         field('동일 디지몬 최대 편성 수',select(['1','2','3','4','5'].map(count=>[count,count+'마리']),String(maxCopies),
-          value=>{maxCopies=Number(value);publicResults=null;diversityResult=null;set('stage',recommendation.stage);},{'aria-label':'동일 디지몬 최대 편성 수'}))),
+          value=>{maxCopies=Number(value);publicResults=null;diversityResult=null;cancel();recommended=null;message='';refresh();},{'aria-label':'동일 디지몬 최대 편성 수'}))),
         el('label',{className:'check'},el('input',{type:'checkbox',checked:recommendation.mixed,
           onchange:event=>set('mixed',event.target.checked)}),'속성 혼합 편성'),
-        field('배치효과 중첩',select([['add','합연산'],['multiply','곱연산']],stacking,value=>{
-          stacking=value;cancel();recommended=null;publicResults=null;diversityResult=null;refresh();
-        })),
         candidateRows(),
         el('label',{className:'check'},el('input',{type:'checkbox',checked:recommendation.ownedOnly,
           onchange:event=>set('ownedOnly',event.target.checked)}),'등록한 편성 후보에서만 빈자리 채우기'),
