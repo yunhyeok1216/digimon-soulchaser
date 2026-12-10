@@ -308,7 +308,15 @@ try {
   await actual.getByLabel('역할',{exact:true}).selectOption('딜러');
   await actual.getByRole('button',{name:'개인 역산 저장'}).click();
   await actual.getByText(/태초 9레벨 299\.923/).waitFor();
-  await actual.getByRole('link',{name:'추천',exact:true}).click();
+  await actual.getByRole('link',{name:'추천 탭에서 빈자리 채우기',exact:true}).click();
+  const bossNav=actual.getByRole('navigation',{name:'추천 보스'});
+  for(const boss of ['백신','데이터','바이러스']){
+    const button=bossNav.getByRole('button',{name:boss+' 보스',exact:true});
+    await button.click();
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+  }
+  await actual.getByLabel('내 디지몬 후보에서 추가',{exact:true}).selectOption('0');
+  assert.equal(await actual.getByLabel('고정 디지몬 1',{exact:true}).inputValue(),'아구몬(전회)');
   await actual.getByLabel('동일 디지몬 최대 편성 수',{exact:true}).selectOption('2');
   await actual.getByLabel('고정 디지몬 1',{exact:true}).fill('황제드라몬:팔라딘모드');
   await actual.getByLabel('고정 육성 단계 1',{exact:true}).selectOption('t6');
@@ -323,6 +331,12 @@ try {
   assert.equal(await firstRecommended.locator('li').count(),5);
   assert.equal(await firstRecommended.locator('li').filter({hasText:/황제드라몬:팔라딘모드.*고정/}).count(),2);
   assert.equal(await firstRecommended.getByText(/샤인그레이몬:(루인모드|버스트모드)/).count(),0);
+  const nextTarget=actual.getByLabel('다음에 키울 디지몬',{exact:true});
+  const targetOptions=await nextTarget.locator('option').allTextContents();
+  assert.ok(targetOptions.length>5);
+  await nextTarget.selectOption({index:targetOptions.length-1});
+  await actual.locator('summary').getByText(/^육성 후보 포함 최고 덱/).waitFor();
+  assert.equal(await actual.locator('details[open] li').count(),5);
   await actual.close();
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');

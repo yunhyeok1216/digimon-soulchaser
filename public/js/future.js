@@ -15,7 +15,7 @@ export function futurePage(data,getRaid,render){
   const diversity={boss:'데이터',format:'raid',retain:90,overlap:4,limit:30,minOrdinary:0,maxOrdinary:5,mixed:false,include:[{name:''}],exclude:[{name:''}]};
   let maxCopies=2,gearCrit=true,format='clan',stacking,publicResults,runType;
   const recommendation={boss:'바이러스',format:'raid',stage:'s0',mixed:false,slots:[{name:'',stage:'s0'}],exclude:[{name:''}]};
-  let recommended;
+  let recommended,growthTarget='';
   const refresh=()=>{if(['#future','#recommend'].includes(location.hash))render();};
   function cancel(){
     worker?.terminate();
@@ -135,7 +135,7 @@ export function futurePage(data,getRaid,render){
     cancel();
     runType=typeof isPublic==='string'?isPublic:isPublic?'public':'personal';
     if(runType==='diversity')diversityResult=null;
-    else if(runType==='recommend')recommended=null;
+    else if(runType==='recommend'){recommended=null;growthTarget='';}
     else if(isPublic)publicResults=null;
     else result=null;
     const candidates=isPublic?[]:entries().filter(m=>m&&!unknownReason(m));
@@ -167,15 +167,17 @@ export function futurePage(data,getRaid,render){
       if(runType==='recommend'){
         const {boss,mixed,stage,slots}=recommendation;
         const pool=(types,level)=>publicCandidates(types,standards,model,level,data.combat,boss,platinumPercent[boss],gearCrit,mixed);
+        request.recommend=true;
         request.format=recommendation.format;
         request.budget=1000000;
         request.limit=5;
-        request.locked=slots.flatMap(({name,stage},index)=>{
+        request.locked=slots.flatMap(({name,stage,speciesId,privateRecord},index)=>{
           const label=name.trim();
           if(!label)return [];
           const mon=pick(label);
           if(!mon)throw Error('디지몬 이름을 확인하세요 · '+label);
-          const entry=pool([mon],stage)[0];
+          const records=mon.id===speciesId&&privateRecord?new Map([[mon.id,privateRecord]]):standards;
+          const entry=publicCandidates([mon],records,model,stage,data.combat,boss,platinumPercent[boss],gearCrit,true,true)[0];
           if(!entry)throw Error(mon.name+'을(를) 이 조건에서 계산할 수 없습니다. 속성 또는 기준 공격력을 확인하세요.');
           return [{...entry,id:'locked-'+index,locked:true}];
         });
@@ -352,16 +354,31 @@ export function futurePage(data,getRaid,render){
   }
   function recommendationPage(){
     const set=(key,value)=>{recommendation[key]=value;cancel();recommended=null;message='';refresh();};
-    const matches=recommended?.ranked??[];
+    const targets=recommended?.byTarget??[];
+    const targetTeam=targets.find(([id])=>id===growthTarget)?.[1];
+    const matches=targetTeam?[targetTeam]:recommended?.ranked??[];
+    const owned=candidates.map((item,index)=>({item,index})).filter(({item})=>item.speciesId);
+    function addOwned(value){
+      if(!value)return;
+      const item=candidates[Number(value)];
+      const filled=recommendation.slots.filter(slot=>slot.name.trim());
+      if(filled.length>=5)return;
+      set('slots',[...filled,{...item,name:kinds.get(item.speciesId).name}]);
+    }
     return [hero('추천 덱','원하는 디지몬과 육성 단계를 고정하면 나머지 자리를 추천합니다.'),namesList(),
-      section(el('div',{className:'fields'},
-        field('보스 속성',select(Object.keys(bossAdvantage).map(boss=>[boss,boss]),recommendation.boss,value=>set('boss',value))),
+      section(el('nav',{'aria-label':'추천 보스',className:'row'},
+        ['바이러스','백신','데이터'].map(boss=>button(boss+' 보스',()=>set('boss',boss),
+          {'aria-pressed':recommendation.boss===boss?'true':'false',className:recommendation.boss===boss?'primary':''}))),
+        el('div',{className:'fields'},
         field('레이드 유형',select(formats.map(([id,label])=>[id,label]),recommendation.format,value=>set('format',value))),
         field('추천 멤버 육성 단계',select(options(),recommendation.stage,value=>set('stage',value))),
         field('동일 디지몬 최대 편성 수',select(['1','2','3','4','5'].map(count=>[count,count+'마리']),String(maxCopies),
           value=>{maxCopies=Number(value);publicResults=null;diversityResult=null;set('stage',recommendation.stage);},{'aria-label':'동일 디지몬 최대 편성 수'}))),
         el('label',{className:'check'},el('input',{type:'checkbox',checked:recommendation.mixed,
           onchange:event=>set('mixed',event.target.checked)}),'속성 혼합 편성'),
+        owned.length?field('내 디지몬 후보에서 추가',select([['','후보 선택'],...owned.map(({item,index})=>
+          [String(index),kinds.get(item.speciesId).name])],'',addOwned,
+          {'aria-label':'내 디지몬 후보에서 추가',disabled:Boolean(worker)||recommendation.slots.filter(slot=>slot.name.trim()).length>=5})):null,
         monsterFields('고정 디지몬',recommendation.slots,entries=>set('slots',entries),{max:5,growth:true}),
         monsterFields('제외 디지몬',recommendation.exclude,entries=>set('exclude',entries)),
         row(button('빈자리 추천',()=>begin('recommend'),{className:'primary',disabled:Boolean(worker)}),
@@ -369,9 +386,12 @@ export function futurePage(data,getRaid,render){
         runType==='recommend'&&worker?el('p',{role:'status'},n(progress?.scanned??0)+'조합 확인 중'):null,
         runType==='recommend'&&message?el('p',{role:'status'},message):null),
       recommended?section(el('h2',{},'추천 결과'),
+        targets.length?field('다음에 키울 디지몬',select([['','전체 상위 덱'],...targets.map(([id,team])=>
+          [id,kinds.get(id).name+' · '+n(team.total)])],growthTarget,value=>{growthTarget=value;refresh();},
+          {'aria-label':'다음에 키울 디지몬'})):null,
         recommended.approximate?el('p',{},'근사 탐색 결과'):null,
         matches.length?matches.map((team,index)=>el('details',{open:index===0},
-          el('summary',{},(index+1)+'위 · 120초 공격 지표 '+n(team.total)),
+          el('summary',{},(targetTeam?'육성 후보 포함 최고 덱':(index+1)+'위')+' · 120초 공격 지표 '+n(team.total)),
           el('ul',{},team.rows.map(mon=>el('li',{},mon.name+' · '+mon.role+' · '+mon.stageLabel+' · '+(mon.locked?'고정':'추천')))))):
           el('p',{},'조건에 맞는 덱이 없습니다. 역할이나 동일 디지몬 최대 편성 수를 확인하세요.')):null].filter(Boolean);
   }
@@ -386,6 +406,7 @@ export function futurePage(data,getRaid,render){
       el('div',{className:'stack'},namesList(),
         section(el('h2',{},'내 디지몬 후보'),
           candidateRows(items),
+          el('a',{href:'#recommend'},'추천 탭에서 빈자리 채우기'),
           button('+ 디지몬 추가',()=>update([...candidates,{speciesId:null,stage:comparisonStage}])),
           unknown?el('p',{},'공격력 또는 역할이 미등록인 후보 '+unknown+'마리는 탐색에서 제외됩니다.'):null),
         section(el('fieldset',{className:'future-formats'},el('legend',{},'레이드 유형'),

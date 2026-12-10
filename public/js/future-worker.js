@@ -37,6 +37,15 @@ self.onmessage=({data})=>{
         if(p.scanned%5000===0)self.postMessage({type:'progress',...p});
       });
       self.postMessage({type:'diversityDone',result});
+    }else if(data.recommend){
+      const byTarget=new Map();
+      const result=searchFuture({...data,onTeam(team){
+        for(const mon of team.rows){
+          if(mon.locked)continue;
+          if(team.total>(byTarget.get(mon.speciesId)?.total??-1))byTarget.set(mon.speciesId,team);
+        }
+      }},p=>self.postMessage({type:'progress',...p}));
+      self.postMessage({type:'done',result:{...result,byTarget:[...byTarget].sort((a,b)=>b[1].total-a[1].total)}});
     }else if(data.bosses){
       const results=data.bosses.map(({boss,candidates})=>({boss,formats:compareBoss(data,boss,candidates)}));
       self.postMessage({type:'publicDone',results});

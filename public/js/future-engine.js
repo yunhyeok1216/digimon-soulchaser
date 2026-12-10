@@ -128,11 +128,11 @@ export function gearCritMultiplier(eligible,enabled){
   return enabled?(1+(eligible?0.54:0.49)*0.76)/(1+0.49*0.76):1;
 }
 
-export function publicCandidates(species,standards,model,stage,combat,boss,platinumPercent=platinumEnhancement[20][boss],gearCrit=false,mixed=false){
+export function publicCandidates(species,standards,model,stage,combat,boss,platinumPercent=platinumEnhancement[20][boss],gearCrit=false,mixed=false,allowReincarnated=false){
   const rows=[];
   for(const mon of species){
     const platinum=mon.name==='플래티나워매몬';
-    if((!mixed&&!platinum&&mon.attribute!==bossAdvantage[boss]) || mon.name.includes('(전회)'))continue;
+    if((!mixed&&!platinum&&mon.attribute!==bossAdvantage[boss]) || (!allowReincarnated&&mon.name.includes('(전회)')))continue;
     const entry=candidate(mon,standards.get(mon.id),model,stage);
     const counts=attackCounts(mon,combat);
     const raidWeight=counts.normal*counts.hitFactor+counts.special*(counts.coefficient??0);
