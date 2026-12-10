@@ -266,14 +266,15 @@ try {
   const ordinaryRose=vaccineClan.locator('.boss-alternative li').filter({hasText:/^로제몬일반체$/});
   await ordinaryRose.first().waitFor();
   assert.equal(await actual.getByText(/오메가몬 조합|알파몬 조합|벨페몬 대신/).count(),0);
+  const diversityPanel=actual.locator('section').filter({has:actual.getByRole('heading',{name:'다양한 대안 덱 순위'})});
   for(const label of ['필수 디지몬','제외 디지몬']){
-    await actual.getByLabel(label+' 1',{exact:true}).fill('오메가몬alter-S');
-    await actual.getByRole('button',{name:'+ '+label+' 추가',exact:true}).click();
-    assert.equal(await actual.getByLabel(label+' 1',{exact:true}).inputValue(),'오메가몬alter-S');
-    await actual.getByLabel(label+' 2',{exact:true}).fill('밀레니엄몬');
-    await actual.getByRole('button',{name:label+' 1 삭제',exact:true}).click();
-    assert.equal(await actual.getByLabel(label+' 1',{exact:true}).inputValue(),'밀레니엄몬');
-    await actual.getByLabel(label+' 1',{exact:true}).fill('');
+    await diversityPanel.getByLabel(label+' 1',{exact:true}).fill('오메가몬alter-S');
+    await diversityPanel.getByRole('button',{name:'+ '+label+' 추가',exact:true}).click();
+    assert.equal(await diversityPanel.getByLabel(label+' 1',{exact:true}).inputValue(),'오메가몬alter-S');
+    await diversityPanel.getByLabel(label+' 2',{exact:true}).fill('밀레니엄몬');
+    await diversityPanel.getByRole('button',{name:label+' 1 삭제',exact:true}).click();
+    assert.equal(await diversityPanel.getByLabel(label+' 1',{exact:true}).inputValue(),'밀레니엄몬');
+    await diversityPanel.getByLabel(label+' 1',{exact:true}).fill('');
   }
   await actual.getByRole('button',{name:'대안 덱 순위 찾기'}).click();
   await actual.getByText(/^1위 대안 · /).waitFor({timeout:60000});
@@ -313,9 +314,10 @@ try {
   await actual.getByLabel('디지몬 후보 3',{exact:true}).fill('황제드라몬:팔라딘모드');
   await actual.getByLabel('디지몬 후보 3',{exact:true}).press('Tab');
   await actual.getByLabel('후보 3 고정',{exact:true}).check();
-  await actual.getByLabel('제외 디지몬 1',{exact:true}).fill('샤인그레이몬:루인모드');
-  await actual.getByRole('button',{name:'+ 제외 디지몬 추가',exact:true}).click();
-  await actual.getByLabel('제외 디지몬 2',{exact:true}).fill('샤인그레이몬:버스트모드');
+  const recommendationPanel=actual.locator('section').filter({has:actual.getByRole('heading',{name:'추천 편성',exact:true})});
+  await recommendationPanel.getByLabel('제외 디지몬 1',{exact:true}).fill('샤인그레이몬:루인모드');
+  await recommendationPanel.getByRole('button',{name:'+ 제외 디지몬 추가',exact:true}).click();
+  await recommendationPanel.getByLabel('제외 디지몬 2',{exact:true}).fill('샤인그레이몬:버스트모드');
   await actual.getByRole('button',{name:'빈자리 추천'}).click();
   const firstRecommended=actual.locator('details[open]').filter({hasText:/1위 · 120초 공격 지표/});
   await firstRecommended.getByText(/황제드라몬:팔라딘모드 · 딜러 · 6초월 완료.*고정/).waitFor();
@@ -327,7 +329,8 @@ try {
   assert.ok(targetOptions.length>5);
   await nextTarget.selectOption({index:targetOptions.length-1});
   await actual.locator('summary').getByText(/^육성 후보 포함 최고 덱/).waitFor();
-  assert.equal(await actual.locator('details[open] li').count(),5);
+  const recommendationResult=actual.locator('section').filter({has:actual.getByRole('heading',{name:'추천 결과',exact:true})});
+  assert.equal(await recommendationResult.locator('details[open] li').count(),5);
   await actual.close();
   assert.deepEqual(errors,[]);
   console.log('Chromium · mobile + desktop, inventory, A/B, toggles, backup, admin, offline, cache refresh');

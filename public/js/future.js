@@ -335,7 +335,7 @@ export function futurePage(data,getRaid,render){
     const targetTeam=targets.find(([id])=>id===growthTarget)?.[1];
     const matches=targetTeam?[targetTeam]:recommended?.ranked??[];
     return [
-      section(el('nav',{'aria-label':'추천 보스',className:'row'},
+      section(el('h2',{},'추천 편성'),el('nav',{'aria-label':'추천 보스',className:'row'},
         ['바이러스','백신','데이터'].map(boss=>button(boss+' 보스',()=>set('boss',boss),
           {'aria-pressed':recommendation.boss===boss?'true':'false',className:recommendation.boss===boss?'primary':''}))),
         el('div',{className:'fields'},
