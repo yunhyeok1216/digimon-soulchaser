@@ -315,7 +315,7 @@ export function futurePage(data,getRaid,render){
         number(platinumPercent[boss],{min:0,max:10000,step:'any',onchange:event=>{
           const value=event.target.valueAsNumber;
           if(!event.target.validity.valid||!Number.isFinite(value)){event.target.value=platinumPercent[boss];return;}
-          cancel();platinumPercent[boss]=value;diversityResult=null;publicResults=null;refresh();
+          cancel();platinumPercent[boss]=value;diversityResult=null;publicResults=null;recommended=null;refresh();
         }})))),
       el('small',{},'강화 참고치 (백신 / 바이러스 / 데이터 보스 순) · 10강 70 / 120 / 170%, 15강 80 / 135 / 195%, 20강 95 / 160 / 245%'),
       el('label',{className:'check'},el('input',{type:'checkbox',checked:gearCrit,onchange:event=>{
@@ -323,7 +323,7 @@ export function futurePage(data,getRaid,render){
       }}),'크리티컬 장비 6세트 반영 (49% → 54%)'),
       el('small',{},'크리티컬 데미지 176%를 가정해 장비 세트의 추가 기대값만 반영합니다.'),
       field('동일 디지몬 최대 편성 수',select(['1','2','3','4','5'].map(count=>[count,count+'마리']),
-        String(maxCopies),value=>{maxCopies=Number(value);cancel();publicResults=null;diversityResult=null;recommended=null;refresh();})),
+        String(maxCopies),value=>{maxCopies=Number(value);cancel();publicResults=null;diversityResult=null;recommended=null;refresh();},{'aria-label':'동일 디지몬 최대 편성 수'})),
       el('small',{},'공용 추천과 대안 탐색에 적용됩니다. 같은 배치효과는 한 번만 발동합니다.'),
       row(button('보스별 추천 덱 찾기',()=>begin(true),{className:'primary',disabled:Boolean(worker)})),
       runType==='public'&&worker?row(el('p',{role:'status'},(progress?.boss??'공용 후보')+' · '+n(progress?.scanned??0)+'조합 확인 중'),
@@ -342,14 +342,14 @@ export function futurePage(data,getRaid,render){
         field('레이드 유형',select(formats.map(([id,label])=>[id,label]),recommendation.format,value=>set('format',value))),
         field('추천 멤버 육성 단계',select(options(),recommendation.stage,value=>set('stage',value))),
         field('동일 디지몬 최대 편성 수',select(['1','2','3','4','5'].map(count=>[count,count+'마리']),String(maxCopies),
-          value=>{maxCopies=Number(value);publicResults=null;diversityResult=null;set('stage',recommendation.stage);}))),
+          value=>{maxCopies=Number(value);publicResults=null;diversityResult=null;set('stage',recommendation.stage);},{'aria-label':'동일 디지몬 최대 편성 수'}))),
         el('label',{className:'check'},el('input',{type:'checkbox',checked:recommendation.mixed,
           onchange:event=>set('mixed',event.target.checked)}),'속성 혼합 편성'),
         el('fieldset',{className:'stack',disabled:Boolean(worker)},el('legend',{},'고정할 디지몬'),
           recommendation.slots.map((slot,index)=>el('div',{className:'fields'},
             field('고정 디지몬 '+(index+1),el('input',{list:'future-species',value:slot.name,placeholder:'이름 검색',
               oninput:event=>{slot.name=event.target.value;}})),
-            field('고정 육성 단계 '+(index+1),select(options(),slot.stage,value=>{slot.stage=value;}))))),
+            field('고정 육성 단계 '+(index+1),select(options(),slot.stage,value=>{slot.stage=value;},{'aria-label':'고정 육성 단계 '+(index+1)}))))),
         row(button('빈자리 추천',()=>begin('recommend'),{className:'primary',disabled:Boolean(worker)}),
           runType==='recommend'&&worker?button('추천 취소',()=>{cancel();refresh();}):null),
         runType==='recommend'&&worker?el('p',{role:'status'},n(progress?.scanned??0)+'조합 확인 중'):null,
