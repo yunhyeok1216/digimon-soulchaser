@@ -95,6 +95,7 @@ try {
   assert.equal(await page.getByLabel('덱 슬롯 1',{exact:true}).count(),1);
   await page.locator('summary').getByText('전체 효과 적용',{exact:true}).waitFor();
   await page.locator('.result-grid').getByRole('heading',{name:'디지몬·장비 보유효과 모두 제외'}).waitFor();
+  await page.getByText(/120초 동안 추정 최대 공격 횟수를 채운 경우/).waitFor();
   assert.equal(await page.getByRole('heading',{name:'디지몬별 배율 내역'}).count(),0);
   assert.equal(await page.getByLabel('칭호·테이머 레벨 적용 비교').count(),0);
   await page.getByLabel('배치효과 % 합산 방식').waitFor();

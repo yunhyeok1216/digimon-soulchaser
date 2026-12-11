@@ -161,7 +161,7 @@ function raid() {
           el('article',{className:'metric'},el('h3',{},'전체 효과 적용'),el('strong',{},n(result.expected.total)),rangeLine(result.minimum.total,result.maximum.total)),
           el('article',{className:'metric'},el('h3',{},'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(excluded.expected.total)),rangeLine(excluded.minimum.total,excluded.maximum.total))),
         delta.difference===null?null:el('p',{},`제외 시 기대값 변화량 ${n(delta.difference)}${delta.relative===null?'':` (${n(delta.relative)}%)`}`),
-        el('small',{},'굵은 숫자는 기대값입니다. 최소~최대는 추정 공격 횟수를 고정하고 크리티컬과 패시브의 발동 결과가 달라질 때의 범위입니다. 성장단계 미확인 개체가 포함되면 덱 합계가 보류됩니다.')),
+        el('small',{},'120초 동안 추정 최대 공격 횟수를 채운 경우의 기대값입니다. 자동전투에서 실제 공격 횟수가 적으면 실측 피해도 낮아질 수 있습니다. 최소~최대 범위는 같은 공격 횟수에서 크리티컬과 패시브 발동 차이를 나타냅니다.')),
       section(fullEffects(result.expected)),
       section(el('h2',{},'디지몬별 예상 공격력'),attackTable(result)))];
 }
