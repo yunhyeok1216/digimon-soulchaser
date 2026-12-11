@@ -1,6 +1,6 @@
 import {futurePage} from './future.js';
 import {attributes,byName,loadData,statuses,integer,numeric} from './data.js';
-import {calculateRange,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
+import {calculate,compare,evaluateRules,resolveTeam,scenarios,simulate} from './engine.js';
 import {backup,importBackup,loadState,newMon,normalizeSlots,persist,preservePreviousDeck,restore,uid,validateState} from './storage.js';
 import {button,check,download,el,field,hero,n,number,row,section,select} from './dom.js';
 
@@ -126,26 +126,21 @@ function fullEffects(result) {
     })) : el('p',{},'발동한 배치효과가 없습니다.'));
 }
 
-function rangeLine(minimum,maximum) {
-  return minimum===null || maximum===null ? null
-    : el('small',{className:'result-range'},`최소 ${n(minimum)} ~ 최대 ${n(maximum)}`);
-}
-
-function attackTable({expected:result,minimum,maximum}) {
+function attackTable(result) {
   if (!result.rows.length) return el('p',{},'보관함에 등록한 디지몬을 이 덱에 편성하세요.');
   return el('div',{className:'scroll',tabIndex:0,'aria-label':'공격 지표 표'},el('table',{},
     el('thead',{},el('tr',{},['디지몬','공격력 기대값','120초 공격 지표 기대값','덱 기여도']
       .map(label=>el('th',{scope:'col'},label)))),
-    el('tbody',{},result.rows.map((r,i)=>el('tr',{},el('th',{scope:'row'},labelOf(r.mon)),
-      el('td',{},el('span',{className:'expected-value'},n(r.attack)),rangeLine(minimum.rows[i].attack,maximum.rows[i].attack)),
-      el('td',{},el('span',{className:'expected-value'},n(r.index)),rangeLine(minimum.rows[i].index,maximum.rows[i].index)),
+    el('tbody',{},result.rows.map(r=>el('tr',{},el('th',{scope:'row'},labelOf(r.mon)),
+      el('td',{},el('span',{className:'expected-value'},n(r.attack))),
+      el('td',{},el('span',{className:'expected-value'},n(r.index))),
       el('td',{},result.total?`${n(r.index/result.total*100)}%`:'—'))))));
 }
 
 function raid() {
-  const result=calculateRange(data,state,state.decks.a,scenarios[0]);
-  const excluded=calculateRange(data,state,state.decks.a,scenarios[3]);
-  const delta=compare(result.expected,excluded.expected);
+  const result=calculate(data,state,state.decks.a,scenarios[0]);
+  const excluded=calculate(data,state,state.decks.a,scenarios[3]);
+  const delta=compare(result,excluded);
   return [hero('레이드 덱 계산기','현재 편성의 예상 공격력과 배치효과를 확인하세요.'),
     el('div',{className:'stack'},
       section(el('div',{className:'row between'},el('h2',{},'계산 설정'),el('a',{href:'#account',className:'chip'},'보유효과 수정')),
@@ -158,12 +153,12 @@ function raid() {
       deck(),
       section(el('h2',{},'120초 덱 공격 지표'),
         el('div',{className:'result-grid'},
-          el('article',{className:'metric'},el('h3',{},'전체 효과 적용'),el('strong',{},n(result.expected.total)),rangeLine(result.minimum.total,result.maximum.total)),
-          el('article',{className:'metric'},el('h3',{},'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(excluded.expected.total)),rangeLine(excluded.minimum.total,excluded.maximum.total))),
+          el('article',{className:'metric'},el('h3',{},'전체 효과 적용'),el('strong',{},n(result.total))),
+          el('article',{className:'metric'},el('h3',{},'디지몬·장비 보유효과 모두 제외'),el('strong',{},n(excluded.total)))),
         delta.difference===null?null:el('p',{},`제외 시 기대값 변화량 ${n(delta.difference)}${delta.relative===null?'':` (${n(delta.relative)}%)`}`),
-        el('small',{},'120초 동안 추정 최대 공격 횟수를 채운 경우의 기대값입니다. 자동전투에서 실제 공격 횟수가 적으면 실측 피해도 낮아질 수 있습니다. 최소~최대 범위는 같은 공격 횟수에서 크리티컬과 패시브 발동 차이를 나타냅니다.'),
-        result.expected.total===null?el('small',{},'성장단계 미확인 개체가 포함되어 덱 합계를 보류합니다.'):null),
-      section(fullEffects(result.expected)),
+        el('small',{},'120초 동안 추정 최대 공격 횟수를 채운 경우의 기대값입니다. 자동전투의 실제 공격 횟수와 크리티컬 발동 횟수에 따라 실측 피해가 달라질 수 있습니다.'),
+        result.total===null?el('small',{},'성장단계 미확인 개체가 포함되어 덱 합계를 보류합니다.'):null),
+      section(fullEffects(result)),
       section(el('h2',{},'디지몬별 예상 공격력'),attackTable(result)))];
 }
 
@@ -388,7 +383,7 @@ try {
   pages.future=futurePage(data,()=>state,render);
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.2.20 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.2.21 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
