@@ -257,10 +257,7 @@ function account() {
     values[key]=number(a[key]??0,{required:true,...(max===undefined?{}:{max})});
     return field(label,values[key],hint);
   };
-  const ownership={...a.ownership};
   const effectOwnership=structuredClone(a.effectOwnership??{});
-  const status=(key,label)=>field(label,select([['','미확인'],['yes','보유'],['no','미보유']],
-    ownership[key]??'',value=>{ownership[key]=value;},{'aria-label':label}));
   const listedIds=new Set(['d170','d030','d172','d175','d056','d124','d011','d205',
     'd092','d046','d176','d123','d014','d027','d270','d278']);
   const listed=data.species.filter(mon=>listedIds.has(mon.id)).sort(byName);
@@ -280,7 +277,7 @@ function account() {
   return [hero('계정 공통 설정','저장하면 모든 덱에 반영됩니다. 보유효과는 게임에 표시된 누적 증가율을 입력하세요.'),
     el('form',{className:'stack',onsubmit:event=>{
       event.preventDefault();
-      if (apply(d=>{Object.assign(d.account,{ownership,effectOwnership},Object.fromEntries(Object.entries(values).map(([key,v])=>[key,Number(v.value)])));})) announce('계정 설정을 저장했습니다.');
+      if (apply(d=>{Object.assign(d.account,{effectOwnership},Object.fromEntries(Object.entries(values).map(([key,v])=>[key,Number(v.value)])));})) announce('계정 설정을 저장했습니다.');
     }},section(el('h2',{},'보유효과'),el('div',{className:'fields'},input('encyclopedia','도감 AP 증가 (%)','표시 공격력 포함 여부 확인 대기 · 별도 배율 가정'),
       input('owned','디지몬 보유 데미지 증가 (%)'),input('equipment','장비 보유 데미지 증가 (%)')),el('p',{},'2,000,000을 입력하면 20,001배로 적용됩니다.')),
     section(el('h2',{},'테이머 문장'),
@@ -290,9 +287,11 @@ function account() {
         input('crestLight','빛 · 크리티컬 데미지 증가 (%p)'),
         input('crestPurity','순수 · 크리티컬 확률 증가 (%p)',null,100))),
     section(el('h2',{},'칭호 · 의상 · 테이머'),
-      el('p',{},'보유 상태만 기록합니다.'),
-      el('div',{className:'fields'},status('title','칭호 보유 상태'),status('costume','탐험가 의상 보유 상태'),
-        status('tamer','테이머 레벨 효과 보유 상태')),
+      el('p',{},'배율 기록용입니다. 레이드 공격력은 보관함에 입력한 게임 수치를 기준으로 합니다.'),
+      el('div',{className:'fields'},
+        input('titleMultiplier','칭호 능력치 배율'),
+        el('div',{},el('strong',{},'탐험가 의상'),el('p',{},'공격력 ×1.02')),
+        input('tamerMultiplier','테이머 레벨 능력치 배율')),
       el('h3',{},'디지몬별 보유 체크'),
       ownershipTable),
     row(el('button',{type:'submit',className:'primary'},'계정 설정 저장')))];
@@ -388,7 +387,7 @@ try {
   pages.future=futurePage(data,()=>state,render);
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.2.18 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.2.19 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

@@ -73,12 +73,13 @@ try {
   assert.equal(await page.getByRole('checkbox',{name:/칭호 추가 적용|테이머 레벨 추가 적용|탐험가 의상 적용/}).count(),0);
   assert.equal(await page.locator('.ownership-table tbody tr').count(),16);
   assert.equal(await page.getByLabel('용기 · 데미지 증가 (%)',{exact:true}).inputValue(),'0');
-  await page.getByLabel('칭호 보유 상태',{exact:true}).selectOption('yes');
+  assert.equal(await page.getByLabel('칭호 보유 상태',{exact:true}).count(),0);
+  await page.getByLabel('칭호 능력치 배율',{exact:true}).fill('2.2');
   await page.getByRole('checkbox',{name:'아폴로몬:다크니스 모드 메달 3개 보유',exact:true}).check();
   await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('200000000000000');
   await page.getByLabel('장비 보유 데미지 증가 (%)').fill('200');
   await page.getByRole('button',{name:'계정 설정 저장'}).click();
-  assert.equal(await page.getByLabel('칭호 보유 상태',{exact:true}).inputValue(),'yes');
+  assert.equal(await page.getByLabel('칭호 능력치 배율',{exact:true}).inputValue(),'2.2');
   assert.ok(await page.getByRole('checkbox',{name:'아폴로몬:다크니스 모드 메달 3개 보유',exact:true}).isChecked());
   assert.equal(await page.getByRole('checkbox',{name:'아폴로몬:다크니스 모드 3마리 보유',exact:true}).isChecked(),false);
   await page.getByRole('link',{name:'레이드 계산',exact:true}).click();
