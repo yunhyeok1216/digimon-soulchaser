@@ -253,27 +253,48 @@ function box() {
 function account() {
   const values={};
   const a=state.account;
-  const input=(key,label,hint)=>{
-    values[key]=number(a[key],{required:true});
+  const input=(key,label,hint,max)=>{
+    values[key]=number(a[key]??0,{required:true,...(max===undefined?{}:{max})});
     return field(label,values[key],hint);
   };
-  const flags={};
-  const toggle=(key,label)=>{
-    flags[key]=a[key];
-    return check(label,flags[key],value=>{flags[key]=value;});
-  };
+  const ownership={...a.ownership};
+  const effectOwnership=structuredClone(a.effectOwnership??{});
+  const status=(key,label)=>field(label,select([['','미확인'],['yes','보유'],['no','미보유']],
+    ownership[key]??'',value=>{ownership[key]=value;},{'aria-label':label}));
+  const listedIds=new Set(['d170','d030','d172','d175','d056','d124','d011','d205',
+    'd092','d046','d176','d123','d014','d027','d270','d278']);
+  const listed=data.species.filter(mon=>listedIds.has(mon.id)).sort(byName);
+  const checklist=(mon,key,label)=>el('input',{type:'checkbox',
+    checked:effectOwnership[mon.id]?.[key]??false,'aria-label':mon.name+' '+label,
+    onchange:event=>{
+      const entry=effectOwnership[mon.id]??{threeDigimon:false,threeMedals:false};
+      entry[key]=event.target.checked;
+      if(entry.threeDigimon||entry.threeMedals)effectOwnership[mon.id]=entry;
+      else delete effectOwnership[mon.id];
+    }});
+  const ownershipTable=el('div',{className:'scroll'},el('table',{className:'ownership-table'},
+    el('thead',{},el('tr',{},...['디지몬','3마리 보유','메달 3개 보유'].map(label=>el('th',{scope:'col'},label)))),
+    el('tbody',{},listed.map(mon=>el('tr',{},el('th',{scope:'row'},mon.name),
+      el('td',{},checklist(mon,'threeDigimon','3마리 보유')),
+      el('td',{},checklist(mon,'threeMedals','메달 3개 보유')))))));
   return [hero('계정 공통 설정','저장하면 모든 덱에 반영됩니다. 보유효과는 게임에 표시된 누적 증가율을 입력하세요.'),
     el('form',{className:'stack',onsubmit:event=>{
       event.preventDefault();
-      if (apply(d=>{Object.assign(d.account,flags,Object.fromEntries(Object.entries(values).map(([key,v])=>[key,Number(v.value)])));})) announce('계정 설정을 저장했습니다.');
+      if (apply(d=>{Object.assign(d.account,{ownership,effectOwnership},Object.fromEntries(Object.entries(values).map(([key,v])=>[key,Number(v.value)])));})) announce('계정 설정을 저장했습니다.');
     }},section(el('h2',{},'보유효과'),el('div',{className:'fields'},input('encyclopedia','도감 AP 증가 (%)','표시 공격력 포함 여부 확인 대기 · 별도 배율 가정'),
       input('owned','디지몬 보유 데미지 증가 (%)'),input('equipment','장비 보유 데미지 증가 (%)')),el('p',{},'2,000,000을 입력하면 20,001배로 적용됩니다.')),
-    section(el('h2',{},'칭호 · 의상 · 테이머'),
-      el('p',{className:'verification-note'},el('strong',{},'칭호(메달)는 게임의 표시 공격력에 반영됩니다. 게임에서 확인한 공격력을 입력했다면 칭호 추가 적용을 끄세요.')),
+    section(el('h2',{},'테이머 문장'),
+      el('p',{},'게임에서 입력한 공격력이나 크리티컬 수치에 아직 포함되지 않은 증가분만 입력하세요.'),
       el('div',{className:'fields'},
-      el('div',{},toggle('titleOn','칭호 추가 적용'),input('titleMultiplier','칭호 능력치 배율')),
-      el('div',{},toggle('costumeOn','탐험가 의상 적용'),el('small',{},'공격력 ×1.02')),
-      el('div',{},toggle('tamerOn','테이머 레벨 추가 적용'),input('tamerMultiplier','테이머 레벨 능력치 배율','입력 공격력에 테이머 레벨 효과가 빠져 있을 때만 추가 적용하세요.')))),
+        input('crestCourage','용기 · 데미지 증가 (%)'),
+        input('crestLight','빛 · 크리티컬 데미지 증가 (%p)'),
+        input('crestPurity','순수 · 크리티컬 확률 증가 (%p)',null,100))),
+    section(el('h2',{},'칭호 · 의상 · 테이머'),
+      el('p',{},'보유 상태만 기록합니다.'),
+      el('div',{className:'fields'},status('title','칭호 보유 상태'),status('costume','탐험가 의상 보유 상태'),
+        status('tamer','테이머 레벨 효과 보유 상태')),
+      el('h3',{},'디지몬별 보유 체크'),
+      ownershipTable),
     row(el('button',{type:'submit',className:'primary'},'계정 설정 저장')))];
 }
 
@@ -367,7 +388,7 @@ try {
   pages.future=futurePage(data,()=>state,render);
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.2.17 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.2.18 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}

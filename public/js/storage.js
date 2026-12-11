@@ -58,6 +58,15 @@ export function validateState(state, data) {
   const a = state.account;
   assert(object(a) && ['encyclopedia','owned','equipment','titleMultiplier','tamerMultiplier'].every(key=>numeric(a[key]))
     && ['titleOn','costumeOn','tamerOn'].every(key=>typeof a[key]==='boolean'), '계정 설정 오류');
+  assert(['crestCourage','crestLight','crestPurity'].every(key=>a[key]===undefined||numeric(a[key]))
+    && (a.crestPurity??0)<=100, '테이머 문장 설정 오류');
+  assert(a.ownership===undefined||(object(a.ownership)
+    && ['title','costume','tamer'].every(key=>a.ownership[key]===undefined||['','yes','no'].includes(a.ownership[key]))),
+    '보유 상태 설정 오류');
+  assert(a.effectOwnership===undefined||(object(a.effectOwnership)
+    && Object.entries(a.effectOwnership).every(([id,entry])=>/^d[0-9]+$/.test(id)&&object(entry)
+      && typeof entry.threeDigimon==='boolean'&&typeof entry.threeMedals==='boolean')),
+    '디지몬별 보유 효과 설정 오류');
   function slotsValid(slots) {
     return Array.isArray(slots) && slots.length===5
       && slots.every(id=>id===null || ids.has(id))

@@ -171,7 +171,7 @@ test('네 보유효과 조건이 각각 독립적이며 다른 배율을 보존�
   const factors=[20001*3,3,20001,1];
   scenarios.forEach((mode,i)=>{
     const row=result(state,mode).rows[0];
-    close(row.attack,100*1.5*2*1.02*factors[i],1e-6);
+    close(row.attack,100*1.5*factors[i],1e-6);
     close(row.index,row.attack*row.counts.normal,1e-5);
   });
   assert.deepEqual(state,original);
@@ -191,7 +191,7 @@ test('원본 효과를 기본 적용하고 기존 덱 B를 덱 보관함으로 �
   assert.ok(state.decks.b.every(id=>id===null));
 });
 
-test('최종 크리티컬 직접 입력과 칭호·테이머 검증 배율',()=>{
+test('최종 크리티컬과 문장 증가분을 계산하며 예전 적용 플래그는 무시한다',()=>{
   const state=team(['아구몬'],{crit:100,critDmg:176});
   const original=structuredClone(state.inventory[0]);
   assert.equal(result(state).rows[0].critical,3.06);
@@ -201,15 +201,15 @@ test('최종 크리티컬 직접 입력과 칭호·테이머 검증 배율',()=>
   assert.equal(state.inventory[0].critDmg,176);
   state.inventory[0].crit=47;
   close(result(state).rows[0].critical,1.3572);
-  Object.assign(state.account,{titleMultiplier:4.6,tamerMultiplier:2.755,titleOn:true,tamerOn:true});
-  const applied=result(state,scenarios[3]);
-  state.account.titleOn=false;
-  const withoutTitle=result(state,scenarios[3]);
-  close(applied.total/withoutTitle.total,4.6);
-  state.account.tamerOn=false;
-  const excluded=result(state,scenarios[3]);
-  close(withoutTitle.total/excluded.total,2.755);
-  close(applied.total/excluded.total,12.673);
+  const saved=result(state,scenarios[3]);
+  Object.assign(state.account,{titleMultiplier:4.6,tamerMultiplier:2.755,titleOn:true,tamerOn:true,costumeOn:true,
+    ownership:{title:'yes'},effectOwnership:{d278:{threeDigimon:true,threeMedals:false}}});
+  close(result(state,scenarios[3]).total,saved.total);
+  Object.assign(state.account,{crestCourage:10,crestLight:20,crestPurity:5});
+  const added=result(state,scenarios[3]).rows[0];
+  close(added.accountFactor,1.1);
+  close(added.critical,1+0.52*0.96);
+  assert.deepEqual(importBackup(backup(state),data).account,state.account);
 });
 
 test('크리티컬 실측 비율, 기대값, 속성 강화 및 패시브',()=>{

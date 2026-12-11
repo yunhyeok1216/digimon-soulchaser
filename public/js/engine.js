@@ -98,10 +98,7 @@ export function calculate(data, state, slots, scenario, probability=fraction) {
   const owned = scenario.owned ? multiplier(account.owned) : 1;
   const equipment = scenario.equipment ? multiplier(account.equipment) : 1;
   const encyclopedia = multiplier(account.encyclopedia);
-  const title = account.titleOn ? account.titleMultiplier : 1;
-  const costume = account.costumeOn ? 1.02 : 1;
-  const tamer = account.tamerOn ? account.tamerMultiplier : 1;
-  const accountFactor = encyclopedia*title*costume*tamer;
+  const accountFactor = encyclopedia*multiplier(account.crestCourage??0);
   const attacks = team.map(mon=>{
     const counts=attackCounts(species.get(mon.speciesId),data.combat);
     return {mon,counts,times:attackTimes(counts,data.combat.duration)};
@@ -116,7 +113,7 @@ export function calculate(data, state, slots, scenario, probability=fraction) {
     const attribute = (mon.attributes[state.settings.boss] ?? 100)/100;
     const {passive,partyPassive}=passiveMultipliers(mon,times,sources,probability);
     const criticalFinal = mon.critFinal ?? (mon.legacyCritical===null ? data.combat.criticalBase+mon.critDmg : 100);
-    const critical = 1+probability(mon.crit)*(criticalFinal/100-1);
+    const critical = 1+probability(mon.crit+(account.crestPurity??0))*((criticalFinal+(account.crestLight??0))/100-1);
     const single = checked(mon.atk*owned*equipment*accountFactor*attribute*set*passive*critical);
     const attack = checked(single*counts.hitFactor+flat);
     const index = counts.stageKnown ? checked(damageIndex(single,flat,counts)) : null;

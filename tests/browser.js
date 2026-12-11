@@ -69,12 +69,18 @@ try {
     await dialog.waitFor({state:'hidden'});
   }
   await page.getByRole('link',{name:'계정 설정',exact:true}).click();
-  await page.getByText('칭호(메달)는 게임의 표시 공격력에 반영됩니다. 게임에서 확인한 공격력을 입력했다면 칭호 추가 적용을 끄세요.',{exact:true}).waitFor();
-  assert.equal(await page.getByRole('checkbox',{name:'칭호 추가 적용',exact:true}).isChecked(),false);
-  assert.equal(await page.getByRole('checkbox',{name:'테이머 레벨 추가 적용',exact:true}).isChecked(),false);
+  await page.getByRole('heading',{name:'테이머 문장',exact:true}).waitFor();
+  assert.equal(await page.getByRole('checkbox',{name:/칭호 추가 적용|테이머 레벨 추가 적용|탐험가 의상 적용/}).count(),0);
+  assert.equal(await page.locator('.ownership-table tbody tr').count(),16);
+  assert.equal(await page.getByLabel('용기 · 데미지 증가 (%)',{exact:true}).inputValue(),'0');
+  await page.getByLabel('칭호 보유 상태',{exact:true}).selectOption('yes');
+  await page.getByRole('checkbox',{name:'아폴로몬:다크니스 모드 메달 3개 보유',exact:true}).check();
   await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('200000000000000');
   await page.getByLabel('장비 보유 데미지 증가 (%)').fill('200');
   await page.getByRole('button',{name:'계정 설정 저장'}).click();
+  assert.equal(await page.getByLabel('칭호 보유 상태',{exact:true}).inputValue(),'yes');
+  assert.ok(await page.getByRole('checkbox',{name:'아폴로몬:다크니스 모드 메달 3개 보유',exact:true}).isChecked());
+  assert.equal(await page.getByRole('checkbox',{name:'아폴로몬:다크니스 모드 3마리 보유',exact:true}).isChecked(),false);
   await page.getByRole('link',{name:'레이드 계산',exact:true}).click();
   const slot=page.getByLabel('덱 슬롯 1',{exact:true});
   await slot.waitFor();
