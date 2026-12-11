@@ -69,7 +69,9 @@ try {
     await dialog.waitFor({state:'hidden'});
   }
   await page.getByRole('link',{name:'계정 설정',exact:true}).click();
-  await page.getByText('칭호·테이머 레벨은 중복 적용 가능성이 있어 체크 해제를 권장합니다.',{exact:true}).waitFor();
+  await page.getByText('칭호(메달)는 게임의 표시 공격력에 반영됩니다. 게임에서 확인한 공격력을 입력했다면 칭호 추가 적용을 끄세요.',{exact:true}).waitFor();
+  assert.equal(await page.getByRole('checkbox',{name:'칭호 추가 적용',exact:true}).isChecked(),false);
+  assert.equal(await page.getByRole('checkbox',{name:'테이머 레벨 추가 적용',exact:true}).isChecked(),false);
   await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('200000000000000');
   await page.getByLabel('장비 보유 데미지 증가 (%)').fill('200');
   await page.getByRole('button',{name:'계정 설정 저장'}).click();

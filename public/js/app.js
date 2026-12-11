@@ -269,11 +269,11 @@ function account() {
     }},section(el('h2',{},'보유효과'),el('div',{className:'fields'},input('encyclopedia','도감 AP 증가 (%)','표시 공격력 포함 여부 확인 대기 · 별도 배율 가정'),
       input('owned','디지몬 보유 데미지 증가 (%)'),input('equipment','장비 보유 데미지 증가 (%)')),el('p',{},'2,000,000을 입력하면 20,001배로 적용됩니다.')),
     section(el('h2',{},'칭호 · 의상 · 테이머'),
-      el('p',{className:'verification-note'},el('strong',{},'칭호·테이머 레벨은 중복 적용 가능성이 있어 체크 해제를 권장합니다.')),
+      el('p',{className:'verification-note'},el('strong',{},'칭호(메달)는 게임의 표시 공격력에 반영됩니다. 게임에서 확인한 공격력을 입력했다면 칭호 추가 적용을 끄세요.')),
       el('div',{className:'fields'},
-      el('div',{},toggle('titleOn','칭호 적용'),input('titleMultiplier','칭호 능력치 배율')),
+      el('div',{},toggle('titleOn','칭호 추가 적용'),input('titleMultiplier','칭호 능력치 배율')),
       el('div',{},toggle('costumeOn','탐험가 의상 적용'),el('small',{},'공격력 ×1.02')),
-      el('div',{},toggle('tamerOn','테이머 레벨 적용'),input('tamerMultiplier','테이머 레벨 능력치 배율')))),
+      el('div',{},toggle('tamerOn','테이머 레벨 추가 적용'),input('tamerMultiplier','테이머 레벨 능력치 배율','입력 공격력에 테이머 레벨 효과가 빠져 있을 때만 추가 적용하세요.')))),
     row(el('button',{type:'submit',className:'primary'},'계정 설정 저장')))];
 }
 
@@ -367,7 +367,7 @@ try {
   pages.future=futurePage(data,()=>state,render);
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.2.16 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.2.17 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
