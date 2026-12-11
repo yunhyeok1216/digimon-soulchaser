@@ -74,6 +74,9 @@ try {
   assert.equal(await page.locator('.ownership-table tbody tr').count(),16);
   assert.equal(await page.getByLabel('용기 · 데미지 증가 (%)',{exact:true}).inputValue(),'0');
   assert.equal(await page.getByLabel('칭호 보유 상태',{exact:true}).count(),0);
+  await page.getByLabel('용기 · 데미지 증가 (%)',{exact:true}).fill('72');
+  await page.getByLabel('빛 · 크리티컬 데미지 증가 (%p)',{exact:true}).fill('47');
+  await page.getByLabel('순수 · 크리티컬 확률 증가 (%p)',{exact:true}).fill('24');
   await page.getByLabel('칭호 능력치 배율',{exact:true}).fill('2.2');
   await page.getByRole('checkbox',{name:'아폴로몬:다크니스 모드 메달 3개 보유',exact:true}).check();
   await page.getByLabel('디지몬 보유 데미지 증가 (%)').fill('200000000000000');

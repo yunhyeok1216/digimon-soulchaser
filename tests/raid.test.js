@@ -191,7 +191,7 @@ test('원본 효과를 기본 적용하고 기존 덱 B를 덱 보관함으로 �
   assert.ok(state.decks.b.every(id=>id===null));
 });
 
-test('최종 크리티컬과 문장 증가분을 계산하며 예전 적용 플래그는 무시한다',()=>{
+test('최종 크리티컬을 사용하고 계정의 기록용 배율과 문장은 계산하지 않는다',()=>{
   const state=team(['아구몬'],{crit:100,critDmg:176});
   const original=structuredClone(state.inventory[0]);
   assert.equal(result(state).rows[0].critical,3.06);
@@ -206,9 +206,7 @@ test('최종 크리티컬과 문장 증가분을 계산하며 예전 적용 플�
     ownership:{title:'yes'},effectOwnership:{d278:{threeDigimon:true,threeMedals:false}}});
   close(result(state,scenarios[3]).total,saved.total);
   Object.assign(state.account,{crestCourage:10,crestLight:20,crestPurity:5});
-  const added=result(state,scenarios[3]).rows[0];
-  close(added.accountFactor,1.1);
-  close(added.critical,1+0.52*0.96);
+  close(result(state,scenarios[3]).total,saved.total);
   assert.deepEqual(importBackup(backup(state),data).account,state.account);
 });
 

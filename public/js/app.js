@@ -281,7 +281,7 @@ function account() {
     }},section(el('h2',{},'보유효과'),el('div',{className:'fields'},input('encyclopedia','도감 AP 증가 (%)','표시 공격력 포함 여부 확인 대기 · 별도 배율 가정'),
       input('owned','디지몬 보유 데미지 증가 (%)'),input('equipment','장비 보유 데미지 증가 (%)')),el('p',{},'2,000,000을 입력하면 20,001배로 적용됩니다.')),
     section(el('h2',{},'테이머 문장'),
-      el('p',{},'게임에서 입력한 공격력이나 크리티컬 수치에 아직 포함되지 않은 증가분만 입력하세요.'),
+      el('p',{},'기록용입니다. 레이드 계산에는 보관함에 입력한 공격력과 크리티컬 수치를 사용합니다.'),
       el('div',{className:'fields'},
         input('crestCourage','용기 · 데미지 증가 (%)'),
         input('crestLight','빛 · 크리티컬 데미지 증가 (%p)'),
@@ -387,7 +387,7 @@ try {
   pages.future=futurePage(data,()=>state,render);
   state=preservePreviousDeck(loadState(data));
   persist(state,localStorage,['decks']);
-  document.querySelector('#version').textContent=`앱 1.2.19 · DB ${data.combat.version}`;
+  document.querySelector('#version').textContent=`앱 1.2.20 · DB ${data.combat.version}`;
   window.addEventListener('hashchange',render);
   window.addEventListener('storage',()=>{
     try {state=preservePreviousDeck(loadState(data));render();} catch(error) {announce(error.message);}
